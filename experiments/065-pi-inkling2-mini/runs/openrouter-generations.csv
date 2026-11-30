@@ -1,0 +1,4 @@
+run,calls,provider,served_model,billed_usd_sum,tokens_prompt,tokens_completion,native_reasoning,native_cached,lookup_errors
+ink2mini-en-1,58,PrimeIntellect:58,thinkingmachines/inkling-2-mini-20261120,0.0374,2179540,39090,10685,2141056,0
+ink2mini-en-2,64,PrimeIntellect:64,thinkingmachines/inkling-2-mini-20261120,0.0531,3139236,55707,25481,3097088,0
+ink2mini-en-3,72,PrimeIntellect:72,thinkingmachines/inkling-2-mini-20261120,0.0745,4379404,68903,32135,4267264,0

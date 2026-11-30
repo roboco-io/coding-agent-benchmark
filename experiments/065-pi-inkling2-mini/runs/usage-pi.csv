@@ -1,0 +1,4 @@
+run,files,assistant_msgs,usage_entries,dup_skipped,missing_usage,input,output,cacheRead,cacheWrite,reasoning,proxy
+ink2mini-en-1,1,58,0,0,0,38484,39090,2141056,0,10685,77574
+ink2mini-en-2,1,64,0,0,0,42148,55707,3097088,0,25481,97855
+ink2mini-en-3,1,72,0,0,0,112140,68903,4267264,0,32135,181043

@@ -1184,6 +1184,26 @@
         "verdict": "探索 — 公开 4/4 完成",
         "summary": "所有公开 run 均完成，门控与两次独立复核均为 13/13・154/154。Mini 4.5 Preview 在阻止读取代理自身仓库以外文件的 macOS 沙箱下 2/2 在第 1 次迭代完成，分别为 5:49 和 6:52(6:52 已扣除 13 次 HTTP 429 错误造成的 37 秒限流等待，记录值为 7:29；另一个 run 没有 429)。此前 3 个隔离 Mini run 出现 4、62、77 次限流错误，应用户指示降为参考数据(扣除限流后 4:06–7:38，记录值 4:18–12:03)。更早的 4 个未隔离 Mini run 已从公开指标中剔除(1 个按用户指示排除，1 个读取了 harness 和上一个 run 的代码，1 个替代 run 找到并复制了早期 run 的代码而无效)。Pro 4 在第 2 次迭代以 38:26 完成，Pro 4 Contributor 在第 1 次迭代以 17:22 完成。按 Upstage 定价估算每 run 成本：Mini $0.07 和 $0.13、Pro 4 $1.73、Contributor $0.73(按 Pro 4 定价折算)。Mini 出现 429 的原因尚未确认，可能是每分钟 token 上限(Mini 为每分钟 150 万 token)造成的限流，因此要得到无限流的 Mini 测量，很可能需要向 Upstage 申请提高上限。n=1，无法判断 contributor 模型与 Pro 4 性能是否相同。此后的 Solar Pro 4 实验仅使用 contributor 版本。"
       }
+    },
+    "EXP-065": {
+      "en": {
+        "name": "pi × Inkling 2 Mini (OpenRouter, PrimeIntellect) completion check (EN n=3)",
+        "hypothesis": "pi 0.87.1 with OpenRouter thinkingmachines/inkling-2-mini (pinned to PrimeIntellect fp4, thinking high, pi canonical persistence instruction, filesystem sandbox) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3)",
+        "verdict": "Verified",
+        "summary": "3/3 runs completed at iteration 1 in 3:49, 4:20 and 6:12; gate and two independent re-gradings all 13/13 · 154/154. Inkling 2 Mini is an open-weight MoE with 3.4B active parameters (26.4B total). All 194 calls were served by PrimeIntellect, and OpenRouter billed $0.037–0.075 per run, matching the list-price estimate ($0.06/$0.24 per 1M input/output tokens; reasoning tokens are billed as output). The first launch was stopped after about 45 s because the filesystem sandbox blocked pi from reading the canonical persistence-instruction file, so pi ran without it; the harness was fixed and the experiment re-run. The same defect affected the sandboxed runs of EXP-064."
+      },
+      "ja": {
+        "name": "pi × Inkling 2 Mini(OpenRouter、PrimeIntellect)完走検証(EN n=3)",
+        "hypothesis": "pi 0.87.1でOpenRouterのthinkingmachines/inkling-2-mini(PrimeIntellect fp4に固定、thinking high、pi正本の継続実行指示、ファイルシステム隔離)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)",
+        "verdict": "検証",
+        "summary": "3/3 runがイテレーション1で完走(3:49・4:20・6:12)。ゲートと独立再採点2回がすべて13/13・154/154で一致した。Inkling 2 Miniは活性3.4B(総26.4B)のオープンウェイトMoEである。194件の呼び出しはすべてPrimeIntellectが処理し、OpenRouterの請求額はrunあたり$0.037–0.075で公開単価(100万トークンあたり入力$0.06・出力$0.24、推論トークンは出力として課金)による換算と一致した。初回起動ではファイルシステム隔離がpi正本の継続実行指示ファイルの読み取りを拒否し、piが指示なしで実行していたため約45秒で停止した。ハーネスを修正して再実行した。同じ欠陥はEXP-064の隔離runにも該当する。"
+      },
+      "zh-CN": {
+        "name": "pi × Inkling 2 Mini（OpenRouter，PrimeIntellect）完成验证（EN n=3）",
+        "hypothesis": "使用 pi 0.87.1 通过 OpenRouter 运行 thinkingmachines/inkling-2-mini（固定 PrimeIntellect fp4，thinking high，pi 规范持续执行指令，文件系统隔离），可在 EN 规范 PROMPT v2 的 Ralph 循环中无人工干预、每个 run 30 次迭代与 20 分钟上限内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3）",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 在第 1 次迭代完成（3:49、4:20、6:12），闸门与两次独立复评均为 13/13 · 154/154。Inkling 2 Mini 是激活参数 3.4B（总 26.4B）的开放权重 MoE。194 次调用全部由 PrimeIntellect 处理，OpenRouter 每 run 计费 $0.037–0.075，与公开单价（每 100 万 token 输入 $0.06、输出 $0.24，推理 token 按输出计费）换算一致。首次启动时文件系统隔离阻止 pi 读取规范持续执行指令文件，pi 在没有该指令的情况下运行，因此约 45 秒后停止;修复测试框架后重新运行。同一缺陷也影响了 EXP-064 的隔离 run。"
+      }
     }
   }
 }

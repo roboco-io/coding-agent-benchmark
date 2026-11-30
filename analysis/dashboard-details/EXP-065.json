@@ -1,0 +1,206 @@
+{
+  "exp": "EXP-065",
+  "date": "2026-11-30",
+  "report": "experiments/065-pi-inkling2-mini/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "ink2mini-en-1": {
+      "iter": 1,
+      "commits": 3
+    },
+    "ink2mini-en-2": {
+      "iter": 1,
+      "commits": 2
+    },
+    "ink2mini-en-3": {
+      "iter": 1,
+      "commits": 4
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`-nc -ns -ne -np -na`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "OpenRouter API 키, 제공자 PrimeIntellect fp4 엔드포인트 고정(대체 경로 끔), 실제 과금"
+      ],
+      [
+        "모델 ID",
+        "openrouter/thinkingmachines/inkling-2-mini (pi 사용자 정의 models.json 항목, 처리 모델 thinkingmachines/inkling-2-mini-20261120)"
+      ],
+      [
+        "추론",
+        "thinking high"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), OPENROUTER_API_KEY만 노출"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초, 무개입"
+      ],
+      [
+        "프롬프트",
+        "EN 정본 v2, n=3, 순차"
+      ],
+      [
+        "날짜",
+        "2026-11-30"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`-nc -ns -ne -np -na`, canonical persistence prompt)"
+      ],
+      [
+        "Connection",
+        "OpenRouter API key, provider pinned to the PrimeIntellect fp4 endpoint (no fallback), actually billed"
+      ],
+      [
+        "Model ID",
+        "openrouter/thinkingmachines/inkling-2-mini (custom pi models.json entry, served thinkingmachines/inkling-2-mini-20261120)"
+      ],
+      [
+        "Reasoning",
+        "thinking high"
+      ],
+      [
+        "Isolation",
+        "filesystem sandbox (PI_SANDBOX=on), only OPENROUTER_API_KEY exposed"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run · 300 s stall limit, no human intervention"
+      ],
+      [
+        "Prompt",
+        "canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Date",
+        "2026-11-30"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1 (`-nc -ns -ne -np -na`、正本の持続実行指示を含む)"
+      ],
+      [
+        "接続",
+        "OpenRouter APIキー、プロバイダはPrimeIntellect fp4エンドポイントに固定（フォールバックなし）、実際に課金"
+      ],
+      [
+        "モデルID",
+        "openrouter/thinkingmachines/inkling-2-mini（piユーザー定義のmodels.json項目、処理モデルthinkingmachines/inkling-2-mini-20261120）"
+      ],
+      [
+        "推論",
+        "thinking high"
+      ],
+      [
+        "隔離",
+        "ファイルシステム隔離（PI_SANDBOX=on）、OPENROUTER_API_KEYのみ公開"
+      ],
+      [
+        "上限",
+        "30 iteration・runあたり20分・停滞300秒、無介入"
+      ],
+      [
+        "プロンプト",
+        "EN正本v2、n=3、順次"
+      ],
+      [
+        "日付",
+        "2026-11-30"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`-nc -ns -ne -np -na`，含标准持续执行指示）"
+      ],
+      [
+        "连接",
+        "OpenRouter API 密钥，提供方固定为 PrimeIntellect fp4 端点（无回退），实际计费"
+      ],
+      [
+        "模型 ID",
+        "openrouter/thinkingmachines/inkling-2-mini（pi 自定义 models.json 条目，实际处理模型 thinkingmachines/inkling-2-mini-20261120）"
+      ],
+      [
+        "推理",
+        "thinking high"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on），只暴露 OPENROUTER_API_KEY"
+      ],
+      [
+        "上限",
+        "30 次 iteration · 每 run 20 分钟 · 停滞 300 秒，无人工干预"
+      ],
+      [
+        "提示",
+        "英文标准 v2，n=3，顺序执行"
+      ],
+      [
+        "日期",
+        "2026-11-30"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "D-1 첫 기동(14:05)에서 격리 프로필이 하네스 디렉터리의 pi-persistence.md 읽기를 막아 pi가 EPERM 경고만 출력하고 지속 지침 없이 실행했다. smoke의 지침 탐침은 격리 밖에서 실행돼 이를 잡지 못했다. 약 45초 만에 중단했고(가드 추정 $0.007), 격리 프로필에 지침 파일 읽기 허용을 추가하고 smoke 탐침을 실제 run과 같은 격리 경로로 바꾼 뒤 재승인·smoke를 거쳐 다시 실행했다. 공개 3 run은 모두 수정 후 실행이며 경고 0건이다.",
+      "같은 결함이 EXP-064의 격리 run 5개에도 있었다(EXP-064 D-14, 사용자 결정으로 기록만 함).",
+      "격리로 ~/.gitignore_global 읽기(git 경고)와 /bin/ps 호출 1건(en-3)이 거부됐다. 결과에는 영향이 없었고 하네스 경로 참조는 0건이다."
+    ],
+    "en": [
+      "D-1 On the first launch (14:05) the sandbox profile blocked pi from reading pi-persistence.md in the harness directory, so pi printed an EPERM warning and ran without the persistence instruction. The smoke probe for the instruction ran outside the sandbox and did not catch it. The run was stopped after about 45 s (guard estimate $0.007). The sandbox profile now allows reading that file, and the smoke probe runs through the same sandboxed path as the real runs; after re-approval and a new smoke the experiment was re-run. All 3 published runs ran after the fix with no warning.",
+      "The same defect affected the 5 sandboxed runs of EXP-064 (EXP-064 D-14; by the user's decision it is only recorded).",
+      "The sandbox denied reads of ~/.gitignore_global (git warning) and one /bin/ps call (en-3). This did not affect the results, and no harness path was referenced."
+    ],
+    "ja": [
+      "D-1 初回起動（14:05）で、隔離プロファイルがハーネスディレクトリのpi-persistence.mdの読み取りを拒否し、piはEPERM警告を出すだけで持続指示なしに実行した。smokeの指示プローブは隔離の外で実行されていたため、これを検出できなかった。約45秒で停止し（ガード推定$0.007）、隔離プロファイルに指示ファイルの読み取り許可を追加し、smokeプローブを実際のrunと同じ隔離経路に変えたうえで、再承認とsmokeを経て再実行した。公開した3 runはすべて修正後の実行で、警告は0件である。",
+      "同じ欠陥はEXP-064の隔離run 5本にもあった（EXP-064 D-14、ユーザーの判断で記録のみ）。",
+      "隔離により~/.gitignore_globalの読み取り（gitの警告）と/bin/psの呼び出し1件（en-3）が拒否された。結果への影響はなく、ハーネスパスの参照は0件である。"
+    ],
+    "zh": [
+      "D-1 首次启动（14:05）时，隔离配置阻止了 pi 读取测试框架目录中的 pi-persistence.md，pi 只输出 EPERM 警告并在没有持续指示的情况下运行。smoke 的指示探针在隔离之外运行，因此没有发现这一问题。约 45 秒后停止（守卫估算 $0.007），在隔离配置中允许读取该指示文件，并把 smoke 探针改为与实际 run 相同的隔离路径，经重新批准和 smoke 后重新运行。公开的 3 个 run 都在修复后运行，警告为 0。",
+      "同一缺陷也影响了 EXP-064 的 5 个隔离 run（EXP-064 D-14，按用户决定仅作记录）。",
+      "隔离拒绝了读取 ~/.gitignore_global（git 警告）和 1 次 /bin/ps 调用（en-3），对结果无影响，测试框架路径引用为 0。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "3 run 모두 iteration 1에서 완주했고 커밋은 3·2·4개다.",
+      "세션 3분 49초–6분 12초, 호출 58–72회, output 39.1–68.9K(reasoning 10.7–32.1K), 요청당 최대 프롬프트 70.1–108.5K.",
+      "3 run 모두 TypeScript + Fastify + Prisma(SQLite)를 골랐고, 도구는 거의 bash만 썼다(bash 47·63·71회, en-1만 read 10회). 파일 작성도 bash로 했다.",
+      "run당 청구 $0.037–0.075, OpenRouter generation 합이 공개 단가 환산과 일치했다. 입력의 97–98%가 캐시 읽기다."
+    ],
+    "en": [
+      "All 3 runs passed at iteration 1 with 3, 2 and 4 commits.",
+      "Sessions 3 min 49 s to 6 min 12 s, 58–72 calls, output 39.1–68.9K (reasoning 10.7–32.1K), max per-request prompt 70.1–108.5K.",
+      "All 3 runs chose TypeScript + Fastify + Prisma (SQLite) and used almost only bash (47, 63 and 71 calls; only en-1 also used read, 10 times). Files were written through bash as well.",
+      "Billed $0.037–0.075 per run; the OpenRouter generation sum matched the public-price conversion. 97–98% of input was cache reads."
+    ],
+    "ja": [
+      "3 runすべてがiteration 1で合格し、コミットは3・2・4個。",
+      "セッション3分49秒–6分12秒、呼び出し58–72回、output 39.1–68.9K（reasoning 10.7–32.1K）、リクエストあたり最大プロンプト70.1–108.5K。",
+      "3 runすべてがTypeScript + Fastify + Prisma（SQLite）を選び、ツールはほぼbashのみを使った（bash 47・63・71回、en-1のみread 10回）。ファイルの作成もbashで行った。",
+      "runあたりの請求額は$0.037–0.075で、OpenRouterのgeneration合計が公開単価による換算と一致した。入力の97–98%がキャッシュ読み取り。"
+    ],
+    "zh": [
+      "3 个 run 都在 iteration 1 通过，提交 3、2、4 次。",
+      "会话 3 分 49 秒–6 分 12 秒，调用 58–72 次，output 39.1–68.9K（reasoning 10.7–32.1K），单次请求最大提示 70.1–108.5K。",
+      "3 个 run 都选择了 TypeScript + Fastify + Prisma（SQLite），工具几乎只用 bash（bash 47、63、71 次，仅 en-1 另用 read 10 次），文件也通过 bash 写入。",
+      "每 run 计费 $0.037–0.075，OpenRouter generation 之和与公开单价折算一致。输入的 97–98% 为缓存读取。"
+    ]
+  }
+}

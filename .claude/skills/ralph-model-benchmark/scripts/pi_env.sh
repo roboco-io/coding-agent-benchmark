@@ -24,6 +24,10 @@ pi_sandbox_profile() {  # $1 리포 경로 $2 세션 디렉터리
   for p in "${rw[@]}"; do printf '(allow file-read-data file-write* (subpath "%s"))' "$p"; done
   for p in "${ro[@]}"; do printf '(allow file-read-data (subpath "%s"))' "$p"; done
   printf '(allow file-read-data (literal "%s/.gitconfig") (literal "%s/.tool-versions"))' "$h" "$h"
+  # --append-system-prompt 지침 파일은 하네스 디렉터리에 있으므로 그 파일만 읽기 허용 (EXP-065 D-1: 미허용 시 EPERM 경고만 내고 지침 없이 실행 — EXP-064 sb run 전부 해당)
+  printf '(allow file-read-data (literal "%s/pi-persistence.md"))' "$BASE"
+  [ -n "${PI_APPEND_SYSTEM_PROMPT:-}" ] && [ -f "$PI_APPEND_SYSTEM_PROMPT" ] && printf '(allow file-read-data (literal "%s"))' "$PI_APPEND_SYSTEM_PROMPT"
+  return 0
 }
 # 사용: pi_exec <리포> <세션 디렉터리> pi 인자... (PI_SANDBOX=on이면 sandbox-exec로 감싼다)
 pi_exec() {

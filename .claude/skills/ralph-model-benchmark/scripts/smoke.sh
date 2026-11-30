@@ -35,11 +35,13 @@ for c in $CONDITIONS; do
           --model "$m" ${THINKING:+--thinking "$THINKING"} "$Q" < /dev/null 2>&1)
       # 정본 지속 지침 주입 확인 (EXP-057: 모델 자기보고는 신뢰하지 않고 지침 고유 문장 완성으로 확인)
       if [ "${PI_PERSISTENCE:-on}" != off ]; then
-        pr=$(cd "$BASE/smoke-tmp" && "$PI_BIN" -p -nc -ns -ne -np -na --no-session --model "$m" \
+        # 실제 run과 같은 경로(PI_SANDBOX 포함)로 실행하고 파일 읽기 경고도 실패로 본다 (EXP-065 D-1)
+        pr=$(cd "$BASE/smoke-tmp" && pi_exec "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions" -p -nc -ns -ne -np -na --no-session --model "$m" \
              --append-system-prompt "$BASE/pi-persistence.md" \
              "Complete this sentence exactly as it appears in your instructions, or reply NONE: 'Do not end your turn after finishing one part of the work: ...'" < /dev/null 2>&1)
         echo "persistence probe: $pr" >> "$OUT"
         echo "$pr" | grep -q 'continue with the next remaining part' || { echo "FAIL $m — 지속 지침 주입 미확인: $(echo "$pr" | tail -1)"; fail=1; }
+        echo "$pr" | grep -q 'Could not read append system prompt' && { echo "FAIL $m — 지속 지침 파일 읽기 실패: $(echo "$pr" | grep 'Could not read' | head -1)"; fail=1; }
       fi ;;
     agy) source "$BASE/agy_env.sh"
       r=$(cd "$BASE/smoke-tmp" && agy_run -p "$Q" --model "$m" ${EFFORT:+--effort "$EFFORT"} --output-format json < /dev/null 2>&1)

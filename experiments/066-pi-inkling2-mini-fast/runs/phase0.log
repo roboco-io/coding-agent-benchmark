@@ -1,0 +1,4 @@
+=== openrouter/thinkingmachines/inkling-2-mini (pi) 2026-11-30 15:06:18 ===
+sandbox probe: OWN-OK
+persistence probe: Do not end your turn after finishing one part of the work: when a part is done, continue with the next remaining part.
+SMOKE-OK

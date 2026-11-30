@@ -1204,6 +1204,26 @@
         "verdict": "已验证",
         "summary": "3/3 个 run 在第 1 次迭代完成（3:49、4:20、6:12），闸门与两次独立复评均为 13/13 · 154/154。Inkling 2 Mini 是激活参数 3.4B（总 26.4B）的开放权重 MoE。194 次调用全部由 PrimeIntellect 处理，OpenRouter 每 run 计费 $0.037–0.075，与公开单价（每 100 万 token 输入 $0.06、输出 $0.24，推理 token 按输出计费）换算一致。首次启动时文件系统隔离阻止 pi 读取规范持续执行指令文件，pi 在没有该指令的情况下运行，因此约 45 秒后停止;修复测试框架后重新运行。同一缺陷也影响了 EXP-064 的隔离 run。"
       }
+    },
+    "EXP-066": {
+      "en": {
+        "name": "pi × Inkling 2 Mini (OpenRouter, PrimeIntellect fast endpoint) completion check (EN n=3)",
+        "hypothesis": "pi 0.87.1 with OpenRouter thinkingmachines/inkling-2-mini pinned to the PrimeIntellect fast endpoint (thinking high, pi canonical persistence instruction, filesystem sandbox) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3; only the endpoint differs from EXP-065)",
+        "verdict": "Verified",
+        "summary": "3/3 runs completed at iteration 1 in 2:37, 4:18 and 3:14; gate and two independent re-gradings all 13/13 · 154/154. All 212 calls were served by PrimeIntellect, and OpenRouter billed $0.101–0.224 per run, matching the fast-endpoint list price ($0.15/$0.60 per 1M input/output tokens, 2.5x the standard endpoint). Compared with EXP-065 on the standard fp4 endpoint, run the same day, the median session was shorter (3:14 vs 4:20), but the ranges overlap and each condition has only 3 runs, so no speed difference between the endpoints is claimed. Cost per run was about 2–4x that of EXP-065."
+      },
+      "ja": {
+        "name": "pi × Inkling 2 Mini(OpenRouter、PrimeIntellect fastエンドポイント)完走検証(EN n=3)",
+        "hypothesis": "pi 0.87.1でOpenRouterのthinkingmachines/inkling-2-miniをPrimeIntellect fastエンドポイントに固定して動かせば(thinking high、pi正本の継続実行指示、ファイルシステム隔離)、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3、EXP-065とはエンドポイントのみ異なる)",
+        "verdict": "検証",
+        "summary": "3/3 runがイテレーション1で完走(2:37・4:18・3:14)。ゲートと独立再採点2回がすべて13/13・154/154で一致した。212件の呼び出しはすべてPrimeIntellectが処理し、OpenRouterの請求額はrunあたり$0.101–0.224でfastエンドポイントの公開単価(100万トークンあたり入力$0.15・出力$0.60、標準の2.5倍)による換算と一致した。同日に標準fp4エンドポイントで実行したEXP-065と比べるとセッション時間の中央値は短かった(3:14対4:20)が、範囲が重なり各条件3 runのみのため、エンドポイント間の速度差は主張しない。runあたりのコストはEXP-065の約2–4倍だった。"
+      },
+      "zh-CN": {
+        "name": "pi × Inkling 2 Mini（OpenRouter，PrimeIntellect fast 端点）完成验证（EN n=3）",
+        "hypothesis": "使用 pi 0.87.1 通过 OpenRouter 运行 thinkingmachines/inkling-2-mini 并固定到 PrimeIntellect fast 端点（thinking high，pi 规范持续执行指令，文件系统隔离），可在 EN 规范 PROMPT v2 的 Ralph 循环中无人工干预、每个 run 30 次迭代与 20 分钟上限内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3，与 EXP-065 仅端点不同）",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 在第 1 次迭代完成（2:37、4:18、3:14），闸门与两次独立复评均为 13/13 · 154/154。212 次调用全部由 PrimeIntellect 处理，OpenRouter 每 run 计费 $0.101–0.224，与 fast 端点公开单价（每 100 万 token 输入 $0.15、输出 $0.60，为标准端点的 2.5 倍）换算一致。与同一天在标准 fp4 端点运行的 EXP-065 相比，会话时间中位数更短（3:14 对 4:20），但范围重叠且每个条件只有 3 个 run，因此不主张端点之间存在速度差异。每 run 成本约为 EXP-065 的 2–4 倍。"
+      }
     }
   }
 }

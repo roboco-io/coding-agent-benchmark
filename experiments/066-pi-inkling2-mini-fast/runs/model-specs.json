@@ -1,0 +1,17 @@
+{
+ "openrouter/thinkingmachines/inkling-2-mini": {
+  "provider": "OpenRouter (https://openrouter.ai/api/v1), 제공자 PrimeIntellect fast 엔드포인트 고정(openRouterRouting only=[primeintellect/fast], allow_fallbacks=false), pi 사용자 정의 models.json(pi 0.87.1 내장 openrouter inkling-small 정의 기반)",
+  "context_window": 1048576,
+  "max_output": 65536,
+  "context_source": "OpenRouter GET /api/v1/models/<id>/endpoints, 2026-11-30 — primeintellect/fast 엔드포인트 context_length 1048576, max_completion_tokens 65536, quantization fp4, tools 지원. 모델 등록 2026-11-21 (설명: 오픈 웨이트 MoE 26.4B 전체·3.4B 활성)",
+  "billing": "api",
+  "pricing": {
+   "input": 0.15,
+   "output": 0.6,
+   "cache_read": 0.03,
+   "tiers": [],
+   "source": "OpenRouter GET /api/v1/models/<id>/endpoints, 2026-11-30 — primeintellect/fast pricing(prompt 0.15, completion 0.60, input_cache_read 0.03 / 100만 토큰, 구간 단가 없음, quantization fp4). 2026-11-30 라우팅 시험 호출 cost가 이 단가와 일치",
+   "checked_at": "2026-11-30"
+  }
+ }
+}

@@ -20,7 +20,7 @@
 
 > 以下の表と実験別要約は [`scripts/update_readme_results.py`](scripts/update_readme_results.py) が各実験の `report.md` から自動生成する（英・日・中の README は [`scripts/readme_i18n.json`](scripts/readme_i18n.json) の翻訳を使用）。実験が終わり `report.md` がコミットされる際に pre-commit フックが自動実行する（手動実行: `python3 scripts/update_readme_results.py`）。
 
-**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-065（2026-11-30）
+**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-066（2026-11-30）
 
 **🔤 姉妹リポジトリ — 言語比較**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([ダッシュボード](https://roboco.io/language-benchmark/))は、モデル・ハーネスを固定し、同じ RealWorld バックエンドを実装言語(TypeScript、Python、Go、Rust、C++)別に比較する。
 
@@ -91,6 +91,7 @@
 | [EXP-063](experiments/063-agy-gemini4/report.md) Antigravity CLI × Gemini 4 Carbon・Neon・Hydrogen(サブスクリプション認証)完走検証(モデルごとEN n=3) | M-54: agy 1.5.14でgemini-4-carbon・gemini-4-neon・gemini-4-hydrogen(effort high、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・30分以内に完走できる(モデルごとEN n=3) | **検証** | Antigravity CLI (agy) 1.5.14 |
 | [EXP-064](experiments/064-pi-upstage-solar/report.md) pi × Upstage Solar Mini 4.5 Preview(ファイルシステム隔離、公開EN n=2・参考n=3)・Solar Pro 4・Solar Pro 4 Contributor(各EN n=1)完走探索 | M-55: pi 0.87.1でUpstage solar-mini-4-5-preview・solar-pro-4・solar-pro-4-contributor(thinking high、pi正本の継続実行指示)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・40分(非正本)以内に完走できる(モデルごとEN n=1、探索。のちにMini 4.5 Previewはファイルシステム隔離下で再測定し、スロットリングを受けた隔離runの後に追加した隔離2 run(n=2)のみ公開) | **探索 — 公開4/4完走** | pi 0.87.1 |
 | [EXP-065](experiments/065-pi-inkling2-mini/report.md) pi × Inkling 2 Mini(OpenRouter、PrimeIntellect)完走検証(EN n=3) | M-56: pi 0.87.1でOpenRouterのthinkingmachines/inkling-2-mini(PrimeIntellect fp4に固定、thinking high、pi正本の継続実行指示、ファイルシステム隔離)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | pi 0.87.1 |
+| [EXP-066](experiments/066-pi-inkling2-mini-fast/report.md) pi × Inkling 2 Mini(OpenRouter、PrimeIntellect fastエンドポイント)完走検証(EN n=3) | M-57: pi 0.87.1でOpenRouterのthinkingmachines/inkling-2-miniをPrimeIntellect fastエンドポイントに固定して動かせば(thinking high、pi正本の継続実行指示、ファイルシステム隔離)、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3、EXP-065とはエンドポイントのみ異なる) | **検証** | pi 0.87.1 |
 
 **EXP-001 — Ralphループ vs Plan-then-execute** (観測範囲で棄却)  
 重複除去後のトークン代理指標はPTE 1,128,420、Ralph 136,506（8.27倍）。採点セットが異なるため同品質の費用比較ではない。 → [レポート](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -265,6 +266,9 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 
 **EXP-065 — pi × Inkling 2 Mini(OpenRouter、PrimeIntellect)完走検証(EN n=3)** (検証)  
 3/3 runがイテレーション1で完走(3:49・4:20・6:12)。ゲートと独立再採点2回がすべて13/13・154/154で一致した。Inkling 2 Miniは活性3.4B(総26.4B)のオープンウェイトMoEである。194件の呼び出しはすべてPrimeIntellectが処理し、OpenRouterの請求額はrunあたり$0.037–0.075で公開単価(100万トークンあたり入力$0.06・出力$0.24、推論トークンは出力として課金)による換算と一致した。初回起動ではファイルシステム隔離がpi正本の継続実行指示ファイルの読み取りを拒否し、piが指示なしで実行していたため約45秒で停止した。ハーネスを修正して再実行した。同じ欠陥はEXP-064の隔離runにも該当する。 → [レポート](experiments/065-pi-inkling2-mini/report.md)
+
+**EXP-066 — pi × Inkling 2 Mini(OpenRouter、PrimeIntellect fastエンドポイント)完走検証(EN n=3)** (検証)  
+3/3 runがイテレーション1で完走(2:37・4:18・3:14)。ゲートと独立再採点2回がすべて13/13・154/154で一致した。212件の呼び出しはすべてPrimeIntellectが処理し、OpenRouterの請求額はrunあたり$0.101–0.224でfastエンドポイントの公開単価(100万トークンあたり入力$0.15・出力$0.60、標準の2.5倍)による換算と一致した。同日に標準fp4エンドポイントで実行したEXP-065と比べるとセッション時間の中央値は短かった(3:14対4:20)が、範囲が重なり各条件3 runのみのため、エンドポイント間の速度差は主張しない。runあたりのコストはEXP-065の約2–4倍だった。 → [レポート](experiments/066-pi-inkling2-mini-fast/report.md)
 
 <!-- RESULTS:END -->
 

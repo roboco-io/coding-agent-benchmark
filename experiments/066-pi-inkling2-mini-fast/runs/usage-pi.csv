@@ -1,0 +1,4 @@
+run,files,assistant_msgs,usage_entries,dup_skipped,missing_usage,input,output,cacheRead,cacheWrite,reasoning,proxy
+ink2fast-en-1,1,56,0,0,0,53495,34345,2424704,0,12670,87840
+ink2fast-en-2,1,95,0,0,0,62020,59181,5956480,0,25184,121201
+ink2fast-en-3,1,61,0,0,0,42867,42466,2757120,0,18846,85333

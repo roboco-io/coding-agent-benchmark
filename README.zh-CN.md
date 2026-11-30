@@ -20,7 +20,7 @@
 
 > 下表与各实验摘要由 [`scripts/update_readme_results.py`](scripts/update_readme_results.py) 根据各实验的 `report.md` 自动生成（英·日·中 README 使用 [`scripts/readme_i18n.json`](scripts/readme_i18n.json) 中的翻译）。实验结束提交 `report.md` 时，pre-commit 钩子会自动执行（手动执行：`python3 scripts/update_readme_results.py`）。
 
-**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-065（2026-11-30）
+**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-066（2026-11-30）
 
 **🔤 姊妹仓库 — 语言比较**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([仪表板](https://roboco.io/language-benchmark/))固定模型与工具组合,按实现语言(TypeScript、Python、Go、Rust、C++)比较同一个 RealWorld 后端。
 
@@ -91,6 +91,7 @@
 | [EXP-063](experiments/063-agy-gemini4/report.md) Antigravity CLI × Gemini 4 Carbon・Neon・Hydrogen(订阅认证)完成验证(每个模型 EN n=3) | M-54: 在 agy 1.5.14 中运行 gemini-4-carbon、gemini-4-neon、gemini-4-hydrogen(effort high，Google 账号订阅认证)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、30 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154)(每个模型 EN n=3) | **已验证** | Antigravity CLI (agy) 1.5.14 |
 | [EXP-064](experiments/064-pi-upstage-solar/report.md) pi × Upstage Solar Mini 4.5 Preview(文件系统隔离，公开 EN n=2、参考 n=3)・Solar Pro 4・Solar Pro 4 Contributor(各 EN n=1)完成探索 | M-55: 在 pi 0.87.1 中运行 Upstage solar-mini-4-5-preview、solar-pro-4、solar-pro-4-contributor(thinking high，pi 正本持续执行指令)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、40 分钟(非正本)上限内完成 RealWorld 后端(Hurl 13/13・154/154)(每个模型 EN n=1，探索；之后 Mini 4.5 Preview 在文件系统隔离下重新测量，仅公开在受限流 run 之后追加的 2 个隔离 run，n=2) | **探索 — 公开 4/4 完成** | pi 0.87.1 |
 | [EXP-065](experiments/065-pi-inkling2-mini/report.md) pi × Inkling 2 Mini（OpenRouter，PrimeIntellect）完成验证（EN n=3） | M-56: 使用 pi 0.87.1 通过 OpenRouter 运行 thinkingmachines/inkling-2-mini（固定 PrimeIntellect fp4，thinking high，pi 规范持续执行指令，文件系统隔离），可在 EN 规范 PROMPT v2 的 Ralph 循环中无人工干预、每个 run 30 次迭代与 20 分钟上限内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3） | **已验证** | pi 0.87.1 |
+| [EXP-066](experiments/066-pi-inkling2-mini-fast/report.md) pi × Inkling 2 Mini（OpenRouter，PrimeIntellect fast 端点）完成验证（EN n=3） | M-57: 使用 pi 0.87.1 通过 OpenRouter 运行 thinkingmachines/inkling-2-mini 并固定到 PrimeIntellect fast 端点（thinking high，pi 规范持续执行指令，文件系统隔离），可在 EN 规范 PROMPT v2 的 Ralph 循环中无人工干预、每个 run 30 次迭代与 20 分钟上限内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3，与 EXP-065 仅端点不同） | **已验证** | pi 0.87.1 |
 
 **EXP-001 — Ralph 循环 vs Plan-then-execute** (在观测范围内否定)  
 去重后的 token 代理指标：PTE 1,128,420，Ralph 136,506（8.27倍）。评分集不同，不能作为同等质量的成本比较。 → [报告](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -265,6 +266,9 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 
 **EXP-065 — pi × Inkling 2 Mini（OpenRouter，PrimeIntellect）完成验证（EN n=3）** (已验证)  
 3/3 个 run 在第 1 次迭代完成（3:49、4:20、6:12），闸门与两次独立复评均为 13/13 · 154/154。Inkling 2 Mini 是激活参数 3.4B（总 26.4B）的开放权重 MoE。194 次调用全部由 PrimeIntellect 处理，OpenRouter 每 run 计费 $0.037–0.075，与公开单价（每 100 万 token 输入 $0.06、输出 $0.24，推理 token 按输出计费）换算一致。首次启动时文件系统隔离阻止 pi 读取规范持续执行指令文件，pi 在没有该指令的情况下运行，因此约 45 秒后停止;修复测试框架后重新运行。同一缺陷也影响了 EXP-064 的隔离 run。 → [报告](experiments/065-pi-inkling2-mini/report.md)
+
+**EXP-066 — pi × Inkling 2 Mini（OpenRouter，PrimeIntellect fast 端点）完成验证（EN n=3）** (已验证)  
+3/3 个 run 在第 1 次迭代完成（2:37、4:18、3:14），闸门与两次独立复评均为 13/13 · 154/154。212 次调用全部由 PrimeIntellect 处理，OpenRouter 每 run 计费 $0.101–0.224，与 fast 端点公开单价（每 100 万 token 输入 $0.15、输出 $0.60，为标准端点的 2.5 倍）换算一致。与同一天在标准 fp4 端点运行的 EXP-065 相比，会话时间中位数更短（3:14 对 4:20），但范围重叠且每个条件只有 3 个 run，因此不主张端点之间存在速度差异。每 run 成本约为 EXP-065 的 2–4 倍。 → [报告](experiments/066-pi-inkling2-mini-fast/report.md)
 
 <!-- RESULTS:END -->
 

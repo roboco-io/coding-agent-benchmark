@@ -20,7 +20,7 @@
 
 > 아래 표와 실험별 요약은 [`scripts/update_readme_results.py`](scripts/update_readme_results.py)가 각 실험의 `report.md`에서 자동 생성한다(영·일·중 README는 [`scripts/readme_i18n.json`](scripts/readme_i18n.json)의 번역을 사용). 실험이 끝나 `report.md`가 커밋될 때 pre-commit 훅이 자동 실행한다 (수동 실행: `python3 scripts/update_readme_results.py`).
 
-**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-065 (2026-11-30)
+**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-066 (2026-11-30)
 
 **🔤 자매 리포 — 언어 비교**: [language-benchmark](https://github.com/roboco-io/language-benchmark) ([대시보드](https://roboco.io/language-benchmark/))는 모델·하네스를 고정하고 같은 RealWorld 백엔드를 구현 언어(TypeScript, Python, Go, Rust, C++)별로 비교한다.
 
@@ -91,6 +91,7 @@
 | [EXP-063](experiments/063-agy-gemini4/report.md) Antigravity CLI × Gemini 4 Carbon·Neon·Hydrogen (구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-54: agy 1.5.14 × `gemini-4-carbon`·`gemini-4-neon`·`gemini-4-hydrogen`(effort high, Google 계정 구독 인증)은 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 30분·30 iteration 안에 무개입 완주할 수 있다 (모델별 EN n=3). | **검증** | Antigravity CLI (agy) 1.5.14 |
 | [EXP-064](experiments/064-pi-upstage-solar/report.md) pi × Upstage Solar Mini 4.5 Preview(파일 시스템 격리, EN 공개 n=2·참고 n=3)·Solar Pro 4·Solar Pro 4 Contributor(EN 각 n=1) 랄프 루프 완주 탐색 | M-55: pi 0.87.1 × Upstage `solar-mini-4-5-preview`·`solar-pro-4`·`solar-pro-4-contributor`(thinking high, pi 정본 지속 지침)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 40분(비정본)·30 iteration 안에 무개입 완주할 수 있다 (모델별 EN n=1, 탐색. 이후 사용자 지시로 Mini 4.5 Preview는 파일 시스템 격리 조건으로 다시 측정했고, 429 스로틀링이 있던 격리 3 run을 참고 자료로 내린 뒤 추가로 실행한 격리 2 run(n=2)만 공개 결과로 쓴다). | **탐색 — 공개 4/4 완주 관측** | pi 0.87.1 |
 | [EXP-065](experiments/065-pi-inkling2-mini/report.md) pi × Inkling 2 Mini (OpenRouter, PrimeIntellect) 완주 검증 (EN n=3) | M-56: pi 0.87.1 × OpenRouter `thinkingmachines/inkling-2-mini`(PrimeIntellect fp4 고정, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
+| [EXP-066](experiments/066-pi-inkling2-mini-fast/report.md) pi × Inkling 2 Mini (OpenRouter, PrimeIntellect fast) 완주 검증 (EN n=3) | M-57: pi 0.87.1 × OpenRouter `thinkingmachines/inkling-2-mini`(PrimeIntellect fast 엔드포인트 고정, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
 
 **EXP-001 — Ralph loop vs Plan-then-execute** (기각 (관측 범위 한정))  
 보관 로그의 토큰 대리지표는 PTE 1,128,420, Ralph 136,506으로 약 8.27배. 동일 품질의 비용 우위로 일반화하지 않는다. → [보고서](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -265,6 +266,9 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 
 **EXP-065 — pi × Inkling 2 Mini (OpenRouter, PrimeIntellect) 완주 검증 (EN n=3)** (검증)  
 3/3 run이 iteration 1에서 완주했다(세션 3:49·4:20·6:12). 게이트와 독립 재검증 2회가 모두 13/13·154/154로 일치했고, OpenRouter 청구액은 run당 $0.037–0.075로 공개 단가 환산값과 같았다. → [보고서](experiments/065-pi-inkling2-mini/report.md)
+
+**EXP-066 — pi × Inkling 2 Mini (OpenRouter, PrimeIntellect fast) 완주 검증 (EN n=3)** (검증)  
+3/3 run이 iteration 1에서 완주했다(세션 2:37·4:18·3:14). 게이트와 독립 재검증 2회가 모두 13/13·154/154로 일치했고, OpenRouter 청구액은 run당 $0.101–0.224로 fast 공개 단가 환산값과 같았다. → [보고서](experiments/066-pi-inkling2-mini-fast/report.md)
 
 <!-- RESULTS:END -->
 

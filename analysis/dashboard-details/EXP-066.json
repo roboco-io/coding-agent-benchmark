@@ -1,0 +1,206 @@
+{
+  "exp": "EXP-066",
+  "date": "2026-11-30",
+  "report": "experiments/066-pi-inkling2-mini-fast/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "ink2fast-en-1": {
+      "iter": 1,
+      "commits": 2
+    },
+    "ink2fast-en-2": {
+      "iter": 1,
+      "commits": 4
+    },
+    "ink2fast-en-3": {
+      "iter": 1,
+      "commits": 4
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`-nc -ns -ne -np -na`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "OpenRouter API 키, 제공자 PrimeIntellect fast 엔드포인트 고정(대체 경로 끔), 실제 과금"
+      ],
+      [
+        "모델 ID",
+        "openrouter/thinkingmachines/inkling-2-mini (pi 사용자 정의 models.json 항목, 응답 thinkingmachines/inkling-2-mini-20261120)"
+      ],
+      [
+        "추론",
+        "thinking high"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), OPENROUTER_API_KEY만 노출"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초, 사람 개입 없음"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, n=3, 순차"
+      ],
+      [
+        "실행일",
+        "2026-11-30 (EXP-065 직후, 엔드포인트·단가만 다름)"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`-nc -ns -ne -np -na`, canonical persistence prompt)"
+      ],
+      [
+        "Connection",
+        "OpenRouter API key, provider pinned to the PrimeIntellect fast endpoint (no fallback), actually billed"
+      ],
+      [
+        "Model ID",
+        "openrouter/thinkingmachines/inkling-2-mini (custom pi models.json entry, served thinkingmachines/inkling-2-mini-20261120)"
+      ],
+      [
+        "Reasoning",
+        "thinking high"
+      ],
+      [
+        "Isolation",
+        "filesystem sandbox (PI_SANDBOX=on), only OPENROUTER_API_KEY exposed"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run · 300 s stall limit, no human intervention"
+      ],
+      [
+        "Prompt",
+        "canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Date",
+        "2026-11-30 (right after EXP-065; only the endpoint and price differ)"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1（`-nc -ns -ne -np -na`、正本の持続実行指示を含む）"
+      ],
+      [
+        "接続",
+        "OpenRouter APIキー、プロバイダはPrimeIntellect fastエンドポイントに固定（フォールバックなし）、実課金"
+      ],
+      [
+        "モデルID",
+        "openrouter/thinkingmachines/inkling-2-mini（piユーザー定義のmodels.json項目、応答thinkingmachines/inkling-2-mini-20261120）"
+      ],
+      [
+        "推論",
+        "thinking high"
+      ],
+      [
+        "隔離",
+        "ファイルシステム隔離（PI_SANDBOX=on）、OPENROUTER_API_KEYのみ公開"
+      ],
+      [
+        "上限",
+        "30 iteration・runあたり20分・停滞300秒、人の介入なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、n=3、順次"
+      ],
+      [
+        "実行日",
+        "2026-11-30（EXP-065の直後、エンドポイントと単価のみ異なる）"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`-nc -ns -ne -np -na`，含标准持续执行指示）"
+      ],
+      [
+        "连接",
+        "OpenRouter API 密钥，提供方固定为 PrimeIntellect fast 端点（无回退），实际计费"
+      ],
+      [
+        "模型 ID",
+        "openrouter/thinkingmachines/inkling-2-mini（pi 自定义 models.json 条目，响应 thinkingmachines/inkling-2-mini-20261120）"
+      ],
+      [
+        "推理",
+        "thinking high"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on），仅暴露 OPENROUTER_API_KEY"
+      ],
+      [
+        "上限",
+        "30 次 iteration · 每 run 20 分钟 · 停滞 300 秒，无人工干预"
+      ],
+      [
+        "提示词",
+        "标准 EN v2，n=3，顺序执行"
+      ],
+      [
+        "日期",
+        "2026-11-30（紧接 EXP-065，仅端点和单价不同）"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "없음. smoke는 첫 시도에 PASS했고, EXP-065 D-1 수정 후 경로(격리 안)로 지속 지침 주입을 확인했다. 3 run 실행 로그에 지침 파일 읽기 실패 경고는 0건이다.",
+      "OpenRouter 기록에는 제공자 이름(PrimeIntellect)만 남아 fp4·flex·fast 엔드포인트를 구분할 수 없다. 호출별 청구액이 fast 단가와 일치하므로 fast 엔드포인트로 본다.",
+      "격리가 ~/.gitignore_global 읽기(git 경고)와 /bin/ps 호출 1건(en-1)을 거부했다. 결과에는 영향이 없었고 하네스 경로 참조는 없었다."
+    ],
+    "en": [
+      "None. The smoke test passed on the first try and confirmed the persistence instruction through the sandboxed path fixed in EXP-065 D-1. The 3 run logs contain no instruction-file read warning.",
+      "OpenRouter's records name only the provider (PrimeIntellect), which does not distinguish the fp4, flex and fast endpoints. The per-call billed amounts match the fast price, so the calls are taken as served by the fast endpoint.",
+      "The sandbox denied reads of ~/.gitignore_global (git warning) and one /bin/ps call (en-1). This did not affect the results, and no harness path was referenced."
+    ],
+    "ja": [
+      "なし。smokeは初回でPASSし、EXP-065 D-1の修正後の経路（隔離内）で持続指示の注入を確認した。3 runの実行ログに指示ファイル読み取り失敗の警告は0件。",
+      "OpenRouterの記録にはプロバイダ名（PrimeIntellect）しか残らず、fp4・flex・fastエンドポイントを区別できない。呼び出しごとの請求額がfastの単価と一致するため、fastエンドポイントによる処理とみなす。",
+      "隔離が~/.gitignore_globalの読み取り（gitの警告）と/bin/psの呼び出し1件（en-1）を拒否した。結果への影響はなく、ハーネスのパス参照もなかった。"
+    ],
+    "zh": [
+      "无。smoke 首次即 PASS，并通过 EXP-065 D-1 修复后的路径（隔离内）确认持续指示已注入。3 个 run 的执行日志中没有指示文件读取失败警告。",
+      "OpenRouter 记录只留下提供方名称（PrimeIntellect），无法区分 fp4、flex 和 fast 端点。逐次调用的计费金额与 fast 单价一致，因此视为由 fast 端点处理。",
+      "隔离拒绝了 ~/.gitignore_global 的读取（git 警告）和 1 次 /bin/ps 调用（en-1）。对结果没有影响，也没有引用测试框架路径。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "3 run 모두 iteration 1에 통과했고 커밋은 2·4·4개다.",
+      "세션 2분 37초–4분 18초, 호출 56–95회, output 34.3–59.2K(reasoning 12.7–25.2K), 요청당 최대 프롬프트 75.8–108.8K.",
+      "3 run 모두 TypeScript + Fastify + Prisma(SQLite)를 골랐고 도구는 거의 bash만 썼다(55·93·60회, en-2만 read 1회). 파일 작성도 bash로 했다.",
+      "run당 청구 $0.101–0.224로 OpenRouter generation 합이 fast 공개 단가 환산과 일치했다. 입력의 98–99%가 캐시 읽기였다. 호출당 모델 대기는 1.9–2.0초(EXP-065 2.5–3.8초)였으나 n=3이라 엔드포인트 차이로 단정하지 않는다."
+    ],
+    "en": [
+      "All 3 runs passed at iteration 1 with 2, 4 and 4 commits.",
+      "Sessions 2 min 37 s to 4 min 18 s, 56–95 calls, output 34.3–59.2K (reasoning 12.7–25.2K), max per-request prompt 75.8–108.8K.",
+      "All 3 runs chose TypeScript + Fastify + Prisma (SQLite) and used almost only bash (55, 93 and 60 calls; only en-2 also used read, once). Files were written through bash as well.",
+      "Billed $0.101–0.224 per run; the OpenRouter generation sum matched the conversion at the fast endpoint's public price. 98–99% of input was cache reads. Model wait per call was 1.9–2.0 s (EXP-065: 2.5–3.8 s), but with n=3 this is not attributed to the endpoint."
+    ],
+    "ja": [
+      "3 runすべてがiteration 1で合格し、コミットは2・4・4個。",
+      "セッション2分37秒–4分18秒、呼び出し56–95回、output 34.3–59.2K（reasoning 12.7–25.2K）、リクエストあたり最大プロンプト75.8–108.8K。",
+      "3 runすべてがTypeScript + Fastify + Prisma（SQLite）を選び、ツールはほぼbashのみ（55・93・60回、en-2のみread 1回）。ファイル作成もbashで行った。",
+      "runあたりの請求は$0.101–0.224で、OpenRouter generationの合計がfastの公開単価による換算と一致した。入力の98–99%がキャッシュ読み取り。呼び出しあたりのモデル待ちは1.9–2.0秒（EXP-065は2.5–3.8秒）だったが、n=3のためエンドポイントの差とは断定しない。"
+    ],
+    "zh": [
+      "3 个 run 都在 iteration 1 通过，提交 2、4、4 次。",
+      "会话 2 分 37 秒–4 分 18 秒，调用 56–95 次，output 34.3–59.2K（reasoning 12.7–25.2K），单次请求最大提示词 75.8–108.8K。",
+      "3 个 run 都选择了 TypeScript + Fastify + Prisma（SQLite），工具几乎只用 bash（55、93、60 次；只有 en-2 另用 read 1 次），文件也通过 bash 写入。",
+      "每 run 计费 $0.101–0.224，OpenRouter generation 合计与 fast 公开单价换算一致。98–99% 的输入是缓存读取。每次调用的模型等待为 1.9–2.0 秒（EXP-065 为 2.5–3.8 秒），但 n=3，不归因于端点差异。"
+    ]
+  }
+}

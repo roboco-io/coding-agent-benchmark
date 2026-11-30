@@ -372,5 +372,14 @@
     "output": 0.24,
     "src": "OpenRouter GET /api/v1/models/thinkingmachines/inkling-2-mini/endpoints (primeintellect/fp4 endpoint; input_cache_write not listed, cacheWrite recorded 0)",
     "checked": "2026-11-30"
+  },
+  "inkling-2-mini (fast)": {
+    "input": 0.15,
+    "cache_read": 0.03,
+    "cache_write_5m": 0.15,
+    "cache_write_1h": 0.15,
+    "output": 0.6,
+    "src": "OpenRouter GET /api/v1/models/thinkingmachines/inkling-2-mini/endpoints (primeintellect/fast endpoint; input_cache_write not listed, cacheWrite recorded 0)",
+    "checked": "2026-11-30"
   }
 }

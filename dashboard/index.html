@@ -639,7 +639,7 @@ const M = [
   { name:"pi × inkling-2-mini", base:"inkling-2-mini", pers:true, stack:"pi", provider:"OpenRouter (PrimeIntellect)", meas:"pi jsonl",
     en:{ exp:"EXP-065", t:[3.82,4.33,6.21], c:[3,2,4], o:[39.1,55.7,68.9], usd:[0.0374,0.0531,0.0745], done:"3/3", iter:"iterAll1" },
     ko:null, koNote:"notePi" },
-  { name:"pi × inkling-2-mini (fast)", base:"inkling-2-mini", pers:true, stack:"pi", provider:"OpenRouter (PrimeIntellect fast)", meas:"pi jsonl",
+  { name:"pi × inkling-2-mini (fast)", base:"inkling-2-mini", disp:"inkling-2-mini (fast)", pers:true, stack:"pi", provider:"OpenRouter (PrimeIntellect fast)", meas:"pi jsonl",
     en:{ exp:"EXP-066", t:[2.62,4.31,3.24], c:[2,4,4], o:[34.3,59.2,42.5], usd:[0.1014,0.2235,0.1146], done:"3/3", iter:"iterAll1" },
     ko:null, koNote:"notePi" },
 ];
@@ -1458,7 +1458,7 @@ function render() {
     const color = `var(--${m.stack})`;
     const hasDt = !!(s && expsFor(m).length), isOpen = hasDt && openRows.has(m.name);
     const nmTag = hasDt ? `<button type="button" class="xp nm" aria-expanded="${isOpen}" title="${t("dtOpen")}"><span class="chev" aria-hidden="true"></span>` : `<span class="nm">`;
-    const nameCell = `<td><div class="mdl">${nmTag}<span class="swatch" style="background:${color}"></span>${m.base || m.name}`
+    const nameCell = `<td><div class="mdl">${nmTag}<span class="swatch" style="background:${color}"></span>${m.disp || m.base || m.name}`
       + (m.pers ? ` <span class="pv" title="${esc(t("extTitle"))}">${t("extTag")}</span>` : "") + (m.preview ? ` <span class="pv">PREVIEW</span>` : "") + newBadge(m) + (isOpenW(m) ? ` <span class="ow" title="${esc(t("owTitle"))}">${t("owTag")}</span>` : "") + (hasDt ? `</button>` : `</span>`)
       + `<span class="st">${s ? s.exp : ""}${s && m[plang].iter !== "iterAll1" ? " · " + s.iter : ""}</span></div></td>`
       + `<td><div class="agt"><span class="an">${agentName(m)}</span><span class="ac">${connLabel(m)}</span>`

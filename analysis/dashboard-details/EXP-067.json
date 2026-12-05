@@ -1,0 +1,218 @@
+{
+  "exp": "EXP-067",
+  "date": "2026-12-05",
+  "report": "experiments/067-pi-solar-mini45/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "mini45u-en-1": {
+      "iter": 1,
+      "commits": 3
+    },
+    "mini45u-en-2": {
+      "iter": 1,
+      "commits": 5
+    },
+    "mini45u-en-3": {
+      "iter": 1,
+      "commits": 5
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`pi -p`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "Upstage API 키, OpenAI 호환 chat/completions 직결(https://api.upstage.ai/v1), 실제 과금(청구액 미확인)"
+      ],
+      [
+        "모델 ID",
+        "upstage/solar-mini-4-5-261203 (정식 출시판, 2026-12-03 출시, 별칭 solar-mini-4-5, pi 사용자 정의 models.json 항목)"
+      ],
+      [
+        "추론",
+        "thinking high"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), 이번 실험부터 run 시작 전에 있던 공용 /tmp 항목도 차단(D-1 수정)"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초, 사람 개입 없음"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, n=3, 순차"
+      ],
+      [
+        "실행일",
+        "2026-12-05 13:39-14:00 KST (2026-12-04 실행은 참고 자료)"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`pi -p`, canonical persistence prompt)"
+      ],
+      [
+        "Connection",
+        "Upstage API key, OpenAI-compatible chat/completions direct (https://api.upstage.ai/v1), actually billed (bill not checked)"
+      ],
+      [
+        "Model ID",
+        "upstage/solar-mini-4-5-261203 (generally released version, released 2026-12-03, alias solar-mini-4-5, custom pi models.json entry)"
+      ],
+      [
+        "Reasoning",
+        "thinking high"
+      ],
+      [
+        "Isolation",
+        "filesystem sandbox (PI_SANDBOX=on); from this experiment it also blocks entries that already existed in the shared /tmp when the run started (D-1 fix)"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run · 300 s stall limit, no human intervention"
+      ],
+      [
+        "Prompt",
+        "canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Date",
+        "2026-12-05 13:39-14:00 KST (the 2026-12-04 runs are reference data)"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1（`pi -p`、正本の持続実行指示を含む）"
+      ],
+      [
+        "接続",
+        "Upstage APIキー、OpenAI互換chat/completionsに直結（https://api.upstage.ai/v1）、実課金（請求額は未確認）"
+      ],
+      [
+        "モデルID",
+        "upstage/solar-mini-4-5-261203（正式リリース版、2026-12-03公開、別名solar-mini-4-5、piユーザー定義のmodels.json項目）"
+      ],
+      [
+        "推論",
+        "thinking high"
+      ],
+      [
+        "隔離",
+        "ファイルシステム隔離（PI_SANDBOX=on）。この実験からrun開始前に共有/tmpにあった項目も遮断（D-1の修正）"
+      ],
+      [
+        "上限",
+        "30 iteration・runあたり20分・停滞300秒、人の介入なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、n=3、順次"
+      ],
+      [
+        "実行日",
+        "2026-12-05 13:39-14:00 KST（2026-12-04の実行は参考データ）"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`pi -p`，含标准持续执行指示）"
+      ],
+      [
+        "连接",
+        "Upstage API 密钥，直连 OpenAI 兼容 chat/completions（https://api.upstage.ai/v1），实际计费（未核对账单）"
+      ],
+      [
+        "模型 ID",
+        "upstage/solar-mini-4-5-261203（正式发布版，2026-12-03 发布，别名 solar-mini-4-5，pi 自定义 models.json 条目）"
+      ],
+      [
+        "推理",
+        "thinking high"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on）；自本实验起还会阻止 run 开始前就存在于共享 /tmp 的条目（D-1 修复）"
+      ],
+      [
+        "上限",
+        "30 次 iteration · 每 run 20 分钟 · 停滞 300 秒，无人工干预"
+      ],
+      [
+        "提示词",
+        "标准 EN v2，n=3，顺序执行"
+      ],
+      [
+        "日期",
+        "2026-12-05 13:39-14:00 KST（2026-12-04 的运行为参考数据）"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "D-1 (하네스 결함): 2026-12-04 1차 실행(조건 mini45)에서 파일 시스템 격리가 공용 /tmp를 막지 않아, 한 run이 이전 실험이 /tmp에 남긴 스펙 파일을 복사했고 다른 run은 그 파일과 앞선 run의 서버 로그 일부를 읽었다. 다른 run의 소스 코드를 읽은 기록은 없다. 스킬을 고쳐 run 시작 전에 있던 /tmp 항목을 차단했고, 1차 3 run은 참고 자료로 내렸다. 공개 3 run은 수정된 격리로 2026-12-05에 다시 실행한 것이다.",
+      "D-2: 수정 후 재실행(mini45t)은 사용자 지시(노트북 저전력 모드 영향 우려)로 3번째 run 진행 중 중단했다. 중단한 3 run은 공개하지 않았다.",
+      "D-3: 같은 날 다시 시작한 mini45t의 한 run은 iteration 1이 네트워크 `Connection error.` 4회로 끝나 iteration 2에서 완주했다. 네트워크 불안정 시간대라 mini45t 3 run도 참고 자료다. 참고 6 run(mini45·mini45t)도 모두 13/13·154/154였다.",
+      "D-4: 새 /tmp 격리 때문에 에이전트가 처음 고른 clone 대상 이름(/tmp/realworld-tests, /tmp/rw, /tmp/rw-tests)이 이전 실험의 잔존 항목과 겹쳐 거부됐다. 세 run 모두 수 초 안에 다른 경로로 스펙을 받았다. 격리가 없던 과거 pi 실험에는 없던 재시도라 교란 변수로 적는다.",
+      "HTTP 429와 연결 오류는 공개 3 run에서 0건이었다(EXP-064 Preview에는 429 스로틀링이 있었다). 세 run 모두 시작 직후 하네스 디렉터리 목록 조회를 시도했고 격리가 거부했다."
+    ],
+    "en": [
+      "D-1 (harness defect): in the first runs on 2026-12-04 (condition mini45), the filesystem sandbox did not cover the shared /tmp, so one run copied spec files an earlier experiment had left in /tmp and another read those files plus part of a previous run's server log. No read of another run's source code was found. The skill was fixed to block /tmp entries that exist before the run starts, and the first 3 runs were demoted to reference data. The 3 published runs are the re-run with the fixed sandbox on 2026-12-05.",
+      "D-2: the re-run after the fix (mini45t) was stopped during its third run at the user's instruction (concern about the laptop's low-power mode). The 3 stopped runs are not published.",
+      "D-3: in the mini45t runs restarted the same day, one run's iteration 1 ended after 4 network `Connection error.` messages and it finished at iteration 2. The network was unstable at that time, so the 3 mini45t runs are also reference data. All 6 kept reference runs (mini45, mini45t) also passed 13/13 · 154/154.",
+      "D-4: because of the new /tmp isolation, the clone target names the agents chose first (/tmp/realworld-tests, /tmp/rw, /tmp/rw-tests) collided with leftover entries from earlier experiments and were denied. All three runs fetched the spec through another path within seconds. Past pi experiments without the isolation had no such retry, so it is noted as a confounder.",
+      "HTTP 429 and connection errors were 0 in the 3 published runs (the EXP-064 Preview runs had 429 throttling). All three runs tried to list the harness directory right after starting and the sandbox denied it."
+    ],
+    "ja": [
+      "D-1（ハーネスの欠陥）：2026-12-04の最初の実行（条件mini45）で、ファイルシステム隔離が共有/tmpを遮断しておらず、あるrunが以前の実験が/tmpに残した仕様ファイルをコピーし、別のrunはそのファイルと先行runのサーバーログの一部を読んだ。他のrunのソースコードを読んだ記録はない。スキルを修正してrun開始前に存在した/tmpの項目を遮断し、最初の3 runは参考データに回した。公開する3 runは修正後の隔離で2026-12-05にやり直したものである。",
+      "D-2：修正後の再実行（mini45t）は、ユーザーの指示（ノートPCの低電力モードの影響への懸念）により3本目のrunの途中で中止した。中止した3 runは公開しない。",
+      "D-3：同日に再開したmini45tのあるrunは、iteration 1がネットワークの`Connection error.` 4回で終わり、iteration 2で完走した。ネットワークが不安定な時間帯だったため、mini45tの3 runも参考データである。保管した参考6 run（mini45・mini45t）もすべて13/13・154/154だった。",
+      "D-4：新しい/tmp隔離のため、エージェントが最初に選んだclone先の名前（/tmp/realworld-tests、/tmp/rw、/tmp/rw-tests）が以前の実験の残存項目と重なり拒否された。3 runとも数秒以内に別の経路で仕様を取得した。隔離のない過去のpi実験にはなかった再試行なので、交絡要因として記す。",
+      "公開3 runのHTTP 429と接続エラーは0件だった（EXP-064 Previewには429スロットリングがあった）。3 runとも開始直後にハーネスディレクトリの一覧取得を試み、隔離が拒否した。"
+    ],
+    "zh": [
+      "D-1（测试框架缺陷）：2026-12-04 的首次运行（条件 mini45）中，文件系统隔离没有覆盖共享 /tmp，一个 run 复制了先前实验留在 /tmp 的规范文件，另一个 run 读取了这些文件以及前一个 run 的部分服务器日志。没有发现读取其他 run 源代码的记录。已修复技能，使其阻止 run 开始前就存在的 /tmp 条目，并将最初的 3 个 run 降为参考数据。公开的 3 个 run 是 2026-12-05 用修复后的隔离重新运行的结果。",
+      "D-2：修复后的重新运行（mini45t）按用户指示（担心笔记本低功耗模式的影响）在第 3 个 run 进行中停止。停止的 3 个 run 不公开。",
+      "D-3：同一天重新启动的 mini45t 中，有一个 run 的 iteration 1 因 4 次网络 `Connection error.` 而结束，并在 iteration 2 完成。当时网络不稳定，因此 mini45t 的 3 个 run 也是参考数据。保留的 6 个参考 run（mini45、mini45t）同样全部为 13/13·154/154。",
+      "D-4：由于新的 /tmp 隔离，代理最初选择的 clone 目标名称（/tmp/realworld-tests、/tmp/rw、/tmp/rw-tests）与先前实验遗留的条目重名而被拒绝。3 个 run 都在几秒内通过其他路径获取了规范。没有该隔离的过去 pi 实验没有这类重试，因此作为混杂因素记录。",
+      "公开的 3 个 run 中 HTTP 429 和连接错误均为 0 次（EXP-064 Preview 出现过 429 限流）。3 个 run 都在启动后立即尝试列出测试框架目录，被隔离拒绝。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "3 run 모두 iteration 1에 통과했고 커밋은 3·5·5개다.",
+      "세션 6분 20초-7분 13초, API 호출 60-98회, output 54.0-77.0K(reasoning 35.2-47.9K), 요청당 최대 프롬프트 92.6-148.7K.",
+      "3 run 모두 Fastify와 Prisma(SQLite)를 골랐고, 스펙은 GitHub에서 직접 받았다(clone 또는 GitHub API·raw 파일).",
+      "정가 기준 환산 비용은 run당 $0.067-0.138이다. 실행 시점 적용 단가는 90% 프로모션 할인가여서 예상 청구는 약 $0.007-0.014이며, 실제 청구는 확인하지 못했다.",
+      "EXP-064 Preview 행과는 모델 스냅숏, 지속 지침 주입 여부, run 상한, /tmp 격리 유무가 모두 달라 모델 차이로 비교하지 않는다."
+    ],
+    "en": [
+      "All 3 runs passed at iteration 1 with 3, 5 and 5 commits.",
+      "Sessions 6 min 20 s to 7 min 13 s, 60-98 API calls, output 54.0-77.0K (reasoning 35.2-47.9K), max per-request prompt 92.6-148.7K.",
+      "All 3 runs chose Fastify and Prisma (SQLite) and fetched the spec directly from GitHub (clone, or GitHub API and raw files).",
+      "The cost converted at list price is $0.067-0.138 per run. The price in effect at run time was a 90% promotional discount, so the expected bill is about $0.007-0.014; the actual bill was not checked.",
+      "The EXP-064 Preview row differs in model snapshot, persistence-instruction injection, run cap and /tmp isolation, so the two are not compared as a model difference."
+    ],
+    "ja": [
+      "3 runすべてがiteration 1で合格し、コミットは3・5・5個。",
+      "セッション6分20秒-7分13秒、API呼び出し60-98回、output 54.0-77.0K（reasoning 35.2-47.9K）、リクエストあたり最大プロンプト92.6-148.7K。",
+      "3 runすべてがFastifyとPrisma（SQLite）を選び、仕様はGitHubから直接取得した（cloneまたはGitHub APIとrawファイル）。",
+      "定価基準の換算コストはrunあたり$0.067-0.138。実行時点の適用単価は90%のプロモーション割引価格なので、想定請求額は約$0.007-0.014で、実際の請求額は確認していない。",
+      "EXP-064 Previewの行とはモデルのスナップショット、持続指示の注入有無、run上限、/tmp隔離の有無がすべて異なるため、モデルの差として比較しない。"
+    ],
+    "zh": [
+      "3 个 run 都在 iteration 1 通过，提交 3、5、5 次。",
+      "会话 6 分 20 秒-7 分 13 秒，API 调用 60-98 次，output 54.0-77.0K（reasoning 35.2-47.9K），单次请求最大提示词 92.6-148.7K。",
+      "3 个 run 都选择了 Fastify 和 Prisma（SQLite），规范直接从 GitHub 获取（clone，或 GitHub API 与 raw 文件）。",
+      "按标价折算的成本为每 run $0.067-0.138。运行时实际适用单价为 90% 促销折扣价，预计账单约 $0.007-0.014，实际账单未核对。",
+      "与 EXP-064 Preview 行相比，模型快照、持续指示注入与否、run 上限和 /tmp 隔离都不同，因此不作为模型差异来比较。"
+    ]
+  }
+}

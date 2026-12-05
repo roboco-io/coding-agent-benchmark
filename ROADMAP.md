@@ -86,9 +86,10 @@
 - [ ] agy 구독 경로와 API 키 경로를 같은 Gemini 4 모델로 비교 — EXP-063은 구독 경로만 측정(서빙·리비전 동일 여부 미확인)
 - [x] EXP-064: pi 0.87.1 × Upstage Solar Mini 4.5 Preview·Solar Pro 4·Solar Pro 4 Contributor (M-55, EN 모델별 n=1, thinking high, run 상한 40분, PROMPT v2) — 탐색 공개 4/4 완주(Mini 격리 추가 2 run iter 1·429 제외 5:49·6:52·$0.07·$0.13, Pro 4 iter 2·38:26·$1.73, Contributor iter 1·17:22·$0.73, 정가 기준). Mini 격리 en-1·2·3은 429 스로틀링(4·62·77건)으로 참고 자료, en-5도 429 13건. 비격리 run의 하네스·이전 run 코드 노출(D-6·D-8) → pi `PI_SANDBOX=on` 추가. 후속: 스로틀링 없는 Mini 측정에는 Upstage 분당 토큰 한도(Mini 1.5M) 상향 요청이 필요할 수 있음(원인 미확정, D-13)
 - Solar Pro 4 실행 정책 (2026-11-24 사용자 지시): 이후 Solar Pro 4 실험은 `solar-pro-4-contributor`로만 실행하고 비용은 `solar-pro-4` 정가로 공개한다. 일반 모델과의 성능 차이는 EXP-064(n=1)에서 판정하지 않았다
-- [ ] 정식 Solar Mini 4.5 (2026-12-01 출시 예정) 측정 — EXP-064는 preview(2026-11-30 종료). 429 스로틀링 없이 측정하려면 Upstage에 분당 토큰 한도(Mini 1.5M) 상향 또는 한도 기준 확인을 요청해야 할 수 있다(EXP-064 D-13)
+- [x] 정식 Solar Mini 4.5 측정 → EXP-067 (2026-12-03 출시, `solar-mini-4-5-261203`). EXP-064에서 우려한 429 스로틀링은 공개 3 run에서 0건
 - [x] EXP-065: pi 0.87.1 × OpenRouter Inkling 2 Mini (PrimeIntellect fp4 고정, M-56, EN n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 검증 3/3 iter 1(3:49·4:20·6:12, 청구 $0.037–0.075). D-1: 격리가 pi 지속 지침 파일을 막는 하네스 결함 발견·수정(EXP-064 격리 run에도 해당 → EXP-064 D-14)
 - [x] EXP-066: pi 0.87.1 × OpenRouter Inkling 2 Mini (PrimeIntellect **fast** 엔드포인트 고정, M-57, EN n=3, EXP-065와 엔드포인트만 다름) — 검증 3/3 iter 1(2:37·4:18·3:14, 청구 $0.101–0.224). fp4 대비 속도 우열은 n=3이라 미판정
+- [x] EXP-067: pi 0.87.1 × Upstage Solar Mini 4.5 정식 출시판 (`solar-mini-4-5-261203` 직결, M-58, EN n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 검증 3/3 iter 1(6:40·7:13·6:20, 정가 환산 $0.067–0.138, 청구 미확인). D-1: 격리가 공용 `/tmp`를 막지 않아 이전 실험 잔존물·직전 run 로그가 노출되는 하네스 결함 발견·수정(`pi_tmp_prepare`), 2026-12-04 run 9개는 참고 자료, [보고서](experiments/067-pi-solar-mini45/report.md)
 - [x] 지속 실행 지침을 pi 정본에 포함 (2026-10-28 사용자 결정, 스킬 `assets/pi-persistence.md`·`PI_PERSISTENCE=on` 기본·smoke 주입 탐침)
 - [ ] 지침 추가 전 pi 결과(EXP-029–053)를 새 pi 정본으로 재측정할지 검토 — 지침 유무가 기존 pi 비교의 교란 변수
 - [ ] DashScope Anthropic 호환 엔드포인트 usage 누락(EXP-042 D-1)이 EXP-013·016·017(qwen3.8-max) 토큰 수치에 준 영향 재점검
@@ -96,5 +97,6 @@
 - [ ] DGX Spark 등급 후속: Qwen pi 재측정 중 flash·coder 남음(27b는 EXP-045 완료), Nemotron-3.5-Lightning(HF 크레딧 필요). 256GB·512GB 등급 중 GLM-5.3-Flash는 Z.ai API로 EXP-046 완료(로컬 실행은 미측정), MiniMax-M3는 키 확보 후 — [후보 조사](docs/2026-10-10-local-runnable-open-weight-models.md)
 - [ ] 에이전트 실행 격리(별도 사용자·컨테이너) — 에이전트가 `ps`/`pgrep`으로 같은 머신의 다른 프로세스 비밀값을 읽은 사례(EXP-038 D-1)
 - [ ] 하네스 디렉터리와 run 디렉터리 분리 — 에이전트가 채점기·이전 run 기록에 접근한 사례(EXP-035 D-1, EXP-036 D-2, EXP-029 3개 세션) 재발 방지. pi는 EXP-064에서 `PI_SANDBOX=on`(macOS sandbox-exec 읽기 격리)으로 부분 해결 — 디렉터리 이동만으로는 막지 못함(EXP-064 D-8). pi 정본 기본값으로 할지, 다른 하네스(Claude Code·Codex·agy)에도 적용할지 결정 필요
+- [ ] `/tmp`의 과거 실험 잔존물 정리와 다른 하네스(Claude Code·Codex·agy)의 공용 임시 디렉터리 노출 점검 — pi는 EXP-067에서 run 시작 시점 항목 거부로 차단했으나 이름 충돌로 clone이 거부되는 부작용이 있다(EXP-067 D-4). EXP-064 격리 run·EXP-065·066은 의심 경로 8건 조사에서 run 간 읽기를 찾지 못함
 - [ ] Codex, Cursor 등 동일 과제 기반 도구 간 토큰 효율 비교
 - [ ] 도구별 측정 방법 표준화

@@ -1,0 +1,33 @@
+{
+ "providers": {
+  "upstage": {
+   "baseUrl": "https://api.upstage.ai/v1",
+   "api": "openai-completions",
+   "apiKey": "$UPSTAGE_API_KEY",
+   "models": [
+    {
+     "id": "solar-mini-4-5-261203",
+     "name": "Solar Mini 4.5",
+     "reasoning": true,
+     "input": [
+      "text"
+     ],
+     "contextWindow": 512000,
+     "maxTokens": 65536,
+     "cost": {
+      "input": 0.1,
+      "output": 0.4,
+      "cacheRead": 0.01,
+      "cacheWrite": 0
+     },
+     "compat": {
+      "thinkingFormat": "openai",
+      "supportsDeveloperRole": false,
+      "supportsStore": false,
+      "supportsStrictMode": false
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+run,files,assistant_msgs,usage_entries,dup_skipped,missing_usage,input,output,cacheRead,cacheWrite,reasoning,proxy
+mini45u-en-1,1,72,0,0,0,172012,66489,4562944,0,39728,238501
+mini45u-en-2,1,98,0,0,0,242168,77035,8263936,0,47921,319203
+mini45u-en-3,1,60,0,0,0,144580,54039,3119104,0,35237,198619

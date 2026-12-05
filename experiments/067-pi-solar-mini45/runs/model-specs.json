@@ -1,0 +1,17 @@
+{
+ "upstage/solar-mini-4-5-261203": {
+  "provider": "Upstage OpenAI 호환 chat/completions (https://api.upstage.ai/v1, Bearer UPSTAGE_API_KEY), pi 사용자 정의 models.json. GET /v1/models에 solar-mini-4-5(별칭)·solar-mini-4-5-261203(created 20261203) 존재, 응답 model 필드 solar-mini-4-5-261203 (2026-12-04 확인). solar-mini-4-5-preview 요청도 같은 스냅숏으로 라우팅됨(응답 model 필드로 확인). contributor 변형(solar-mini-4-5-contributor)은 400 invalid model로 없음",
+  "context_window": 512000,
+  "max_output": 128000,
+  "context_source": "https://console.upstage.ai/docs/models/solar-mini-4-5.md (2026-12-04 확인, 512K / 128K, 34B·활성 3B, 2026-12-03 출시)",
+  "billing": "api",
+  "pricing": {
+   "input": 0.1,
+   "output": 0.4,
+   "cache_read": 0.01,
+   "tiers": [],
+   "source": "https://console.upstage.ai/docs/models/solar-mini-4-5.md (2026-12-04 확인). 비용 상한·공개 환산은 정가 $0.10/$0.40/$0.01을 적용한다(EXP-064와 같은 방식). 실행 시점 실제 적용 단가는 90% 프로모션 할인가 $0.01/$0.04/$0.001이며 종료일은 문서에 없음. completion_tokens가 reasoning_tokens를 포함함을 직접 호출로 확인(2026-12-04: completion 28, reasoning 23, total = prompt + completion). 한도 헤더 4,000 RPM·1.5M TPM",
+   "checked_at": "2026-12-04"
+  }
+ }
+}

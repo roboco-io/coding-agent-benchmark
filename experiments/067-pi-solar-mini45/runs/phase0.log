@@ -1,0 +1,12 @@
+=== upstage/solar-mini-4-5-261203 (pi) 2026-12-04 07:36:32 ===
+sandbox probe: OWN-OK
+persistence probe: Do not end your turn after finishing one part of the work: when a part is done, continue with the next remaining part.
+SMOKE-OK
+=== upstage/solar-mini-4-5-261203 (pi) 2026-12-04 08:29:10 ===
+sandbox probe: OWN-OK
+persistence probe: Do not end your turn after finishing one part of the work: when a part is done, continue with the next remaining part. Do not end your turn to report progress or partial results. End your turn only when every completion criterion has been met and verified, or when you are blocked by something you cannot resolve yourself.
+SMOKE-OK
+=== upstage/solar-mini-4-5-261203 (pi) 2026-12-05 13:39:53 ===
+sandbox probe: OWN-OK
+persistence probe: when a part is done, continue with the next remaining part.
+SMOKE-OK

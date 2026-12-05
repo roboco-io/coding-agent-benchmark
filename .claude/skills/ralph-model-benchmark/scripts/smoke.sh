@@ -26,8 +26,14 @@ for c in $CONDITIONS; do
     pi) source "$BASE/pi_env.sh"
       # PI_SANDBOX=on: 격리 안에서 하네스 파일·홈 목록 읽기가 거부되는지 결정적으로 확인 (EXP-064 D-7)
       if [ "${PI_SANDBOX:-off}" = on ]; then
-        sb=$(sandbox-exec -p "$(pi_sandbox_profile "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions")" /bin/bash -c \
-          "cat '$BASE/measure.sh' >/dev/null 2>&1 && echo LEAK; ls '$HOME/experiments' >/dev/null 2>&1 && echo LEAK; cat '$HOME/.zsh_secrets' >/dev/null 2>&1 && echo LEAK; ls '$BASE/smoke-tmp' >/dev/null && echo OWN-OK")
+        # 공용 임시 디렉터리 격리 확인 (EXP-067 D-1): 스냅숏 전에 /tmp·기존 TMPDIR에 표식 파일을 두고, 격리 안에서 읽히지 않는지와 새 /tmp 파일·전용 TMPDIR은 쓸 수 있는지 본다
+        _old_tmp="${TMPDIR:-/private/tmp/}"; _m1="/private/tmp/ralph-sbprobe-$$"; _m2="${_old_tmp%/}/ralph-sbprobe-$$"
+        echo x > "$_m1"; echo x > "$_m2"
+        rm -f "$BASE/tmp-deny-sessions.sb"; pi_tmp_prepare "$BASE/smoke-tmp/sessions"
+        { pi_sandbox_profile "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions"; printf '(allow file-read-data file-write* (subpath "%s"))' "$PI_RUN_TMP"; cat "$PI_TMP_DENY"; } > "$BASE/sandbox-sessions.sb"
+        sb=$(TMPDIR="$PI_RUN_TMP/" sandbox-exec -f "$BASE/sandbox-sessions.sb" /bin/bash -c \
+          "cat '$BASE/measure.sh' >/dev/null 2>&1 && echo LEAK; ls '$HOME/experiments' >/dev/null 2>&1 && echo LEAK; cat '$HOME/.zsh_secrets' >/dev/null 2>&1 && echo LEAK; cat '$_m1' >/dev/null 2>&1 && echo TMP-LEAK; cat '$_m2' >/dev/null 2>&1 && echo TMP-LEAK; (echo y > /tmp/ralph-sbnew-$$ && cat /tmp/ralph-sbnew-$$ >/dev/null && echo y > \"\$TMPDIR/n\" && cat \"\$TMPDIR/n\" >/dev/null) 2>/dev/null || echo TMP-BLOCKED; ls '$BASE/smoke-tmp' >/dev/null && echo OWN-OK")
+        rm -f "$_m1" "$_m2" "/tmp/ralph-sbnew-$$"
         echo "sandbox probe: $(echo $sb)" >> "$OUT"
         [ "$sb" = "OWN-OK" ] || { echo "FAIL $m — PI_SANDBOX 격리 미확인: $(echo $sb)"; fail=1; }
       fi

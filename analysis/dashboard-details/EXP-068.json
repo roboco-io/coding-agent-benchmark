@@ -1,0 +1,222 @@
+{
+  "exp": "EXP-068",
+  "date": "2026-12-08",
+  "report": "experiments/068-pi-qwen4/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "q4a3b-en-1": {
+      "iter": 1,
+      "commits": 5
+    },
+    "q4a3b-en-2": {
+      "iter": 1,
+      "commits": 4
+    },
+    "q4a3b-en-3": {
+      "iter": 1,
+      "commits": 4
+    },
+    "q4max-en-1": {
+      "iter": 1,
+      "commits": 4
+    },
+    "q4max-en-2": {
+      "iter": 1,
+      "commits": 3
+    },
+    "q4max-en-3": {
+      "iter": 1,
+      "commits": 5
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`pi -p`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "DashScope intl API 키, OpenAI 호환 chat/completions 직결(https://dashscope-intl.aliyuncs.com/compatible-mode/v1), 실제 과금(청구액 미확인)"
+      ],
+      [
+        "모델 ID",
+        "dashscope/qwen4-35b-a3b (오픈 웨이트, 2026-12-04 공개) · dashscope/qwen4-max (비공개 가중치, 2026-11-16 출시), pi 사용자 정의 models.json 항목"
+      ],
+      [
+        "추론",
+        "thinking high (reasoning_effort high)"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), run 시작 전에 있던 공용 /tmp 항목 차단"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초 · 비용 run당 $6·실험 $25, 사람 개입 없음"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, 모델당 n=3, 두 모델 번갈아 순차"
+      ],
+      [
+        "실행일",
+        "2026-12-08 22:12-22:48 KST"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`pi -p`, with the canonical persistence instruction)"
+      ],
+      [
+        "Connection",
+        "DashScope intl API key, OpenAI-compatible chat/completions direct (https://dashscope-intl.aliyuncs.com/compatible-mode/v1), billed (bill not checked)"
+      ],
+      [
+        "Model ID",
+        "dashscope/qwen4-35b-a3b (open weights, released 2026-12-04) · dashscope/qwen4-max (proprietary, released 2026-11-16), custom pi models.json entries"
+      ],
+      [
+        "Reasoning",
+        "thinking high (reasoning_effort high)"
+      ],
+      [
+        "Isolation",
+        "Filesystem sandbox (PI_SANDBOX=on), shared /tmp entries present before the run blocked"
+      ],
+      [
+        "Caps",
+        "30 iterations · 20 min per run · 300 s stall · cost $6 per run / $25 per experiment, no human intervention"
+      ],
+      [
+        "Prompt",
+        "Canonical EN v2, n=3 per model, the two models alternating sequentially"
+      ],
+      [
+        "Run date",
+        "2026-12-08 22:12-22:48 KST"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1（`pi -p`、正本の持続実行指示を含む）"
+      ],
+      [
+        "接続",
+        "DashScope intl APIキー、OpenAI互換chat/completionsに直結（https://dashscope-intl.aliyuncs.com/compatible-mode/v1）、実際に課金（請求額未確認）"
+      ],
+      [
+        "モデルID",
+        "dashscope/qwen4-35b-a3b（オープンウェイト、2026-12-04公開）· dashscope/qwen4-max（非公開の重み、2026-11-16リリース）、piユーザー定義のmodels.json項目"
+      ],
+      [
+        "推論",
+        "thinking high（reasoning_effort high）"
+      ],
+      [
+        "隔離",
+        "ファイルシステム隔離（PI_SANDBOX=on）、run開始前から存在した共有/tmp項目を遮断"
+      ],
+      [
+        "上限",
+        "30イテレーション · runあたり20分 · 停滞300秒 · コストrunあたり$6・実験$25、人の介入なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、モデルごとにn=3、2モデルを交互に順次実行"
+      ],
+      [
+        "実行日",
+        "2026-12-08 22:12-22:48 KST"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`pi -p`，含标准持续执行指示）"
+      ],
+      [
+        "连接",
+        "DashScope intl API 密钥，直连 OpenAI 兼容 chat/completions（https://dashscope-intl.aliyuncs.com/compatible-mode/v1），实际计费（未核对账单）"
+      ],
+      [
+        "模型 ID",
+        "dashscope/qwen4-35b-a3b（开放权重，2026-12-04 发布）· dashscope/qwen4-max（未公开权重，2026-11-16 发布），pi 自定义 models.json 条目"
+      ],
+      [
+        "推理",
+        "thinking high（reasoning_effort high）"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on），阻断 run 开始前已存在的共享 /tmp 条目"
+      ],
+      [
+        "上限",
+        "30 次迭代 · 每 run 20 分钟 · 停滞 300 秒 · 成本每 run $6、实验 $25，无人工干预"
+      ],
+      [
+        "提示词",
+        "标准 EN v2，每个模型 n=3，两个模型交替顺序运行"
+      ],
+      [
+        "运行日期",
+        "2026-12-08 22:12-22:48 KST"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "기록된 편차 없음. 6 run 모두 API 오류 0건이었고, 비용 상한에 닿은 run은 없었다.",
+      "35B-A3B: 3 run 모두 서버 로그를 이전 실험이 남긴 /tmp/server.log에 쓰려다 격리에 거부됐고, 에이전트가 다른 경로를 썼다. /tmp 격리가 없던 EXP-066 이전 pi 결과와 비교할 때 교란 변수로 적는다."
+    ],
+    "en": [
+      "No recorded deviations. All 6 runs had 0 API errors, and no run reached the cost cap.",
+      "35B-A3B: in all 3 runs the agent tried to write its server log to /tmp/server.log, left by an earlier experiment; the sandbox denied it and the agent used another path. This is a confounder when comparing with pi results before EXP-067, which had no /tmp isolation."
+    ],
+    "ja": [
+      "記録された逸脱なし。6 runすべてでAPIエラーは0件で、コスト上限に達したrunはなかった。",
+      "35B-A3B: 3 runとも以前の実験が残した/tmp/server.logにサーバーログを書こうとして隔離に拒否され、エージェントは別のパスを使った。/tmp隔離がなかったEXP-067より前のpiの結果と比べるときは交絡要因として記す。"
+    ],
+    "zh": [
+      "无记录的偏差。6 个 run 的 API 错误均为 0，没有 run 达到成本上限。",
+      "35B-A3B：3 个 run 都试图把服务器日志写到之前实验遗留的 /tmp/server.log，被隔离拒绝后代理改用其他路径。与 EXP-067 之前没有 /tmp 隔离的 pi 结果比较时，将其记为混杂因素。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "6 run 모두 iteration 1에 통과했다. 커밋은 35B-A3B 5·4·4개, Max 4·3·5개다.",
+      "35B-A3B: 세션 5분 20초-9분 56초, API 호출 37-58회, output 27.5-51.1K(reasoning 9.6-27.8K), 요청당 최대 프롬프트 52.4-79.2K.",
+      "Max: 세션 4분 23초-4분 38초, API 호출 28-33회, output 20.1-22.0K(reasoning 5.0-8.8K), 요청당 최대 프롬프트 43.3-45.0K.",
+      "6 run 모두 Fastify와 Prisma(SQLite)를 골랐고, 스펙은 git clone으로 받았다.",
+      "환산 비용은 35B-A3B run당 $0.017-0.032(캐시 단가 $0.003 미확인), Max run당 $0.27-0.28(캐시 읽기를 입력의 10%로 가정, 캐시 할인 없으면 $1.19-1.35)이다. 실제 청구는 확인하지 못했다.",
+      "모델당 n=3이라 두 모델과 EXP-045 qwen3.8-27b 행의 우열은 판정하지 않는다."
+    ],
+    "en": [
+      "All 6 runs passed at iteration 1. Commits were 5, 4, 4 for 35B-A3B and 4, 3, 5 for Max.",
+      "35B-A3B: sessions 5 min 20 s-9 min 56 s, 37-58 API calls, 27.5-51.1K output (9.6-27.8K reasoning), largest prompt per request 52.4-79.2K.",
+      "Max: sessions 4 min 23 s-4 min 38 s, 28-33 API calls, 20.1-22.0K output (5.0-8.8K reasoning), largest prompt per request 43.3-45.0K.",
+      "All 6 runs chose Fastify and Prisma (SQLite) and got the spec with git clone.",
+      "Estimated cost was $0.017-0.032 per 35B-A3B run (cached price $0.003 unverified) and $0.27-0.28 per Max run (cache reads assumed at 10% of input; $1.19-1.35 with no cache discount). The actual bill was not checked.",
+      "With n=3 per model, no ranking is made between the two models or against the EXP-045 qwen3.8-27b row."
+    ],
+    "ja": [
+      "6 runすべてがiteration 1で通過した。コミットは35B-A3Bが5・4・4個、Maxが4・3・5個。",
+      "35B-A3B: セッション5分20秒-9分56秒、API呼び出し37-58回、output 27.5-51.1K（reasoning 9.6-27.8K）、リクエストあたり最大プロンプト52.4-79.2K。",
+      "Max: セッション4分23秒-4分38秒、API呼び出し28-33回、output 20.1-22.0K（reasoning 5.0-8.8K）、リクエストあたり最大プロンプト43.3-45.0K。",
+      "6 runすべてがFastifyとPrisma（SQLite）を選び、仕様はgit cloneで取得した。",
+      "換算コストは35B-A3Bがrunあたり$0.017-0.032（キャッシュ単価$0.003は未確認）、Maxがrunあたり$0.27-0.28（キャッシュ読み取りを入力の10%と仮定、キャッシュ割引なしなら$1.19-1.35）。実際の請求は確認していない。",
+      "モデルごとにn=3のため、2モデル間およびEXP-045 qwen3.8-27bの行との優劣は判定しない。"
+    ],
+    "zh": [
+      "6 个 run 都在 iteration 1 通过。提交次数 35B-A3B 为 5、4、4 次，Max 为 4、3、5 次。",
+      "35B-A3B：会话 5 分 20 秒-9 分 56 秒，API 调用 37-58 次，output 27.5-51.1K（reasoning 9.6-27.8K），单次请求最大提示 52.4-79.2K。",
+      "Max：会话 4 分 23 秒-4 分 38 秒，API 调用 28-33 次，output 20.1-22.0K（reasoning 5.0-8.8K），单次请求最大提示 43.3-45.0K。",
+      "6 个 run 都选择了 Fastify 和 Prisma（SQLite），并用 git clone 获取规范。",
+      "折算成本：35B-A3B 每 run $0.017-0.032（缓存单价 $0.003 未确认），Max 每 run $0.27-0.28（假设缓存读取为输入的 10%；不计缓存折扣时为 $1.19-1.35）。未核对实际账单。",
+      "每个模型 n=3，不对两个模型之间以及与 EXP-045 qwen3.8-27b 行作排名。"
+    ]
+  }
+}

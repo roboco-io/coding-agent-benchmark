@@ -391,5 +391,25 @@
     "src": "https://console.upstage.ai/docs/models/solar-mini-4-5.md",
     "accessed": "2026-12-04",
     "caveat": "정가(list price) 기준 환산(EXP-064 preview와 같은 방식). 실행 시점 적용 단가는 90% 프로모션 할인가 $0.01/$0.001/$0.04이며 이 단가로는 run당 약 $0.007-0.014다(프로모션 종료일은 모델 문서에 없음). 출력 단가는 reasoning 토큰 포함. 정식 출시판 solar-mini-4-5-261203(2026-12-03 출시, 별칭 solar-mini-4-5). EXP-067은 Upstage API 키 실행(실제 과금, 청구액 미확인)"
+  },
+  "qwen4-35b-a3b": {
+    "input": 0.06,
+    "cache_read": 0.003,
+    "cache_write_5m": null,
+    "cache_write_1h": null,
+    "output": 0.36,
+    "src": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b",
+    "accessed": "2026-12-08",
+    "caveat": "싱가포르 리전(DashScope intl), 0-1M 단일 구간. 캐시 읽기 $0.003은 모델 문서 값이며 context-cache 문서(이 모델은 일반 비율을 따르지 않는다고만 기재)와 대조하지 못해 미확인. 출력 단가는 reasoning 토큰 포함. pi 경로는 cacheWrite 0. EXP-068은 DashScope API 키 실행(실제 과금, 청구액 미확인). 2026-12-04 공개 오픈 웨이트(Apache 2.0)"
+  },
+  "qwen4-max": {
+    "input": 1.5,
+    "cache_read": 0.15,
+    "cache_write_5m": null,
+    "cache_write_1h": null,
+    "output": 4.5,
+    "src": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "accessed": "2026-12-08",
+    "caveat": "싱가포르 International, thinking·non-thinking 동일, 0-1M 단일 구간. 캐시 읽기 단가가 문서에 없어 입력 단가의 10%로 가정(EXP-045 qwen3.8-27b와 같은 가정). 캐시 할인을 전혀 적용하지 않으면 run당 $1.19-1.35(상한). 출력 단가는 reasoning 토큰 포함. pi 경로는 cacheWrite 0. EXP-068은 DashScope API 키 실행(실제 과금, 청구액 미확인)"
   }
 }

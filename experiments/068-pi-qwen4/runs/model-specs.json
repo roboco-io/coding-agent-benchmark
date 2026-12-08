@@ -1,0 +1,18 @@
+{
+  "dashscope/qwen4-35b-a3b": {
+    "provider": "DashScope intl (dashscope-intl.aliyuncs.com/compatible-mode/v1, OpenAI 호환)",
+    "context_window": 983616, "max_output": 262144,
+    "context_source": "직접 측정 2026-12-08 (입력 110만 토큰 요청의 오류 메시지 'Range of input length should be [1, 983616]'), 최대 출력은 https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b (thinking 256K)",
+    "billing": "api",
+    "pricing": {"input": 0.06, "output": 0.36, "cache_read": 0.06, "tiers": [],
+                "source": "https://www.alibabacloud.com/help/en/model-studio/qwen4-35b-a3b (싱가포르, 0-1M 단일 구간). 캐시 적중가 $0.003은 context-cache 문서와 충돌해 미확인 — 비용 상한은 캐시 할인 없음(입력가)으로 보수 추정", "checked_at": "2026-12-08"}
+  },
+  "dashscope/qwen4-max": {
+    "provider": "DashScope intl (dashscope-intl.aliyuncs.com/compatible-mode/v1, OpenAI 호환)",
+    "context_window": 983616, "max_output": 262144,
+    "context_source": "직접 측정 2026-12-08 (입력 110만 토큰 요청의 오류 메시지 'Range of input length should be [1, 983616]'), 최대 출력은 https://www.alibabacloud.com/help/en/model-studio/qwen4-max (thinking 262,144)",
+    "billing": "api",
+    "pricing": {"input": 1.5, "output": 4.5, "cache_read": 1.5, "tiers": [],
+                "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing (싱가포르 International, thinking·non-thinking 동일, 0-1M 단일 구간). 캐시 단가는 문서 미기재 — 비용 상한은 캐시 할인 없음(입력가)으로 보수 추정", "checked_at": "2026-12-08"}
+  }
+}

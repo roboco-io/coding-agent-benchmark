@@ -1,0 +1,10 @@
+PASS dashscope/qwen4-35b-a3b
+PASS dashscope/qwen4-max
+==
+sandbox probe: OWN-OK
+persistence probe: Do not end your turn after finishing one part of the work: when a part is done, continue with the next remaining part.
+SMOKE-OK
+=== dashscope/qwen4-max (pi) 2026-12-08 22:11:55 ===
+sandbox probe: OWN-OK
+persistence probe: Do not end your turn after finishing one part of the work: when a part is done, continue with the next remaining part.
+SMOKE-OK

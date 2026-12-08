@@ -1244,6 +1244,26 @@
         "verdict": "验证",
         "summary": "3/3 个 run 均在第 1 次迭代完成(6:40、7:13、6:20)。门禁与两次独立复评全部为 13/13・154/154,HTTP 429 和连接错误均为 0。按标价(每百万 token 输入 $0.10、输出 $0.40、缓存 $0.01)换算的估算成本为每个 run $0.067–0.138;按执行时生效的 90% 促销价约为 $0.007–0.014(未核对实际账单)。2026-12-04 的首次执行暴露了一个测试框架缺陷:隔离没有覆盖共用的 /tmp,run 读取了以往实验遗留的规范副本和上一个 run 的服务器日志。现已改为拒绝 run 启动时已存在的 /tmp 条目,当天的 9 个 run 仅作参考。"
       }
+    },
+    "EXP-068": {
+      "en": {
+        "name": "pi × Qwen 4 (qwen4-35b-a3b · qwen4-max) completion check (EN n=3)",
+        "hypothesis": "pi 0.87.1 with DashScope qwen4-35b-a3b (M-59) and qwen4-max (M-60) (direct connection, thinking high, pi canonical persistence instruction, filesystem sandbox) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3 each)",
+        "verdict": "Verified (M-59 3/3, M-60 3/3)",
+        "summary": "All 6 runs completed at iteration 1; gate and two independent re-gradings all 13/13 · 154/154, with 0 API errors. Session time was 5:20–9:56 for qwen4-35b-a3b and 4:23–4:38 for qwen4-max. Estimated cost per run was $0.017–0.032 for a3b and $0.27–0.28 for max; both figures assume a cache-read price (a3b model-doc $0.003 unverified, max 10% of input), and actual billing was not checked. With n=3 per model, no speed ranking is claimed."
+      },
+      "ja": {
+        "name": "pi × Qwen 4(qwen4-35b-a3b・qwen4-max)完走検証(EN n=3)",
+        "hypothesis": "pi 0.87.1でDashScopeのqwen4-35b-a3b(M-59)とqwen4-max(M-60)(直結、thinking high、pi正本の継続実行指示、ファイルシステム隔離)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(各EN n=3)",
+        "verdict": "検証(M-59 3/3、M-60 3/3)",
+        "summary": "6 runすべてがイテレーション1で完走し、ゲートと独立した再採点2回はすべて13/13・154/154、APIエラーは0件。セッション時間はqwen4-35b-a3bが5:20–9:56、qwen4-maxが4:23–4:38。runあたりの換算コストはa3bが$0.017–0.032、maxが$0.27–0.28で、どちらもキャッシュ読み取り単価の仮定(a3bはモデル文書の$0.003で未確認、maxは入力の10%)を含み、実際の請求は未確認。各モデルn=3のため速度の優劣は判定しない。"
+      },
+      "zh-CN": {
+        "name": "pi × Qwen 4(qwen4-35b-a3b · qwen4-max)完成验证(EN n=3)",
+        "hypothesis": "用 pi 0.87.1 运行 DashScope 的 qwen4-35b-a3b(M-59)和 qwen4-max(M-60)(直连、thinking high、pi 标准持续执行指示、文件系统隔离),可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端(Hurl 13/13 · 154/154)(各 EN n=3)",
+        "verdict": "验证(M-59 3/3,M-60 3/3)",
+        "summary": "6 个 run 全部在迭代 1 完成,门控与两次独立复评均为 13/13 · 154/154,API 错误 0 次。会话时间 qwen4-35b-a3b 为 5:20–9:56,qwen4-max 为 4:23–4:38。每 run 换算成本 a3b 为 $0.017–0.032,max 为 $0.27–0.28,两者都包含缓存读取单价假设(a3b 用模型文档的 $0.003,未核实;max 按输入的 10%),实际账单未核实。每个模型 n=3,不判定速度优劣。"
+      }
     }
   }
 }

@@ -20,7 +20,7 @@
 
 > 아래 표와 실험별 요약은 [`scripts/update_readme_results.py`](scripts/update_readme_results.py)가 각 실험의 `report.md`에서 자동 생성한다(영·일·중 README는 [`scripts/readme_i18n.json`](scripts/readme_i18n.json)의 번역을 사용). 실험이 끝나 `report.md`가 커밋될 때 pre-commit 훅이 자동 실행한다 (수동 실행: `python3 scripts/update_readme_results.py`).
 
-**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-067 (2026-12-05)
+**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-068 (2026-12-08)
 
 **🔤 자매 리포 — 언어 비교**: [language-benchmark](https://github.com/roboco-io/language-benchmark) ([대시보드](https://roboco.io/language-benchmark/))는 모델·하네스를 고정하고 같은 RealWorld 백엔드를 구현 언어(TypeScript, Python, Go, Rust, C++)별로 비교한다.
 
@@ -93,6 +93,7 @@
 | [EXP-065](experiments/065-pi-inkling2-mini/report.md) pi × Inkling 2 Mini (OpenRouter, PrimeIntellect) 완주 검증 (EN n=3) | M-56: pi 0.87.1 × OpenRouter `thinkingmachines/inkling-2-mini`(PrimeIntellect fp4 고정, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
 | [EXP-066](experiments/066-pi-inkling2-mini-fast/report.md) pi × Inkling 2 Mini (OpenRouter, PrimeIntellect fast) 완주 검증 (EN n=3) | M-57: pi 0.87.1 × OpenRouter `thinkingmachines/inkling-2-mini`(PrimeIntellect fast 엔드포인트 고정, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
 | [EXP-067](experiments/067-pi-solar-mini45/report.md) pi × Upstage Solar Mini 4.5 (정식 출시판) 완주 검증 (EN n=3) | M-58: pi 0.87.1 × Upstage 정식 출시판 Solar Mini 4.5(`solar-mini-4-5-261203`, 직결, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
+| [EXP-068](experiments/068-pi-qwen4/report.md) pi × Qwen 4 (qwen4-35b-a3b · qwen4-max) 완주 검증 (EN n=3) | M-59: pi 0.87.1 × DashScope `qwen4-35b-a3b`(직결, thinking high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). [M-60](../../hypotheses/catalog.md)은 같은 조건의 `qwen4-max`다. | **검증 (M-59 3/3, M-60 3/3)** | pi 0.87.1 |
 
 **EXP-001 — Ralph loop vs Plan-then-execute** (기각 (관측 범위 한정))  
 보관 로그의 토큰 대리지표는 PTE 1,128,420, Ralph 136,506으로 약 8.27배. 동일 품질의 비용 우위로 일반화하지 않는다. → [보고서](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -273,6 +274,9 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 
 **EXP-067 — pi × Upstage Solar Mini 4.5 (정식 출시판) 완주 검증 (EN n=3)** (검증)  
 3/3 run이 iteration 1에서 완주했다(세션 6:40·7:13·6:20). 게이트와 독립 재검증 2회가 모두 13/13·154/154로 일치했고, HTTP 429와 연결 오류는 0건이었다. 정가 기준 환산 비용은 run당 $0.067–0.138이다(실행 시점 90% 할인가로는 약 $0.007–0.014, 실제 청구 미확인). → [보고서](experiments/067-pi-solar-mini45/report.md)
+
+**EXP-068 — pi × Qwen 4 (qwen4-35b-a3b · qwen4-max) 완주 검증 (EN n=3)** (검증 (M-59 3/3, M-60 3/3))  
+두 모델 6 run 모두 iteration 1에서 완주했다(세션 시간 qwen4-35b-a3b 5:20–9:56, qwen4-max 4:23–4:38). 게이트와 독립 재검증 2회가 모두 13/13·154/154로 일치했고 API 오류는 0건이었다. 환산 비용은 run당 a3b $0.017–0.032, max $0.27–0.28(캐시 단가 가정 포함, 실제 청구 미확인)이다. → [보고서](experiments/068-pi-qwen4/report.md)
 
 <!-- RESULTS:END -->
 

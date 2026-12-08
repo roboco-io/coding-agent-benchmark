@@ -90,6 +90,7 @@
 - [x] EXP-065: pi 0.87.1 × OpenRouter Inkling 2 Mini (PrimeIntellect fp4 고정, M-56, EN n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 검증 3/3 iter 1(3:49·4:20·6:12, 청구 $0.037–0.075). D-1: 격리가 pi 지속 지침 파일을 막는 하네스 결함 발견·수정(EXP-064 격리 run에도 해당 → EXP-064 D-14)
 - [x] EXP-066: pi 0.87.1 × OpenRouter Inkling 2 Mini (PrimeIntellect **fast** 엔드포인트 고정, M-57, EN n=3, EXP-065와 엔드포인트만 다름) — 검증 3/3 iter 1(2:37·4:18·3:14, 청구 $0.101–0.224). fp4 대비 속도 우열은 n=3이라 미판정
 - [x] EXP-067: pi 0.87.1 × Upstage Solar Mini 4.5 정식 출시판 (`solar-mini-4-5-261203` 직결, M-58, EN n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 검증 3/3 iter 1(6:40·7:13·6:20, 정가 환산 $0.067–0.138, 청구 미확인). D-1: 격리가 공용 `/tmp`를 막지 않아 이전 실험 잔존물·직전 run 로그가 노출되는 하네스 결함 발견·수정(`pi_tmp_prepare`), 2026-12-04 run 9개는 참고 자료, [보고서](experiments/067-pi-solar-mini45/report.md)
+- [x] EXP-068: pi 0.87.1 × DashScope Qwen 4 (`qwen4-35b-a3b` M-59·`qwen4-max` M-60 직결, EN 모델별 n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 두 모델 모두 검증 3/3 iter 1(a3b 9:56·5:20·6:01·$0.017–0.032, max 4:38·4:26·4:23·$0.27–0.28, 캐시 단가 가정 포함·청구 미확인), API 오류 0건, [보고서](experiments/068-pi-qwen4/report.md)
 - [x] 지속 실행 지침을 pi 정본에 포함 (2026-10-28 사용자 결정, 스킬 `assets/pi-persistence.md`·`PI_PERSISTENCE=on` 기본·smoke 주입 탐침)
 - [ ] 지침 추가 전 pi 결과(EXP-029–053)를 새 pi 정본으로 재측정할지 검토 — 지침 유무가 기존 pi 비교의 교란 변수
 - [ ] DashScope Anthropic 호환 엔드포인트 usage 누락(EXP-042 D-1)이 EXP-013·016·017(qwen3.8-max) 토큰 수치에 준 영향 재점검

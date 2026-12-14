@@ -165,3 +165,6 @@ EXP-068,pi × qwen4-max,q4max-en-3,263,231,32,31,21468,7.5,92.9,0.877,1,0,4.38,p
 EXP-069,gpt-6.3-astra,astra63low-en-1,175,148,28,21,5471,7.0,37.1,0.841,1,0,2.92,codex
 EXP-069,gpt-6.3-astra,astra63low-en-2,159,141,19,20,5378,7.0,38.3,0.882,1,0,2.65,codex
 EXP-069,gpt-6.3-astra,astra63low-en-3,160,137,23,18,5234,7.6,38.2,0.859,1,0,2.65,codex
+EXP-070,gpt-6.3-astra (medium),astra63med-en-1,228,205,23,31,7504,6.6,36.7,0.899,1,0,3.8,codex
+EXP-070,gpt-6.3-astra (medium),astra63med-en-2,223,196,27,27,7046,7.3,35.9,0.879,1,0,3.72,codex
+EXP-070,gpt-6.3-astra (medium),astra63med-en-3,235,193,42,30,7205,6.4,37.3,0.821,1,0,3.92,codex

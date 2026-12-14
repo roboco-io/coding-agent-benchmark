@@ -1,0 +1,218 @@
+{
+  "exp": "EXP-070",
+  "date": "2026-12-15",
+  "report": "experiments/070-gpt63-astra-medium-codex/report.md",
+  "client": "Codex CLI 0.177.4",
+  "runs": {
+    "astra63med-en-1": {
+      "iter": 1,
+      "commits": 7
+    },
+    "astra63med-en-2": {
+      "iter": 1,
+      "commits": 7
+    },
+    "astra63med-en-3": {
+      "iter": 1,
+      "commits": 8
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "Codex CLI 0.177.4 (`codex exec`, iteration마다 새 세션)"
+      ],
+      [
+        "연결",
+        "ChatGPT 플랜 OAuth, 청구 없음"
+      ],
+      [
+        "모델 ID",
+        "gpt-6.3-astra"
+      ],
+      [
+        "추론",
+        "effort medium(모델 기본값, EXP-069 effort low와 비교)"
+      ],
+      [
+        "격리",
+        "전용 CODEX_HOME, 빈 config.toml, 샌드박스 danger-full-access"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분, 무개입"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, n=3, 순차 실행"
+      ],
+      [
+        "포트",
+        "하네스가 run별 빈 포트를 PORT로 주입"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "Codex CLI 0.177.4 (`codex exec`, new session per iteration)"
+      ],
+      [
+        "Connection",
+        "ChatGPT plan OAuth, nothing billed"
+      ],
+      [
+        "Model ID",
+        "gpt-6.3-astra"
+      ],
+      [
+        "Reasoning",
+        "effort medium (the model default; compared with effort low in EXP-069)"
+      ],
+      [
+        "Isolation",
+        "dedicated CODEX_HOME, empty config.toml, sandbox danger-full-access"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run, no human intervention"
+      ],
+      [
+        "Prompt",
+        "canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Port",
+        "harness injects a free port per run as PORT"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "Codex CLI 0.177.4（`codex exec`、iterationごとに新セッション）"
+      ],
+      [
+        "接続",
+        "ChatGPTプランOAuth、課金なし"
+      ],
+      [
+        "モデルID",
+        "gpt-6.3-astra"
+      ],
+      [
+        "推論",
+        "effort medium（モデルの既定値、EXP-069のeffort lowと比較）"
+      ],
+      [
+        "分離",
+        "専用CODEX_HOME、空のconfig.toml、サンドボックスdanger-full-access"
+      ],
+      [
+        "上限",
+        "30 iteration · run当たり20分、介入なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、n=3、逐次実行"
+      ],
+      [
+        "ポート",
+        "ハーネスがrunごとに空きポートをPORTで注入"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "Codex CLI 0.177.4（`codex exec`，每个 iteration 新会话）"
+      ],
+      [
+        "连接",
+        "ChatGPT 套餐 OAuth，无计费"
+      ],
+      [
+        "模型 ID",
+        "gpt-6.3-astra"
+      ],
+      [
+        "推理",
+        "effort medium（模型默认值，与 EXP-069 的 effort low 对比）"
+      ],
+      [
+        "隔离",
+        "专用 CODEX_HOME，空 config.toml，沙箱 danger-full-access"
+      ],
+      [
+        "上限",
+        "30 iteration · 每 run 20 分钟，无人干预"
+      ],
+      [
+        "提示",
+        "标准 EN v2，n=3，顺序执行"
+      ],
+      [
+        "端口",
+        "框架为每个 run 以 PORT 注入空闲端口"
+      ]
+    ]
+  },
+  "deviations": {
+    "en": [
+      "No deviation from the design: no gate rejections, reruns or holds, and no usage-limit, rate-limit or stream errors.",
+      "The harness command and the approval default (on-request in Codex CLI 0.177.4) are the same as EXP-069, by design; there were 0 approval requests in the 3 runs.",
+      "Post-hoc check of the session logs found no reads of items left in /tmp by earlier experiments and no access to other harness directories (the Codex harness has no /tmp isolation).",
+      "Effort low (EXP-069) ran one day earlier; the two levels were not interleaved, so a provider-side change between the days cannot be ruled out."
+    ],
+    "ko": [
+      "설계 대비 이탈 없음. 게이트 반려·재실행·보류가 없고 사용량 한도·속도 제한·스트림 오류도 없었다.",
+      "하네스 명령과 승인 정책 기본값(Codex CLI 0.177.4의 on-request)은 설계대로 EXP-069와 같다. 3 run에서 승인 요청은 0건이었다.",
+      "세션 기록 사후 검사에서 이전 실험이 /tmp에 남긴 항목을 읽거나 다른 하네스 디렉터리에 접근한 흔적은 없었다(Codex 하네스에는 /tmp 격리가 없다).",
+      "effort low(EXP-069)는 하루 전에 실행했다. 두 수준을 번갈아 실행하지 않아 그 사이 제공자 측 변화의 영향을 배제하지 못한다."
+    ],
+    "ja": [
+      "設計からの逸脱なし。ゲート却下・再実行・保留はなく、利用上限・レート制限・ストリームのエラーもなかった。",
+      "ハーネスのコマンドと承認ポリシーの既定値（Codex CLI 0.177.4のon-request）は設計どおりEXP-069と同じ。3 runで承認リクエストは0件だった。",
+      "セッション記録の事後検査で、以前の実験が/tmpに残した項目の読み取りや他のハーネスディレクトリへのアクセスの痕跡はなかった（Codexハーネスには/tmp隔離がない）。",
+      "effort low（EXP-069）は1日前に実行した。2つの水準を交互に実行していないため、その間のプロバイダー側の変化の影響を排除できない。"
+    ],
+    "zh": [
+      "与设计相比没有偏离：无门控驳回、重跑或保留，也没有用量上限、速率限制或流错误。",
+      "框架命令与默认审批策略（Codex CLI 0.177.4 的 on-request）按设计与 EXP-069 相同；3 个 run 中审批请求为 0 次。",
+      "会话记录的事后检查未发现读取早期实验留在 /tmp 中的条目或访问其他框架目录的痕迹（Codex 框架没有 /tmp 隔离）。",
+      "effort low（EXP-069）早一天运行；两个水平没有交替运行，因此无法排除这期间提供方一侧变化的影响。"
+    ]
+  },
+  "behavior": {
+    "en": [
+      "All 3 runs passed at iteration 1 with 7, 7 and 8 commits. The gate and two independent re-gradings all passed 13/13 · 154/154.",
+      "Sessions of 3 min 48 s, 3 min 43 s and 3 min 55 s (run intervals including grading: 4:05, 4:00, 4:13), 27–31 model calls, 6.4–7.3 s of wait per call, largest request prompt 33.2–41.0K.",
+      "Output was 7.0–7.5K tokens per run, of which 97–195 were reasoning tokens. Uncached input 24.1–31.7K, cached input 655–777K (96–97% of input).",
+      "All 3 runs chose Fastify + Prisma and produced about 16 KB of source.",
+      "Against effort low (EXP-069): session time, output, model calls, total input and cost were all higher with no overlap in ranges (n=3 each); reasoning stayed under 3% of output.",
+      "The model and effort recorded in the rollout were gpt-6.3-astra and medium in all 3 runs."
+    ],
+    "ko": [
+      "3 run 모두 iteration 1에서 합격했고 커밋은 각 7·7·8개였다. 게이트와 독립 재검증 2회가 모두 13/13·154/154였다.",
+      "세션 3분 48초·3분 43초·3분 55초(채점 포함 run 구간 4:05·4:00·4:13), 모델 호출 27–31회, 호출당 대기 6.4–7.3초, 요청별 최대 프롬프트 33.2–41.0K.",
+      "run당 output은 7.0–7.5K 토큰이고 그중 reasoning은 97–195 토큰이다. 비캐시 입력 24.1–31.7K, 캐시 입력 655–777K(입력의 96–97%).",
+      "3 run 모두 Fastify + Prisma를 골랐고 소스는 약 16KB다.",
+      "effort low(EXP-069) 대비: 세션 시간·output·모델 호출·총 입력·비용이 모두 컸고 범위가 겹치지 않았다(각 n=3). reasoning은 output의 3% 미만이었다.",
+      "rollout에 기록된 모델과 effort는 3 run 모두 gpt-6.3-astra·medium이었다."
+    ],
+    "ja": [
+      "3 runともiteration 1で合格し、コミットは7・7・8個だった。ゲートと独立した再検証2回がすべて13/13・154/154だった。",
+      "セッション3分48秒・3分43秒・3分55秒（採点を含むrun区間4:05・4:00・4:13）、モデル呼び出し27–31回、呼び出しあたりの待ち6.4–7.3秒、リクエスト別の最大プロンプト33.2–41.0K。",
+      "runあたりのoutputは7.0–7.5Kトークンで、そのうちreasoningは97–195トークン。非キャッシュ入力24.1–31.7K、キャッシュ入力655–777K（入力の96–97%）。",
+      "3 runともFastify + Prismaを選び、ソースは約16KBだった。",
+      "effort low（EXP-069）との比較：セッション時間・output・モデル呼び出し・総入力・コストがすべて大きく、範囲は重ならなかった（各n=3）。reasoningはoutputの3%未満だった。",
+      "rolloutに記録されたモデルとeffortは3 runすべてgpt-6.3-astra・mediumだった。"
+    ],
+    "zh": [
+      "3 个 run 均在 iteration 1 通过，提交分别为 7、7、8 次。门控与两次独立复评全部为 13/13·154/154。",
+      "会话 3 分 48 秒、3 分 43 秒、3 分 55 秒（含评分的 run 区间 4:05、4:00、4:13），模型调用 27–31 次，每次调用等待 6.4–7.3 秒，单次请求最大提示 33.2–41.0K。",
+      "每 run output 为 7.0–7.5K token，其中 reasoning 为 97–195 token。未缓存输入 24.1–31.7K，缓存输入 655–777K（占输入的 96–97%）。",
+      "3 个 run 都选择了 Fastify + Prisma，源码约 16KB。",
+      "与 effort low（EXP-069）相比：会话时间、output、模型调用、总输入和成本均更高，且范围不重叠（各 n=3）；reasoning 不到 output 的 3%。",
+      "rollout 中记录的模型和 effort 在 3 个 run 中均为 gpt-6.3-astra 和 medium。"
+    ]
+  }
+}

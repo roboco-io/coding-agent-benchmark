@@ -1,0 +1,218 @@
+{
+  "exp": "EXP-071",
+  "date": "2026-12-15",
+  "report": "experiments/071-pi-gpt63-astra-low/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "astra63low-en-1": {
+      "iter": 1,
+      "commits": 5
+    },
+    "astra63low-en-2": {
+      "iter": 1,
+      "commits": 5
+    },
+    "astra63low-en-3": {
+      "iter": 1,
+      "commits": 6
+    }
+  },
+  "conditions": {
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`pi -p`, with the canonical persistence instruction)"
+      ],
+      [
+        "Connection",
+        "openai-codex provider, ChatGPT plan OAuth, nothing billed"
+      ],
+      [
+        "Model ID",
+        "openai-codex/gpt-6.3-astra (not in pi 0.87.1's built-in list; custom pi models.json entry)"
+      ],
+      [
+        "Reasoning",
+        "thinking low (same effort as the Codex run in EXP-069)"
+      ],
+      [
+        "Isolation",
+        "Filesystem sandbox (PI_SANDBOX=on), shared /tmp entries present before the run blocked"
+      ],
+      [
+        "Caps",
+        "30 iterations · 20 min per run · 300 s stall, no human intervention"
+      ],
+      [
+        "Prompt",
+        "Canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Run date",
+        "2026-12-15 08:08-08:16 KST"
+      ]
+    ],
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`pi -p`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "openai-codex provider, ChatGPT 플랜 OAuth, 청구 없음"
+      ],
+      [
+        "모델 ID",
+        "openai-codex/gpt-6.3-astra (pi 0.87.1 내장 목록에 없음, pi 사용자 정의 models.json 항목)"
+      ],
+      [
+        "추론",
+        "thinking low (EXP-069 Codex 실행과 같은 effort)"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), run 시작 전에 있던 공용 /tmp 항목 차단"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초, 사람 개입 없음"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, n=3, 순차 실행"
+      ],
+      [
+        "실행일",
+        "2026-12-15 08:08-08:16 KST"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1（`pi -p`、正本の持続実行指示つき）"
+      ],
+      [
+        "接続",
+        "openai-codexプロバイダー、ChatGPTプランOAuth、課金なし"
+      ],
+      [
+        "モデルID",
+        "openai-codex/gpt-6.3-astra（pi 0.87.1の内蔵リストになし、piのユーザー定義models.json項目）"
+      ],
+      [
+        "推論",
+        "thinking low（EXP-069のCodex実行と同じeffort）"
+      ],
+      [
+        "分離",
+        "ファイルシステム分離（PI_SANDBOX=on）、run開始前からある共有/tmp項目を遮断"
+      ],
+      [
+        "上限",
+        "30 iteration · run当たり20分 · 停滞300秒、介入なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、n=3、逐次実行"
+      ],
+      [
+        "実行日",
+        "2026-12-15 08:08-08:16 KST"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`pi -p`，含标准持续执行指令）"
+      ],
+      [
+        "连接",
+        "openai-codex provider，ChatGPT 套餐 OAuth，无计费"
+      ],
+      [
+        "模型 ID",
+        "openai-codex/gpt-6.3-astra（不在 pi 0.87.1 内置列表中，使用 pi 自定义 models.json 条目）"
+      ],
+      [
+        "推理",
+        "thinking low（与 EXP-069 的 Codex 运行相同的 effort）"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on），阻止 run 开始前已存在的共享 /tmp 条目"
+      ],
+      [
+        "上限",
+        "30 iteration · 每 run 20 分钟 · 停滞 300 秒，无人干预"
+      ],
+      [
+        "提示",
+        "标准 EN v2，n=3，顺序执行"
+      ],
+      [
+        "运行日期",
+        "2026-12-15 08:08-08:16 KST"
+      ]
+    ]
+  },
+  "deviations": {
+    "en": [
+      "D-1 (before launch): the first smoke test's persistence probe failed. It asks the model to complete a sentence from its instructions, and gpt-6.3-astra answered NONE and denied having such a section. A codeword appended to the instruction file was answered correctly with the sandbox on and off, so the instructions were delivered. At the user's choice the skill probe was changed to a random-codeword check (commit 17162c7); the second smoke passed. Run conditions did not change, and the run logs show 0 'Could not read' warnings.",
+      "Side effect: run 3 picked the same /tmp file name as run 1 (/tmp/test63); the sandbox blocked it because the file existed before run 3 started (the same kind of side effect as EXP-067 D-4).",
+      "The sandbox's known side effect, a denied read of ~/.gitignore_global, appeared in all 3 runs.",
+      "No gate rejections, reruns or holds, and no usage-limit, rate-limit or stream errors."
+    ],
+    "ko": [
+      "D-1(기동 전): 1차 smoke의 지속 지침 탐침이 실패했습니다. 탐침은 지침의 문장을 완성하게 하는데, gpt-6.3-astra는 NONE이라고 답하고 그런 절이 없다고 했습니다. 지침 파일 끝에 붙인 암호 단어는 격리를 켜고 끈 두 경우 모두 정확히 답해, 지침은 전달되고 있었습니다. 사용자 선택에 따라 스킬 탐침을 무작위 암호 단어 방식으로 바꿨고(커밋 17162c7) 2차 smoke를 통과했습니다. run 조건은 바뀌지 않았고 run 로그의 'Could not read' 경고는 0건입니다.",
+      "부작용: run 3가 run 1과 같은 /tmp 파일 이름(/tmp/test63)을 골랐고, run 3 시작 전부터 있던 파일이라 격리가 막았습니다(EXP-067 D-4와 같은 종류).",
+      "격리의 알려진 부작용인 ~/.gitignore_global 읽기 거부가 3 run 모두에 있었습니다.",
+      "게이트 거부·재실행·보류는 없고, 사용량 한도·속도 제한·스트림 오류도 없었습니다."
+    ],
+    "ja": [
+      "D-1（起動前）: 1回目のsmokeで持続指示のプローブが失敗しました。プローブは指示の文を完成させる方式ですが、gpt-6.3-astraはNONEと答え、その節はないと述べました。指示ファイルの末尾に付けた合言葉は分離のオン・オフどちらでも正しく答えたため、指示は届いていました。ユーザーの選択でスキルのプローブをランダムな合言葉方式に変更し（コミット17162c7）、2回目のsmokeを通過しました。run条件は変わらず、runログの'Could not read'警告は0件です。",
+      "副作用: run 3がrun 1と同じ/tmpファイル名（/tmp/test63）を選び、run 3開始前から存在したため分離が遮断しました（EXP-067 D-4と同種）。",
+      "分離の既知の副作用である~/.gitignore_globalの読み取り拒否が3 runすべてにありました。",
+      "ゲート拒否・再実行・保留はなく、利用上限・レート制限・ストリームのエラーもありませんでした。"
+    ],
+    "zh": [
+      "D-1（启动前）：第一次 smoke 的持续执行指令探针失败。该探针要求模型补全指令中的句子，gpt-6.3-astra 回答 NONE 并称没有该部分。在指令文件末尾附加的口令在开启和关闭隔离时都被正确回答，说明指令已送达。按用户选择，将技能探针改为随机口令方式（提交 17162c7），第二次 smoke 通过。run 条件未改变，run 日志中的 'Could not read' 警告为 0。",
+      "副作用：run 3 选择了与 run 1 相同的 /tmp 文件名（/tmp/test63），由于该文件在 run 3 开始前已存在，被隔离阻止（与 EXP-067 D-4 同类）。",
+      "隔离的已知副作用——拒绝读取 ~/.gitignore_global——在 3 个 run 中都出现。",
+      "没有门控拒绝、重跑或保留，也没有用量上限、速率限制或流错误。"
+    ]
+  },
+  "behavior": {
+    "en": [
+      "All 3 runs passed at iteration 1 with 5, 5 and 6 commits. The gate and two independent re-gradings all passed 13/13 · 154/154.",
+      "Sessions of 2 min 21 s, 2 min 3 s and 2 min 21 s (run intervals including grading: 2:43, 2:24, 2:43), 15–20 model calls, 6.6–7.2 s of wait per call, largest request prompt 11.4–15.3K.",
+      "Output was 4.0–4.8K tokens per run, of which 0–26 were reasoning tokens. Uncached input 23.1–31.0K, cached input 80–159K (78–84% of input).",
+      "All 3 runs chose Fastify + Prisma and produced 12–13 KB of source.",
+      "Against the Codex run of the same model and effort (EXP-069): session time, total input (104–190K vs 349–402K) and largest prompt were all smaller with no overlap; this is a difference of the whole harness combination (system prompt, tools, persistence instruction, sandbox) and the run date, n=3 each.",
+      "Every response in the session logs came from openai-codex/gpt-6.3-astra with thinking level low."
+    ],
+    "ko": [
+      "3 run 모두 iteration 1에 통과했고 커밋은 5·5·6개입니다. 게이트와 독립 재검증 2회가 모두 13/13·154/154였습니다.",
+      "세션 2분 21초·2분 3초·2분 21초(채점 포함 run 구간 2:43·2:24·2:43), 모델 호출 15–20회, 호출당 대기 6.6–7.2초, 요청별 최대 프롬프트 11.4–15.3K.",
+      "output은 run당 4.0–4.8K 토큰이고 그중 reasoning은 0–26 토큰입니다. 비캐시 입력 23.1–31.0K, 캐시 입력 80–159K(입력의 78–84%).",
+      "3 run 모두 Fastify + Prisma를 골랐고 산출 소스는 12–13KB입니다.",
+      "같은 모델·effort의 Codex 실행(EXP-069)과 비교하면 세션 시간, 총 입력(104–190K 대 349–402K), 최대 프롬프트가 모두 작고 범위가 겹치지 않았습니다. 이는 하네스 조합 전체(시스템 프롬프트·도구·지속 지침·격리)와 실행 날짜의 차이이며 각 n=3입니다.",
+      "세션 기록의 모든 응답이 openai-codex/gpt-6.3-astra, thinking low였습니다."
+    ],
+    "ja": [
+      "3 runすべてiteration 1で合格し、コミットは5・5・6個です。ゲートと独立した再検証2回がすべて13/13・154/154でした。",
+      "セッションは2分21秒・2分3秒・2分21秒（採点を含むrun区間は2:43・2:24・2:43）、モデル呼び出し15–20回、呼び出し当たりの待ち6.6–7.2秒、リクエスト別最大プロンプト11.4–15.3K。",
+      "outputはrun当たり4.0–4.8Kトークンで、そのうち推論は0–26トークンです。非キャッシュ入力23.1–31.0K、キャッシュ入力80–159K（入力の78–84%）。",
+      "3 runすべてFastify + Prismaを選び、生成ソースは12–13KBです。",
+      "同じモデル・effortのCodex実行（EXP-069）と比べ、セッション時間・総入力（104–190K対349–402K）・最大プロンプトがすべて小さく、範囲は重なりませんでした。これはハーネスの組み合わせ全体（システムプロンプト・ツール・持続指示・分離）と実行日の差で、各n=3です。",
+      "セッション記録のすべての応答がopenai-codex/gpt-6.3-astra、thinking lowでした。"
+    ],
+    "zh": [
+      "3 个 run 均在 iteration 1 通过，提交分别为 5、5、6 次。门控与两次独立复评全部为 13/13·154/154。",
+      "会话为 2 分 21 秒、2 分 3 秒、2 分 21 秒（含评分的 run 区间为 2:43、2:24、2:43），模型调用 15–20 次，每次调用等待 6.6–7.2 秒，单次请求最大提示 11.4–15.3K。",
+      "每个 run 的 output 为 4.0–4.8K token，其中推理为 0–26 token。非缓存输入 23.1–31.0K，缓存输入 80–159K（占输入的 78–84%）。",
+      "3 个 run 都选择了 Fastify + Prisma，生成源码 12–13 KB。",
+      "与同一模型和 effort 的 Codex 运行（EXP-069）相比，会话时间、总输入（104–190K 对 349–402K）和最大提示均更小且范围不重叠；这是整个框架组合（系统提示、工具、持续执行指令、隔离）与运行日期的差异，各 n=3。",
+      "会话记录中的所有响应均来自 openai-codex/gpt-6.3-astra，thinking low。"
+    ]
+  }
+}

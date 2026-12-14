@@ -168,3 +168,6 @@ EXP-069,gpt-6.3-astra,astra63low-en-3,160,137,23,18,5234,7.6,38.2,0.859,1,0,2.65
 EXP-070,gpt-6.3-astra (medium),astra63med-en-1,228,205,23,31,7504,6.6,36.7,0.899,1,0,3.8,codex
 EXP-070,gpt-6.3-astra (medium),astra63med-en-2,223,196,27,27,7046,7.3,35.9,0.879,1,0,3.72,codex
 EXP-070,gpt-6.3-astra (medium),astra63med-en-3,235,193,42,30,7205,6.4,37.3,0.821,1,0,3.92,codex
+EXP-071,pi × gpt-6.3-astra (low),astra63low-en-1,141,122,19,18,4539,6.8,37.1,0.865,1,0,2.35,pi
+EXP-071,pi × gpt-6.3-astra (low),astra63low-en-2,123,107,16,15,4007,7.2,37.3,0.87,1,0,2.05,pi
+EXP-071,pi × gpt-6.3-astra (low),astra63low-en-3,142,131,10,20,4790,6.6,36.5,0.923,1,0,2.35,pi

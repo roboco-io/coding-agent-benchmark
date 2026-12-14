@@ -431,5 +431,15 @@
     "src": "https://developers.openai.com/api/docs/pricing",
     "accessed": "2026-12-14",
     "caveat": "gpt-6.3-astra와 같은 단가(EXP-070 effort medium 행 구분용 이름). Standard 272K 이하 단가, EXP-070 요청별 최대 프롬프트 41.0K로 272K 초과 구간 미해당. 캐시 쓰기는 gpt-6.3-astra와 같은 이유로 넣지 않음. ChatGPT 구독 OAuth 실행이라 실제 청구 없음"
+  },
+  "pi × gpt-6.3-astra (low)": {
+    "input": 8.0,
+    "cache_read": 0.4,
+    "cache_write_5m": null,
+    "cache_write_1h": null,
+    "output": 40.0,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "accessed": "2026-12-14",
+    "caveat": "gpt-6.3-astra와 같은 단가(EXP-071 pi × thinking low 행 구분용 이름). Standard 272K 이하 단가, EXP-071 요청별 최대 프롬프트 15.3K로 272K 초과 구간 미해당. 캐시 쓰기는 pi 세션에 0으로 기록. ChatGPT 구독 OAuth 실행이라 실제 청구 없음"
   }
 }

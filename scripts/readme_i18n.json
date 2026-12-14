@@ -1284,6 +1284,26 @@
         "verdict": "验证",
         "summary": "3/3 个 run 在迭代 1 完成(2:55、2:39、2:39)。门控与两次独立复评均为 13/13 · 154/154,没有用量上限或流错误。每 run 输出 5.2–5.5K token,其中推理 token 仅 24–61 个。按 Standard 单价(每百万 token 输入 $8、缓存输入 $0.40、输出 $40)换算,API 成本为每 run $0.51–0.58;运行使用 ChatGPT 订阅 OAuth,没有实际支出。effort low 由用户指定(模型默认为 medium)。Codex 0.177.4 的 `codex exec` 默认审批策略为 on-request(0.164.0 的日志为 never),未发生审批请求。"
       }
+    },
+    "EXP-070": {
+      "en": {
+        "name": "Codex × gpt-6.3-astra (effort medium) completion check (EN n=3)",
+        "hypothesis": "Codex CLI 0.177.4 with gpt-6.3-astra (effort medium, ChatGPT subscription OAuth) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3); secondary question: how session time, output and reasoning tokens differ from effort low (EXP-069) on the same CLI and harness",
+        "verdict": "Verified",
+        "summary": "3/3 runs completed at iteration 1 in 3:48, 3:43 and 3:55; gate and two independent re-gradings all 13/13 · 154/154. Output was 7.0–7.5K tokens per run, of which 97–195 were reasoning tokens. Compared with effort low (EXP-069, same Codex CLI 0.177.4, harness and approval default, run one day earlier), session time, output, model requests (27–31 vs 18–21) and total input were all higher with no overlap in ranges (n=3 each). API-equivalent cost at the Standard price ($8/$0.40/$40 per 1M input/cached/output tokens) was $0.76–0.85 per run versus $0.51–0.58; the runs used ChatGPT subscription OAuth, so there was no actual spend."
+      },
+      "ja": {
+        "name": "Codex × gpt-6.3-astra(effort medium)完走検証(EN n=3)",
+        "hypothesis": "Codex CLI 0.177.4でgpt-6.3-astra(effort medium、ChatGPTサブスクリプションOAuth)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じCLI・ハーネスのeffort low(EXP-069)とセッション時間・出力・推論トークンがどう違うか",
+        "verdict": "検証",
+        "summary": "3/3 runがイテレーション1で完走(3:48・3:43・3:55)。ゲートと独立した再採点2回はすべて13/13・154/154。出力はrunあたり7.0–7.5Kトークンで、そのうち推論トークンは97–195。effort low(EXP-069、同じCodex CLI 0.177.4・ハーネス・承認ポリシー既定、1日前に実行)と比べ、セッション時間・出力・モデル要求数(27–31対18–21)・総入力がすべて大きく、範囲は重ならなかった(各n=3)。Standard単価(100万トークンあたり入力$8・キャッシュ入力$0.40・出力$40)でのAPI換算コストはrunあたり$0.76–0.85(lowは$0.51–0.58)。ChatGPTサブスクリプションOAuthで実行したため実際の支出はない。"
+      },
+      "zh-CN": {
+        "name": "Codex × gpt-6.3-astra(effort medium)完成验证(EN n=3)",
+        "hypothesis": "Codex CLI 0.177.4 搭配 gpt-6.3-astra(effort medium,ChatGPT 订阅 OAuth)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一 CLI 和执行框架下的 effort low(EXP-069)相比,会话时间、输出和推理 token 有何不同",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 均在第 1 次迭代完成(3:48、3:43、3:55)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 7.0–7.5K token,其中推理 token 为 97–195。与 effort low(EXP-069,相同的 Codex CLI 0.177.4、执行框架和审批策略默认值,早一天运行)相比,会话时间、输出、模型请求数(27–31 对 18–21)和总输入均更高,且范围不重叠(各 n=3)。按 Standard 单价(每百万 token 输入 $8·缓存输入 $0.40·输出 $40)折算的 API 成本为每 run $0.76–0.85(low 为 $0.51–0.58)。由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。"
+      }
     }
   }
 }

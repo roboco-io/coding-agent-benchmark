@@ -1,0 +1,6 @@
+=== RUN astra63med-en-1 (codex gpt-6.3-astra, PROMPT-en.md, PORT=48849) start: 2026-12-15 07:08:28 ===
+=== RUN astra63med-en-1 finished: 2026-12-15 07:12:33 | 1,2026-12-15 07:12:33,0,13,154,1,pass ===
+=== RUN astra63med-en-2 (codex gpt-6.3-astra, PROMPT-en.md, PORT=49998) start: 2026-12-15 07:12:33 ===
+=== RUN astra63med-en-2 finished: 2026-12-15 07:16:33 | 1,2026-12-15 07:16:33,0,13,154,1,pass ===
+=== RUN astra63med-en-3 (codex gpt-6.3-astra, PROMPT-en.md, PORT=45696) start: 2026-12-15 07:16:33 ===
+=== RUN astra63med-en-3 finished: 2026-12-15 07:20:46 | 1,2026-12-15 07:20:46,0,13,154,1,pass ===

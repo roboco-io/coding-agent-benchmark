@@ -95,6 +95,7 @@
 | [EXP-067](experiments/067-pi-solar-mini45/report.md) pi × Upstage Solar Mini 4.5(正式リリース版)完走検証(EN n=3) | M-58: pi 0.87.1で正式リリース版のUpstage Solar Mini 4.5(solar-mini-4-5-261203、直結、thinking high、pi正本の継続実行指示、ファイルシステム隔離)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | pi 0.87.1 |
 | [EXP-068](experiments/068-pi-qwen4/report.md) pi × Qwen 4(qwen4-35b-a3b・qwen4-max)完走検証(EN n=3) | M-59: pi 0.87.1でDashScopeのqwen4-35b-a3b(M-59)とqwen4-max(M-60)(直結、thinking high、pi正本の継続実行指示、ファイルシステム隔離)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(各EN n=3) | **検証(M-59 3/3、M-60 3/3)** | pi 0.87.1 |
 | [EXP-069](experiments/069-gpt63-astra-low-codex/report.md) Codex × gpt-6.3-astra(effort low)完走検証(EN n=3) | M-61: Codex CLI 0.177.4でgpt-6.3-astra(effort low、ChatGPTサブスクリプションOAuth)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | Codex CLI 0.177.4 |
+| [EXP-070](experiments/070-gpt63-astra-medium-codex/report.md) Codex × gpt-6.3-astra(effort medium)完走検証(EN n=3) | M-62: Codex CLI 0.177.4でgpt-6.3-astra(effort medium、ChatGPTサブスクリプションOAuth)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じCLI・ハーネスのeffort low(EXP-069)とセッション時間・出力・推論トークンがどう違うか | **検証** | Codex CLI 0.177.4 |
 
 **EXP-001 — Ralphループ vs Plan-then-execute** (観測範囲で棄却)  
 重複除去後のトークン代理指標はPTE 1,128,420、Ralph 136,506（8.27倍）。採点セットが異なるため同品質の費用比較ではない。 → [レポート](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -281,6 +282,9 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 
 **EXP-069 — Codex × gpt-6.3-astra(effort low)完走検証(EN n=3)** (検証)  
 3/3 runがイテレーション1で完走(2:55・2:39・2:39)。ゲートと独立した再採点2回はすべて13/13・154/154で、利用上限やストリームのエラーは0件。出力はrunあたり5.2–5.5Kトークンで、そのうち推論トークンは24–61のみ。Standard単価(100万トークンあたり入力$8・キャッシュ入力$0.40・出力$40)でのAPI換算コストはrunあたり$0.51–0.58。ChatGPTサブスクリプションOAuthで実行したため実際の支出はない。effort lowはユーザー指定(モデルの既定はmedium)。Codex 0.177.4は`codex exec`の承認ポリシー既定がon-request(0.164.0のログはnever)で、承認要求は0件だった。 → [レポート](experiments/069-gpt63-astra-low-codex/report.md)
+
+**EXP-070 — Codex × gpt-6.3-astra(effort medium)完走検証(EN n=3)** (検証)  
+3/3 runがイテレーション1で完走(3:48・3:43・3:55)。ゲートと独立した再採点2回はすべて13/13・154/154。出力はrunあたり7.0–7.5Kトークンで、そのうち推論トークンは97–195。effort low(EXP-069、同じCodex CLI 0.177.4・ハーネス・承認ポリシー既定、1日前に実行)と比べ、セッション時間・出力・モデル要求数(27–31対18–21)・総入力がすべて大きく、範囲は重ならなかった(各n=3)。Standard単価(100万トークンあたり入力$8・キャッシュ入力$0.40・出力$40)でのAPI換算コストはrunあたり$0.76–0.85(lowは$0.51–0.58)。ChatGPTサブスクリプションOAuthで実行したため実際の支出はない。 → [レポート](experiments/070-gpt63-astra-medium-codex/report.md)
 
 <!-- RESULTS:END -->
 

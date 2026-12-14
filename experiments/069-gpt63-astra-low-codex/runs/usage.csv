@@ -1,0 +1,4 @@
+run,sessions,missing,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,total_tokens
+astra63low-en-1,1,0,401583,377600,5471,61,407054
+astra63low-en-2,1,0,382490,354816,5378,24,387868
+astra63low-en-3,1,0,348576,327936,5234,47,353810

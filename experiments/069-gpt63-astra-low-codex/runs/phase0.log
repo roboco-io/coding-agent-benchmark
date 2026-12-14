@@ -1,0 +1,22 @@
+PASS gpt-6.3-astra
+codex) 2026-12-14 22:33:23 ===
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.4
+--------
+workdir: /Users/dohyunjung/experiments/ralph-exp069/smoke-tmp
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a274c2-0aaf-7cd2-be2f-08454f51b0a7
+--------
+user
+Output exactly the string SMOKE-OK and nothing else.
+codex
+SMOKE-OK
+tokens used
+2,571
+SMOKE-OK

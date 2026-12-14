@@ -86,3 +86,4 @@
 - 구간 귀속은 기록 시각 기준 근사다. Claude Code는 한 응답의 여러 content block이 각각 다른 줄·시각에 기록되므로, 블록 사이 간격도 모델 대기에 들어간다. 병렬 도구 호출의 결과가 여러 줄로 기록되면 첫 결과까지의 구간만 도구 실행에 크게 반영된다.
 - 실험은 서로 다른 날짜(2026-07-24 이후 약 10주)와 클라이언트 버전에서 수행했다(`analysis/client-versions.md`). 날짜가 다른 행 사이의 차이에는 서버 부하와 클라이언트 변경이 섞여 있다. 같은 모델의 두 하네스(Codex와 pi 등) 비교만 하네스 차이를 일부 분리해 보여 준다.
 - 모델 대기 비중은 도구 실행(설치·빌드·채점 실행)과 모델 응답 시간의 상대 비율이라, 도구 시간이 긴 run은 모델이 빨라도 비중이 낮게 나온다(예: Opus 5.5 en-1은 도구 252초로 비중 49%).
+- **2026-12-14 추가 (EXP-069 Codex × gpt-6.3-astra, effort low)**: 3 run을 `runs.csv`에 덧붙였다. 행 이름은 `gpt-6.3-astra`다(대시보드 표시는 `gpt-6.3-astra (low)`). 원자료는 리포 보관본 `experiments/069-gpt63-astra-low-codex/runs/sessions.tar.gz`를 임시 디렉터리에 풀어 `timeline.py`의 Codex 파서로 읽었다(run마다 rollout 1개, 모두 iteration 1 완주라 `select` 없이 전체를 썼다). output(5,471·5,378·5,234)이 `runs/usage.csv`와 일치하고, 세션 시간 합(175·159·160초)은 기록된 소요 시간(2.92·2.65·2.65분)과 0.1분 이내로 맞는다. `build_dashboard_data.py`로 `LAT`를 다시 만들었고 바뀐 항목은 이 행뿐이다.

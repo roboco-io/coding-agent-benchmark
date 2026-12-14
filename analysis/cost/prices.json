@@ -411,5 +411,15 @@
     "src": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
     "accessed": "2026-12-08",
     "caveat": "싱가포르 International, thinking·non-thinking 동일, 0-1M 단일 구간. 캐시 읽기 단가가 문서에 없어 입력 단가의 10%로 가정(EXP-045 qwen3.8-27b와 같은 가정). 캐시 할인을 전혀 적용하지 않으면 run당 $1.19-1.35(상한). 출력 단가는 reasoning 토큰 포함. pi 경로는 cacheWrite 0. EXP-068은 DashScope API 키 실행(실제 과금, 청구액 미확인)"
+  },
+  "gpt-6.3-astra": {
+    "input": 8.0,
+    "cache_read": 0.4,
+    "cache_write_5m": null,
+    "cache_write_1h": null,
+    "output": 40.0,
+    "src": "https://developers.openai.com/api/docs/pricing",
+    "accessed": "2026-12-14",
+    "caveat": "Standard 272K 이하 단가. 272K 초과 요청은 입력 $16·캐시 $0.80·출력 $60(EXP-069 요청별 최대 프롬프트 27.0K로 미해당). 가격 페이지의 캐시 쓰기 단가($10·30분 보관)는 rollout에 캐시 쓰기 필드가 없어 넣지 않음(gpt-6-astra와 같은 처리). EXP-069는 effort low, ChatGPT 구독 OAuth 실행이라 실제 청구 없음"
   }
 }

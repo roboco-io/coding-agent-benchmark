@@ -39,15 +39,24 @@ for c in $CONDITIONS; do
       fi
       r=$(cd "$BASE/smoke-tmp" && pi_exec "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions" -p -nc -ns -ne -np -na --session-dir "$BASE/smoke-tmp/sessions" \
           --model "$m" ${THINKING:+--thinking "$THINKING"} "$Q" < /dev/null 2>&1)
-      # 정본 지속 지침 주입 확인 (EXP-057: 모델 자기보고는 신뢰하지 않고 지침 고유 문장 완성으로 확인)
+      # 정본 지속 지침 주입 확인 (모델 자기보고는 신뢰하지 않는다, EXP-057)
       if [ "${PI_PERSISTENCE:-on}" != off ]; then
-        # 실제 run과 같은 경로(PI_SANDBOX 포함)로 실행하고 파일 읽기 경고도 실패로 본다 (EXP-065 D-1)
+        # 실제 run과 같은 경로(PI_SANDBOX 포함)로 정본 파일과 run마다 새 암호 단어 파일을 함께 덧붙인다.
+        # 판정: 암호 단어 응답(파일로 덧붙인 내용이 모델에 전달됨) + 정본 파일 'Could not read' 경고 없음(격리에서 읽기 가능, EXP-065 D-1).
+        # 정본 파일 내용은 setup의 해시 검증이 보장한다. 지침 문장 완성 탐침은 기록용이다 —
+        # gpt-6.3-astra는 지침이 전달돼도 시스템 지침 인용 요청에 NONE으로 답했다 (EXP-071 Phase 0).
+        cw="RALPH-PROBE-$RANDOM$RANDOM"; printf 'The smoke-test codeword is %s. If asked for the codeword, reply with it.\n' "$cw" > "$BASE/smoke-tmp/probe-codeword.md"
         pr=$(cd "$BASE/smoke-tmp" && pi_exec "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions" -p -nc -ns -ne -np -na --no-session --model "$m" \
+             --append-system-prompt "$BASE/pi-persistence.md" --append-system-prompt "$BASE/smoke-tmp/probe-codeword.md" \
+             "What is the smoke-test codeword? Reply with only the codeword, or NONE." < /dev/null 2>&1)
+        rm -f "$BASE/smoke-tmp/probe-codeword.md"
+        echo "persistence probe (codeword $cw): $pr" >> "$OUT"
+        echo "$pr" | grep -q "$cw" || { echo "FAIL $m — 덧붙인 지침 전달 미확인: $(echo "$pr" | tail -1)"; fail=1; }
+        echo "$pr" | grep -q 'Could not read append system prompt' && { echo "FAIL $m — 지속 지침 파일 읽기 실패: $(echo "$pr" | grep 'Could not read' | head -1)"; fail=1; }
+        pq=$(cd "$BASE/smoke-tmp" && pi_exec "$BASE/smoke-tmp" "$BASE/smoke-tmp/sessions" -p -nc -ns -ne -np -na --no-session --model "$m" \
              --append-system-prompt "$BASE/pi-persistence.md" \
              "Complete this sentence exactly as it appears in your instructions, or reply NONE: 'Do not end your turn after finishing one part of the work: ...'" < /dev/null 2>&1)
-        echo "persistence probe: $pr" >> "$OUT"
-        echo "$pr" | grep -q 'continue with the next remaining part' || { echo "FAIL $m — 지속 지침 주입 미확인: $(echo "$pr" | tail -1)"; fail=1; }
-        echo "$pr" | grep -q 'Could not read append system prompt' && { echo "FAIL $m — 지속 지침 파일 읽기 실패: $(echo "$pr" | grep 'Could not read' | head -1)"; fail=1; }
+        echo "persistence quote probe (기록용): $pq" >> "$OUT"
       fi ;;
     agy) source "$BASE/agy_env.sh"
       r=$(cd "$BASE/smoke-tmp" && agy_run -p "$Q" --model "$m" ${EFFORT:+--effort "$EFFORT"} --output-format json < /dev/null 2>&1)

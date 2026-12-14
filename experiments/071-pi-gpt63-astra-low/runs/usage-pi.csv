@@ -1,0 +1,4 @@
+run,files,assistant_msgs,usage_entries,dup_skipped,missing_usage,input,output,cacheRead,cacheWrite,reasoning,proxy
+astra63low-en-1,1,18,0,0,0,26363,4539,117772,0,9,30902
+astra63low-en-2,1,15,0,0,0,23117,4007,80462,0,0,27124
+astra63low-en-3,1,20,0,0,0,30963,4790,159315,0,26,35753

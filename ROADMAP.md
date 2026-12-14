@@ -93,6 +93,7 @@
 - [x] EXP-068: pi 0.87.1 × DashScope Qwen 4 (`qwen4-35b-a3b` M-59·`qwen4-max` M-60 직결, EN 모델별 n=3, thinking high, 지속 지침·파일 시스템 격리, PROMPT v2) — 두 모델 모두 검증 3/3 iter 1(a3b 9:56·5:20·6:01·$0.017–0.032, max 4:38·4:26·4:23·$0.27–0.28, 캐시 단가 가정 포함·청구 미확인), API 오류 0건, [보고서](experiments/068-pi-qwen4/report.md)
 - [x] EXP-069: Codex CLI 0.177.4 × `gpt-6.3-astra` (effort low — 사용자 지정, M-61, EN n=3, ChatGPT 구독 OAuth, PROMPT v2) — 검증 3/3 iter 1(2:55·2:39·2:39, output 5.2–5.5K, API 환산 $0.51–0.58). D-1: `codex exec` 승인 정책 기본값이 on-request(0.164.0은 never) — 승인 요청 0건, [보고서](experiments/069-gpt63-astra-low-codex/report.md)
 - [x] EXP-070: Codex CLI 0.177.4 × `gpt-6.3-astra` (effort medium — EXP-069 low와 비교, M-62, EN n=3, ChatGPT 구독 OAuth, PROMPT v2) — 검증 3/3 iter 1(3:48·3:43·3:55, output 7.0–7.5K·reasoning 97–195, API 환산 $0.76–0.85). low 대비 시간 약 1.4배·환산 비용 약 1.5배, 범위 겹치지 않음, [보고서](experiments/070-gpt63-astra-medium-codex/report.md)
+- [x] EXP-071: pi 0.87.1 × `gpt-6.3-astra` (thinking low, M-63, EN n=3, openai-codex 구독 OAuth, 지속 지침·격리, PROMPT v2) — 검증 3/3 iter 1(2:21·2:03·2:21, output 4.0–4.8K, API 환산 $0.38–0.50). Codex(EXP-069)보다 시간·총 입력 작음(하네스 조합 차이). smoke 지속 지침 탐침을 암호 단어 방식으로 변경(D-1), [보고서](experiments/071-pi-gpt63-astra-low/report.md)
 - [ ] Codex 하네스에 `approval_policy="never"` 명시 여부 결정 — Codex 0.177.4에서 `codex exec` 기본값이 on-request로 바뀜(EXP-069 D-1)
 - [x] 지속 실행 지침을 pi 정본에 포함 (2026-10-28 사용자 결정, 스킬 `assets/pi-persistence.md`·`PI_PERSISTENCE=on` 기본·smoke 주입 탐침)
 - [ ] 지침 추가 전 pi 결과(EXP-029–053)를 새 pi 정본으로 재측정할지 검토 — 지침 유무가 기존 pi 비교의 교란 변수

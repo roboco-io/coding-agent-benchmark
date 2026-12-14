@@ -1304,6 +1304,26 @@
         "verdict": "已验证",
         "summary": "3/3 个 run 均在第 1 次迭代完成(3:48、3:43、3:55)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 7.0–7.5K token,其中推理 token 为 97–195。与 effort low(EXP-069,相同的 Codex CLI 0.177.4、执行框架和审批策略默认值,早一天运行)相比,会话时间、输出、模型请求数(27–31 对 18–21)和总输入均更高,且范围不重叠(各 n=3)。按 Standard 单价(每百万 token 输入 $8·缓存输入 $0.40·输出 $40)折算的 API 成本为每 run $0.76–0.85(low 为 $0.51–0.58)。由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。"
       }
+    },
+    "EXP-071": {
+      "en": {
+        "name": "pi × gpt-6.3-astra (thinking low) completion check (EN n=3)",
+        "hypothesis": "pi 0.87.1 (openai-codex provider, ChatGPT subscription OAuth, persistence instructions and file-system sandbox) with gpt-6.3-astra (thinking low) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3); secondary question: how session time and tokens differ from the Codex run of the same model and effort (EXP-069)",
+        "verdict": "Verified",
+        "summary": "3/3 runs completed at iteration 1 in 2:21, 2:03 and 2:21; gate and two independent re-gradings all 13/13 · 154/154. Output was 4.0–4.8K tokens per run (reasoning 0–26). Compared with Codex CLI 0.177.4 on the same model and effort (EXP-069, one day earlier), session time, total input (104–190K vs 349–402K) and maximum prompt (11.4–15.3K vs 25.4–27.0K) were all smaller with no overlap; this is a difference of the whole harness combination (system prompt, tools, persistence instructions, sandbox), n=3 each. API-equivalent cost at the Standard price was $0.38–0.50 per run; the runs used ChatGPT subscription OAuth, so there was no actual spend. Before launch, the smoke persistence probe gave a false failure (the model answered NONE when asked to quote its system instructions, although a codeword test showed the instructions were delivered), so the skill probe was changed to a codeword check."
+      },
+      "ja": {
+        "name": "pi × gpt-6.3-astra(thinking low)完走検証(EN n=3)",
+        "hypothesis": "pi 0.87.1(openai-codexプロバイダー、ChatGPTサブスクリプションOAuth、持続指示・ファイルシステム隔離)でgpt-6.3-astra(thinking low)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じモデル・effortのCodex実行(EXP-069)とセッション時間・トークンがどう違うか",
+        "verdict": "検証",
+        "summary": "3/3 runがイテレーション1で完走(2:21・2:03・2:21)。ゲートと独立した再採点2回はすべて13/13・154/154。出力はrunあたり4.0–4.8Kトークン(推論0–26)。同じモデル・effortのCodex CLI 0.177.4(EXP-069、1日前)と比べ、セッション時間・総入力(104–190K対349–402K)・最大プロンプト(11.4–15.3K対25.4–27.0K)がすべて小さく範囲は重ならなかった。これはハーネスの組み合わせ全体(システムプロンプト、ツール、持続指示、隔離)の差であり、各n=3。Standard単価でのAPI換算コストはrunあたり$0.38–0.50で、ChatGPTサブスクリプションOAuthで実行したため実際の支出はない。起動前、smokeの持続指示プローブが偽の失敗を出した(モデルはシステム指示の引用要求にNONEと答えたが、合言葉テストでは指示が届いていた)ため、スキルのプローブを合言葉方式に変更した。"
+      },
+      "zh-CN": {
+        "name": "pi × gpt-6.3-astra(thinking low)完成验证(EN n=3)",
+        "hypothesis": "pi 0.87.1(openai-codex provider,ChatGPT 订阅 OAuth,持续执行指令与文件系统隔离)搭配 gpt-6.3-astra(thinking low)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一模型和 effort 的 Codex 运行(EXP-069)相比,会话时间和 token 有何不同",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 均在第 1 次迭代完成(2:21、2:03、2:21)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 4.0–4.8K token(推理 0–26)。与同一模型和 effort 的 Codex CLI 0.177.4(EXP-069,早一天)相比,会话时间、总输入(104–190K 对 349–402K)和最大提示(11.4–15.3K 对 25.4–27.0K)均更小且范围不重叠;这是整个执行框架组合(系统提示、工具、持续执行指令、隔离)的差异,各 n=3。按 Standard 单价折算的 API 成本为每 run $0.38–0.50,由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。启动前,smoke 的持续执行指令探针出现假失败(模型在被要求引用系统指令时回答 NONE,但口令测试显示指令已送达),因此将技能探针改为口令方式。"
+      }
     }
   }
 }

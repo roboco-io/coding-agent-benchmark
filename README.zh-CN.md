@@ -96,6 +96,7 @@
 | [EXP-068](experiments/068-pi-qwen4/report.md) pi × Qwen 4(qwen4-35b-a3b · qwen4-max)完成验证(EN n=3) | M-59: 用 pi 0.87.1 运行 DashScope 的 qwen4-35b-a3b(M-59)和 qwen4-max(M-60)(直连、thinking high、pi 标准持续执行指示、文件系统隔离),可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端(Hurl 13/13 · 154/154)(各 EN n=3) | **验证(M-59 3/3,M-60 3/3)** | pi 0.87.1 |
 | [EXP-069](experiments/069-gpt63-astra-low-codex/report.md) Codex × gpt-6.3-astra(effort low)完成验证(EN n=3) | M-61: 用 Codex CLI 0.177.4 运行 gpt-6.3-astra(effort low,ChatGPT 订阅 OAuth),可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端(Hurl 13/13 · 154/154)(EN n=3) | **验证** | Codex CLI 0.177.4 |
 | [EXP-070](experiments/070-gpt63-astra-medium-codex/report.md) Codex × gpt-6.3-astra(effort medium)完成验证(EN n=3) | M-62: Codex CLI 0.177.4 搭配 gpt-6.3-astra(effort medium,ChatGPT 订阅 OAuth)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一 CLI 和执行框架下的 effort low(EXP-069)相比,会话时间、输出和推理 token 有何不同 | **已验证** | Codex CLI 0.177.4 |
+| [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra(thinking low)完成验证(EN n=3) | M-63: pi 0.87.1(openai-codex provider,ChatGPT 订阅 OAuth,持续执行指令与文件系统隔离)搭配 gpt-6.3-astra(thinking low)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一模型和 effort 的 Codex 运行(EXP-069)相比,会话时间和 token 有何不同 | **已验证** | pi 0.87.1 |
 
 **EXP-001 — Ralph 循环 vs Plan-then-execute** (在观测范围内否定)  
 去重后的 token 代理指标：PTE 1,128,420，Ralph 136,506（8.27倍）。评分集不同，不能作为同等质量的成本比较。 → [报告](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -285,6 +286,9 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 
 **EXP-070 — Codex × gpt-6.3-astra(effort medium)完成验证(EN n=3)** (已验证)  
 3/3 个 run 均在第 1 次迭代完成(3:48、3:43、3:55)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 7.0–7.5K token,其中推理 token 为 97–195。与 effort low(EXP-069,相同的 Codex CLI 0.177.4、执行框架和审批策略默认值,早一天运行)相比,会话时间、输出、模型请求数(27–31 对 18–21)和总输入均更高,且范围不重叠(各 n=3)。按 Standard 单价(每百万 token 输入 $8·缓存输入 $0.40·输出 $40)折算的 API 成本为每 run $0.76–0.85(low 为 $0.51–0.58)。由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。 → [报告](experiments/070-gpt63-astra-medium-codex/report.md)
+
+**EXP-071 — pi × gpt-6.3-astra(thinking low)完成验证(EN n=3)** (已验证)  
+3/3 个 run 均在第 1 次迭代完成(2:21、2:03、2:21)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 4.0–4.8K token(推理 0–26)。与同一模型和 effort 的 Codex CLI 0.177.4(EXP-069,早一天)相比,会话时间、总输入(104–190K 对 349–402K)和最大提示(11.4–15.3K 对 25.4–27.0K)均更小且范围不重叠;这是整个执行框架组合(系统提示、工具、持续执行指令、隔离)的差异,各 n=3。按 Standard 单价折算的 API 成本为每 run $0.38–0.50,由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。启动前,smoke 的持续执行指令探针出现假失败(模型在被要求引用系统指令时回答 NONE,但口令测试显示指令已送达),因此将技能探针改为口令方式。 → [报告](experiments/071-pi-gpt63-astra-low/report.md)
 
 <!-- RESULTS:END -->
 

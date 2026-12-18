@@ -20,7 +20,7 @@
 
 > 下表与各实验摘要由 [`scripts/update_readme_results.py`](scripts/update_readme_results.py) 根据各实验的 `report.md` 自动生成（英·日·中 README 使用 [`scripts/readme_i18n.json`](scripts/readme_i18n.json) 中的翻译）。实验结束提交 `report.md` 时，pre-commit 钩子会自动执行（手动执行：`python3 scripts/update_readme_results.py`）。
 
-**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-069（2026-12-14）
+**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-073（2026-12-19）
 
 **🔤 姊妹仓库 — 语言比较**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([仪表板](https://roboco.io/language-benchmark/))固定模型与工具组合,按实现语言(TypeScript、Python、Go、Rust、C++)比较同一个 RealWorld 后端。
 
@@ -97,6 +97,8 @@
 | [EXP-069](experiments/069-gpt63-astra-low-codex/report.md) Codex × gpt-6.3-astra(effort low)完成验证(EN n=3) | M-61: 用 Codex CLI 0.177.4 运行 gpt-6.3-astra(effort low,ChatGPT 订阅 OAuth),可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端(Hurl 13/13 · 154/154)(EN n=3) | **验证** | Codex CLI 0.177.4 |
 | [EXP-070](experiments/070-gpt63-astra-medium-codex/report.md) Codex × gpt-6.3-astra(effort medium)完成验证(EN n=3) | M-62: Codex CLI 0.177.4 搭配 gpt-6.3-astra(effort medium,ChatGPT 订阅 OAuth)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一 CLI 和执行框架下的 effort low(EXP-069)相比,会话时间、输出和推理 token 有何不同 | **已验证** | Codex CLI 0.177.4 |
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra(thinking low)完成验证(EN n=3) | M-63: pi 0.87.1(openai-codex provider,ChatGPT 订阅 OAuth,持续执行指令与文件系统隔离)搭配 gpt-6.3-astra(thinking low)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一模型和 effort 的 Codex 运行(EXP-069)相比,会话时间和 token 有何不同 | **已验证** | pi 0.87.1 |
+| [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium(effort high,订阅)完成验证(EN n=3) | M-64: Antigravity CLI(agy)1.6.1 搭配 gemini-helium(effort high,Google 账号订阅认证)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3) | **已验证** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low,订阅)完成验证(EN n=3) | M-65: Antigravity CLI(agy)1.6.1 搭配 gemini-helium(effort low,Google 账号订阅认证)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与 effort high(EXP-072)相比,会话时间、输出和 thinking token 有何不同 | **已验证** | Antigravity CLI (agy) 1.6.1 |
 
 **EXP-001 — Ralph 循环 vs Plan-then-execute** (在观测范围内否定)  
 去重后的 token 代理指标：PTE 1,128,420，Ralph 136,506（8.27倍）。评分集不同，不能作为同等质量的成本比较。 → [报告](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -290,6 +292,12 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 **EXP-071 — pi × gpt-6.3-astra(thinking low)完成验证(EN n=3)** (已验证)  
 3/3 个 run 均在第 1 次迭代完成(2:21、2:03、2:21)。门禁与两次独立复评均为 13/13·154/154。每个 run 输出 4.0–4.8K token(推理 0–26)。与同一模型和 effort 的 Codex CLI 0.177.4(EXP-069,早一天)相比,会话时间、总输入(104–190K 对 349–402K)和最大提示(11.4–15.3K 对 25.4–27.0K)均更小且范围不重叠;这是整个执行框架组合(系统提示、工具、持续执行指令、隔离)的差异,各 n=3。按 Standard 单价折算的 API 成本为每 run $0.38–0.50,由于使用 ChatGPT 订阅 OAuth 运行,没有实际支出。启动前,smoke 的持续执行指令探针出现假失败(模型在被要求引用系统指令时回答 NONE,但口令测试显示指令已送达),因此将技能探针改为口令方式。 → [报告](experiments/071-pi-gpt63-astra-low/report.md)
 
+**EXP-072 — Antigravity CLI × Gemini Helium(effort high,订阅)完成验证(EN n=3)** (已验证)  
+3/3 个 run 均在第 1 次迭代完成(2:58、2:24、2:31)。门禁与两次独立复评均为 13/13·154/154,所有请求都发往 gemini-helium-high。每个 run 输出 26.7–29.4K token(thinking 6.4–9.6K)。与同价的 Gemini 4 Hydrogen(EXP-063,agy 1.5.14,effort high:4:04–4:24,thinking 12.8–14.0K)相比,会话更短、thinking 约为一半,范围不重叠;agy 版本和运行日期也不同,因此这是整个组合的差异。API 折算成本为每 run $0.41–0.46,由于使用订阅认证,没有实际支出。agy 在运行当天从 1.5.30 自动更新到 1.6.1。 → [报告](experiments/072-agy-gemini-helium-high/report.md)
+
+**EXP-073 — Antigravity CLI × Gemini Helium(effort low,订阅)完成验证(EN n=3)** (已验证)  
+3/3 个 run 均在第 1 次迭代完成(3:19、2:51、2:49)。门禁与两次独立复评均为 13/13·154/154,所有请求都发往 gemini-helium-low。与同一早上运行的 effort high(EXP-072)相比,thinking 降至约三分之一(2.2–3.3K 对 6.4–9.6K),输出减少约 20%(21.6–22.7K 对 26.7–29.4K),范围不重叠。但由于模型响应次数增加(planner 步数 26–42 对 23–27),会话时间没有缩短(2:49–3:19 对 2:24–2:58,范围重叠)。API 折算成本为每 run $0.37–0.49,与 high($0.41–0.46)重叠;订阅运行,无实际支出。各 n=3。 → [报告](experiments/073-agy-gemini-helium-low/report.md)
+
 <!-- RESULTS:END -->
 
 ### 综合洞察（2026-09-21更正）
@@ -315,6 +323,7 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 22. **同一模型会因测试框架的系统指令不同，而“一次完成”或“分多次循环完成”（EXP-054–057）。** gpt-6.1-terra 在 Codex（EXP-054）中 3/3 于第 1 次迭代完成，但在 pi 正本条件（EXP-055）下每次迭代只实现并提交一个功能组便自行结束回合，分别在第 6、5、7 次迭代（4–5 分钟）完成。它似乎把正本 PROMPT 中的“pick the single most important remaining piece of work … and do it”理解为每次调用只做一件事；恢复为 PROMPT v1 也未改变（EXP-056，n=1，已中止）。Codex 基础指令有“Autonomy and persistence”一节，pi 默认系统提示没有。用 `--append-system-prompt` 追加概括该节的 113 词指令后（EXP-057），同日同条件下变为 3/3 第 1 次迭代完成、1 分 38 秒–1 分 47 秒。Sonnet 5.5 与 gpt-6.1-sol 在同一 pi 中无此指令也在第 1 次迭代完成，因此该行为来自模型与框架指令的组合。Ralph 循环仍能接续每次迭代的进展使该模型完成（观测到循环贡献）。EXP-057 运行时属非正本组合，但 2026-10-28 用户决定将同一指令纳入 pi 正本，使其成为新 pi 正本条件下的首个结果。与此前的 pi 结果（EXP-029–056）比较时，应将该指令的有无记为干扰变量。
 23. **首次出现提供方服务速度先于模型能力阻碍完成的案例 (EXP-061)。** pi × K-EXAONE 2.5（EXAONE API，免费，OpenAI 兼容直连）输出速度约 20 tok/s（reasoning_effort max 与 high 相同）。pi 在响应结束后才写入会话，因此单个长响应会触发停滞监视；在正本上限（20 分钟、300 秒）下第一个 run 的两次迭代均停滞终止并被中止。放宽到 60 分钟、900 秒后仍为 0/3，最佳 run 仅通过 4/13 个文件。429 为 0 次。停滞响应未留下内容，无法区分长生成与流停滞，因此这是当日服务条件下的观测，不能断定为模型能力上限。
 24. **Gemini 4 的三个模型(Carbon、Neon、Hydrogen)通过 Antigravity CLI 订阅认证路径全部在第 1 次迭代完成，但同一代内耗时相差约 3 倍 (EXP-063)。** 在 agy 1.5.14(effort high，Google 账号订阅认证)下，每个模型 EN 3/3，共 9/9 在第 1 次迭代完成。会话时长：Hydrogen 4:04–4:39、Neon 6:22–6:58、Carbon 12:51–14:36。Carbon 的 output 与 thinking token 约为另外两个模型的 1.5–2 倍，每次响应的模型等待也为 28–41 秒，长于 Hydrogen(7–9 秒)。每秒模型等待的 output 约为 Carbon 70–76、Hydrogen 188–207 token。订阅运行无计费，按公开单价折算每 run Hydrogen 约 $0.5、Neon 与 Carbon 约 $0.9。比 EXP-035(agy × gemini-3.8-flash，15.5–22.4 分钟)更短，但 agy 版本、认证路径与 PROMPT 版本同时变化，因此不将差异单独归因于模型。
+25. **改变推理强度(effort)不影响完成结果,但对时间和成本的影响因模型而异(EXP-069、070、072、073)。** 在同一执行框架中只改变 effort 的两组均以 3/3 在第 1 次迭代完成。Codex × gpt-6.3-astra 从 low 提高到 medium 后,会话约变为 1.4 倍(2:39–2:55 → 3:43–3:55),API 折算成本约变为 1.5 倍,范围不重叠。即使在 medium 下推理 token 也每 run 不到 200 个,增加部分来自普通输出和输入。agy × Gemini Helium 从 high 降到 low 后,thinking 降至约三分之一、输出减少约 20%,但模型响应次数增加,会话时间(2:24–2:58 对 2:49–3:19)和折算成本范围重叠。在本任务中降低 effort 没有失去完成,但能否节省时间和成本取决于模型。每个条件 3 个 run。
 
 ## 实验生命周期
 

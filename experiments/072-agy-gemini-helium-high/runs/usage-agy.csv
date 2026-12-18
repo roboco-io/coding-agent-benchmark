@@ -1,0 +1,4 @@
+run,conversations,planner_steps,input,output,cache_read,proxy,json_results,json_errors,json_proxy,json_thinking
+heliumhigh-en-1,1,24,106759,29389,1123984,136148,1,0,136148,9599
+heliumhigh-en-2,1,23,95326,26800,942160,122126,1,0,122126,6661
+heliumhigh-en-3,1,27,112472,26676,1147427,139148,1,0,139148,6379

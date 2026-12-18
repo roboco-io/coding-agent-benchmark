@@ -20,7 +20,7 @@
 
 > 以下の表と実験別要約は [`scripts/update_readme_results.py`](scripts/update_readme_results.py) が各実験の `report.md` から自動生成する（英・日・中の README は [`scripts/readme_i18n.json`](scripts/readme_i18n.json) の翻訳を使用）。実験が終わり `report.md` がコミットされる際に pre-commit フックが自動実行する（手動実行: `python3 scripts/update_readme_results.py`）。
 
-**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-069（2026-12-14）
+**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-073（2026-12-19）
 
 **🔤 姉妹リポジトリ — 言語比較**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([ダッシュボード](https://roboco.io/language-benchmark/))は、モデル・ハーネスを固定し、同じ RealWorld バックエンドを実装言語(TypeScript、Python、Go、Rust、C++)別に比較する。
 
@@ -97,6 +97,8 @@
 | [EXP-069](experiments/069-gpt63-astra-low-codex/report.md) Codex × gpt-6.3-astra(effort low)完走検証(EN n=3) | M-61: Codex CLI 0.177.4でgpt-6.3-astra(effort low、ChatGPTサブスクリプションOAuth)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | Codex CLI 0.177.4 |
 | [EXP-070](experiments/070-gpt63-astra-medium-codex/report.md) Codex × gpt-6.3-astra(effort medium)完走検証(EN n=3) | M-62: Codex CLI 0.177.4でgpt-6.3-astra(effort medium、ChatGPTサブスクリプションOAuth)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じCLI・ハーネスのeffort low(EXP-069)とセッション時間・出力・推論トークンがどう違うか | **検証** | Codex CLI 0.177.4 |
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra(thinking low)完走検証(EN n=3) | M-63: pi 0.87.1(openai-codexプロバイダー、ChatGPTサブスクリプションOAuth、持続指示・ファイルシステム隔離)でgpt-6.3-astra(thinking low)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じモデル・effortのCodex実行(EXP-069)とセッション時間・トークンがどう違うか | **検証** | pi 0.87.1 |
+| [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium(effort high、サブスクリプション)完走検証(EN n=3) | M-64: Antigravity CLI(agy)1.6.1でgemini-helium(effort high、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low、サブスクリプション)完走検証(EN n=3) | M-65: Antigravity CLI(agy)1.6.1でgemini-helium(effort low、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:effort high(EXP-072)とセッション時間・出力・thinkingトークンがどう違うか | **検証** | Antigravity CLI (agy) 1.6.1 |
 
 **EXP-001 — Ralphループ vs Plan-then-execute** (観測範囲で棄却)  
 重複除去後のトークン代理指標はPTE 1,128,420、Ralph 136,506（8.27倍）。採点セットが異なるため同品質の費用比較ではない。 → [レポート](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -290,6 +292,12 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 **EXP-071 — pi × gpt-6.3-astra(thinking low)完走検証(EN n=3)** (検証)  
 3/3 runがイテレーション1で完走(2:21・2:03・2:21)。ゲートと独立した再採点2回はすべて13/13・154/154。出力はrunあたり4.0–4.8Kトークン(推論0–26)。同じモデル・effortのCodex CLI 0.177.4(EXP-069、1日前)と比べ、セッション時間・総入力(104–190K対349–402K)・最大プロンプト(11.4–15.3K対25.4–27.0K)がすべて小さく範囲は重ならなかった。これはハーネスの組み合わせ全体(システムプロンプト、ツール、持続指示、隔離)の差であり、各n=3。Standard単価でのAPI換算コストはrunあたり$0.38–0.50で、ChatGPTサブスクリプションOAuthで実行したため実際の支出はない。起動前、smokeの持続指示プローブが偽の失敗を出した(モデルはシステム指示の引用要求にNONEと答えたが、合言葉テストでは指示が届いていた)ため、スキルのプローブを合言葉方式に変更した。 → [レポート](experiments/071-pi-gpt63-astra-low/report.md)
 
+**EXP-072 — Antigravity CLI × Gemini Helium(effort high、サブスクリプション)完走検証(EN n=3)** (検証)  
+3/3 runがイテレーション1で完走(2:58・2:24・2:31)。ゲートと独立した再採点2回はすべて13/13・154/154で、すべての要求がgemini-helium-highに送られた。出力はrunあたり26.7–29.4Kトークン(thinking 6.4–9.6K)。同じ単価のGemini 4 Hydrogen(EXP-063、agy 1.5.14、effort high:4:04–4:24、thinking 12.8–14.0K)と比べ、セッションは短くthinkingは約半分で範囲は重ならなかった。agyのバージョンと実行日も異なるため、組み合わせ全体の差である。API換算コストはrunあたり$0.41–0.46で、サブスクリプション認証のため実際の支出はない。agyは実行当日に1.5.30から1.6.1へ自動更新された。 → [レポート](experiments/072-agy-gemini-helium-high/report.md)
+
+**EXP-073 — Antigravity CLI × Gemini Helium(effort low、サブスクリプション)完走検証(EN n=3)** (検証)  
+3/3 runがイテレーション1で完走(3:19・2:51・2:49)。ゲートと独立した再採点2回はすべて13/13・154/154で、すべての要求がgemini-helium-lowに送られた。同じ朝に実行したeffort high(EXP-072)と比べ、thinkingは約1/3(2.2–3.3K対6.4–9.6K)、出力は約20%少なく(21.6–22.7K対26.7–29.4K)範囲は重ならなかった。しかしモデル応答回数が増えた(planner step 26–42対23–27)ため、セッション時間は短くならなかった(2:49–3:19対2:24–2:58、重なる)。API換算コストはrunあたり$0.37–0.49でhigh($0.41–0.46)と重なる。サブスクリプションのため実際の支出はない。各n=3。 → [レポート](experiments/073-agy-gemini-helium-low/report.md)
+
 <!-- RESULTS:END -->
 
 ### 総合インサイト（2026-09-21訂正反映）
@@ -315,6 +323,7 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 22. **同じモデルでも、ハーネスのシステム指示によって「一度で終える」か「ループで分けて終える」かが分かれた（EXP-054–057）。** gpt-6.1-terraはCodex（EXP-054）では3/3イテレーション1で完走したが、piの正本条件（EXP-055）では各イテレーションで機能群を1つだけ実装・コミットして自らターンを終え、イテレーション6・5・7（4–5分）で完走した。正本PROMPTの「pick the single most important remaining piece of work … and do it」を1回の実行に作業1つと読んだとみられ、PROMPT v1に戻しても同じだった（EXP-056、n=1で中断）。Codexの基本指示には「Autonomy and persistence」節があり、piの既定システムプロンプトにはない。その要旨を移した113語の指示を`--append-system-prompt`で追加すると（EXP-057）、同日・同条件で3/3イテレーション1・1分38秒–1分47秒に変わった。同じpiでSonnet 5.5・gpt-6.1-solは指示なしでもイテレーション1で終えたため、この行動はモデルとハーネス指示の組み合わせから生じる。ラルフループはこのモデルでも各イテレーションの進捗を引き継いで完走させた（ループ寄与を観測）。EXP-057は実行時は非正本スタックだったが、2026-10-28のユーザー決定で同じ指示がpiの正本に入り、新しいpi正本条件の最初の結果となった。指示追加前のpi結果（EXP-029–056）と比べるときは指示の有無を交絡変数として記す。
 23. **提供者のサービング速度がモデル能力より先に完走を阻んだ初の事例が出た (EXP-061)。** pi × K-EXAONE 2.5（EXAONE API、無料・OpenAI互換直結）の出力速度は約20 tok/s（reasoning_effort max・high同等）だった。piは応答完了後にセッションを記録するため長い応答1つが停滞監視に掛かり、正本上限（20分・300秒）では最初のrunの2イテレーションとも停滞終了して中断した。上限を60分・900秒に緩めても0/3で、最良runも4/13ファイルに留まった。429は0件。停滞応答の内容が残らず長い生成とストリーム停止を区別できなかったため、当日のサービング条件での観測であり、モデル能力の限界とは断定しない。
 24. **Gemini 4の3モデル(Carbon・Neon・Hydrogen)はAntigravity CLIのサブスクリプション認証経路ですべて最初のイテレーションで完走し、同じ世代でも所要時間に約3倍の差があった (EXP-063)。** agy 1.5.14(effort high、Googleアカウントのサブスクリプション認証)で各モデルEN 3/3、計9/9がイテレーション1で完走した。セッションはHydrogen 4:04–4:39、Neon 6:22–6:58、Carbon 12:51–14:36。Carbonはoutput・thinkingトークンが他の2モデルの約1.5–2倍で、応答あたりのモデル待ちも28–41秒とHydrogen(7–9秒)より長かった。モデル待ち1秒あたりのoutputはCarbon約70–76、Hydrogen約188–207トークン。サブスクリプション実行のため請求はなく、公開単価換算はrunあたりHydrogen約$0.5、Neon・Carbon約$0.9。EXP-035(agy × gemini-3.8-flash、15.5–22.4分)より短いが、agyのバージョン・認証経路・PROMPTバージョンも同時に変わったため、モデル差とは断定しない。
+25. **推論強度(effort)を変えても完走結果は同じで、時間・コストへの効果はモデルによって異なった(EXP-069・070・072・073)。** 同じハーネスでeffortだけを変えた2組はすべて3/3でイテレーション1に完走した。Codex × gpt-6.3-astraはlowからmediumに上げるとセッションが約1.4倍(2:39–2:55 → 3:43–3:55)、API換算コストが約1.5倍になり、範囲は重ならなかった。推論トークンはmediumでもrunあたり200未満で、増えた分は通常の出力と入力から来た。agy × Gemini Heliumはhighからlowに下げるとthinkingが約1/3、出力が約20%減ったが、モデル応答回数が増え、セッション時間(2:24–2:58対2:49–3:19)と換算コストは範囲が重なった。この課題ではeffortを下げても完走は失われなかったが、時間・コストの削減はモデルによってあったりなかったりした。各条件は3 runである。
 
 ## 実験ライフサイクル
 

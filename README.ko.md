@@ -20,7 +20,7 @@
 
 > 아래 표와 실험별 요약은 [`scripts/update_readme_results.py`](scripts/update_readme_results.py)가 각 실험의 `report.md`에서 자동 생성한다(영·일·중 README는 [`scripts/readme_i18n.json`](scripts/readme_i18n.json)의 번역을 사용). 실험이 끝나 `report.md`가 커밋될 때 pre-commit 훅이 자동 실행한다 (수동 실행: `python3 scripts/update_readme_results.py`).
 
-**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-071 (2026-12-15)
+**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-073 (2026-12-19)
 
 **🔤 자매 리포 — 언어 비교**: [language-benchmark](https://github.com/roboco-io/language-benchmark) ([대시보드](https://roboco.io/language-benchmark/))는 모델·하네스를 고정하고 같은 RealWorld 백엔드를 구현 언어(TypeScript, Python, Go, Rust, C++)별로 비교한다.
 
@@ -97,6 +97,8 @@
 | [EXP-069](experiments/069-gpt63-astra-low-codex/report.md) Codex × gpt-6.3-astra (effort low) 완주 검증 (EN n=3) | M-61: Codex CLI 0.177.4 × `gpt-6.3-astra`(effort low, ChatGPT 구독 OAuth)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Codex CLI 0.177.4 |
 | [EXP-070](experiments/070-gpt63-astra-medium-codex/report.md) Codex × gpt-6.3-astra (effort medium) 완주 검증 (EN n=3) | M-62: Codex CLI 0.177.4 × `gpt-6.3-astra`(effort medium, ChatGPT 구독 OAuth)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Codex CLI 0.177.4 |
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra (thinking low) 완주 검증 (EN n=3) | M-63: pi 0.87.1(openai-codex provider, ChatGPT 구독 OAuth, 지속 지침·파일 시스템 격리) × `gpt-6.3-astra`(thinking low)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
+| [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium (effort high, 구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-64: Antigravity CLI(agy) 1.6.1 × `gemini-helium`(effort high, Google 계정 구독 인증)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium (effort low, 구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-65: Antigravity CLI(agy) 1.6.1 × `gemini-helium`(effort low, Google 계정 구독 인증)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). 보조 질문: effort high(EXP-072)와 세션 시간·output·thinking 토큰이 어떻게 다른가. | **검증** | Antigravity CLI (agy) 1.6.1 |
 
 **EXP-001 — Ralph loop vs Plan-then-execute** (기각 (관측 범위 한정))  
 보관 로그의 토큰 대리지표는 PTE 1,128,420, Ralph 136,506으로 약 8.27배. 동일 품질의 비용 우위로 일반화하지 않는다. → [보고서](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -290,6 +292,12 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 **EXP-071 — pi × gpt-6.3-astra (thinking low) 완주 검증 (EN n=3)** (검증)  
 3/3 run이 iteration 1에서 완주했다(세션 2:21·2:03·2:21). 게이트와 독립 재검증 2회가 모두 13/13·154/154로 일치했다. 같은 모델·effort의 Codex 실행(EXP-069)보다 세션 시간·총 입력·output이 모두 작았고 범위가 겹치지 않았다. API 단가 환산 비용은 run당 $0.38–0.50이다(구독 OAuth 실행이라 실제 지출 없음). → [보고서](experiments/071-pi-gpt63-astra-low/report.md)
 
+**EXP-072 — Antigravity CLI × Gemini Helium (effort high, 구독 인증) 랄프 루프 완주 검증 (EN n=3)** (검증)  
+3/3 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 전 run `authMethod=consumer`·요청 모델 `gemini-helium-high` 확인). 세션 2:58·2:24·2:31, API 환산 $0.41–0.46(구독 실행이라 실제 지출 없음). → [보고서](experiments/072-agy-gemini-helium-high/report.md)
+
+**EXP-073 — Antigravity CLI × Gemini Helium (effort low, 구독 인증) 랄프 루프 완주 검증 (EN n=3)** (검증)  
+3/3 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 전 run `authMethod=consumer`·요청 모델 `gemini-helium-low` 확인). 세션 3:19·2:51·2:49, thinking 2.2–3.3K로 high의 약 1/3이었으나 세션 시간은 짧아지지 않았다. API 환산 $0.37–0.49(실제 지출 없음). → [보고서](experiments/073-agy-gemini-helium-low/report.md)
+
 <!-- RESULTS:END -->
 
 ### 종합 인사이트 (2026-09-21 정정 반영)
@@ -315,6 +323,7 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 22. **같은 모델도 하네스의 시스템 지침에 따라 "한 번에 끝내기"와 "루프로 나눠 끝내기"가 갈렸다 (EXP-054·055·056·057).** gpt-6.1-terra는 Codex(EXP-054)에서 3/3 iteration 1에 완주했지만, pi 정본 조건(EXP-055)에서는 iteration마다 기능 묶음 하나만 구현·커밋하고 스스로 턴을 끝내 iteration 6·5·7회(4–5분)에 완주했다. 정본 PROMPT의 "pick the single most important remaining piece of work … and do it"을 한 번 실행에 작업 하나로 읽은 것으로 보이며, PROMPT v1로 되돌려도(EXP-056, n=1 중단) 같았다. Codex 기본 지침에는 "Autonomy and persistence" 절이 있고 pi 기본 시스템 프롬프트에는 없다. pi에 그 요지를 옮긴 113단어 지침을 `--append-system-prompt`로 덧붙이자(EXP-057) 같은 날 같은 조건에서 3/3 iteration 1·1분 38초–1분 47초로 바뀌었다. 같은 pi에서 Sonnet 5.5·gpt-6.1-sol은 지침 없이도 iteration 1에 끝냈으므로, 이 행동은 모델과 하네스 지침의 조합에서 나온다. 랄프 루프는 이런 모델에서도 진척을 이어 받아 완주시켰다(루프 기여 관측). EXP-057은 실행 당시 비정본 스택이었으나, 2026-10-28 사용자 결정으로 같은 지침이 pi 정본이 되어 새 pi 정본 조건의 첫 결과가 되었다. 지침 추가 전 pi 결과(EXP-029–056)와 비교할 때는 지침 유무를 교란 변수로 적는다.
 23. **제공자 서빙 속도가 모델 능력보다 먼저 완주를 막은 첫 사례가 나왔다 (EXP-061).** pi × K-EXAONE 2.5(EXAONE API, 무료·OpenAI 호환 직결)는 출력 속도가 약 20 tok/s(reasoning_effort max·high 동일)였다. pi는 응답이 끝나야 세션을 기록하므로 긴 응답 하나가 정체 감시에 걸렸고, 정본 상한(20분·300초)에서는 첫 run의 두 iteration이 모두 정체 종료되어 중단했다. 상한을 60분·900초로 완화해도 0/3이었고 최고 run도 4/13 파일에 머물렀다. 429는 0건이었다. 정체 응답의 내용이 남지 않아 긴 생성과 스트림 멈춤을 구분하지 못했으므로, 이 결과는 해당 시점 서빙 조건에서의 관측이며 모델 능력의 한계로 단정하지 않는다.
 24. **Gemini 4 세 모델(Carbon·Neon·Hydrogen)은 Antigravity CLI의 구독 인증 경로로 모두 첫 iteration에 완주했고, 같은 세대 안에서도 소요 시간이 약 3배 차이 났다 (EXP-063).** agy 1.5.14(effort high, Google 계정 구독 인증)에서 세 모델이 각 EN 3/3, 총 9/9를 iteration 1에 완주했다. 세션은 Hydrogen 4:04–4:39, Neon 6:22–6:58, Carbon 12:51–14:36이었다. Carbon은 output·thinking 토큰이 다른 두 모델의 약 1.5–2배였고, 응답당 모델 대기도 28–41초로 Hydrogen(7–9초)보다 길었다. 모델 대기 1초당 output은 Carbon 약 70–76, Hydrogen 약 188–207토큰이었다. 구독 실행이라 청구는 없고, 공개 단가 환산은 run당 Hydrogen 약 $0.5, Neon·Carbon 약 $0.9다. EXP-035(agy × gemini-3.8-flash, 15.5–22.4분)보다 짧았지만 agy 버전·인증 경로·PROMPT 버전이 함께 달라 모델 차이로 단정하지 않는다.
+25. **추론 강도(effort)를 바꿔도 완주 결과는 같았고, 시간·비용에 미치는 효과는 모델마다 달랐다 (EXP-069·070·072·073).** 같은 하네스에서 effort만 바꾼 두 쌍이 모두 3/3 첫 iteration에 완주했다. Codex × gpt-6.3-astra는 low에서 medium으로 올리자 세션이 약 1.4배(2:39–2:55 → 3:43–3:55), API 환산 비용이 약 1.5배가 됐고 범위가 겹치지 않았다. 추론 토큰은 medium에서도 run당 200개 미만이어서, 늘어난 몫은 일반 출력과 입력에서 왔다. agy × Gemini Helium은 high에서 low로 낮추자 thinking이 약 1/3, output이 약 20% 줄었지만, 모델 응답 횟수가 늘어 세션 시간(2:24–2:58 대 2:49–3:19)과 환산 비용은 범위가 겹쳤다. 따라서 이 과제에서 effort를 낮추면 완주를 잃지 않았지만, 시간·비용 절감은 모델에 따라 있거나 없었다. 각 조건은 3 run이다.
 
 ## 실험 라이프사이클
 

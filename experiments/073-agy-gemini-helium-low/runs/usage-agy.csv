@@ -1,0 +1,4 @@
+run,conversations,planner_steps,input,output,cache_read,proxy,json_results,json_errors,json_proxy,json_thinking
+heliumlow-en-1,1,42,126842,22672,1711213,149514,1,0,149514,2828
+heliumlow-en-2,1,31,100808,21587,1203068,122395,1,0,122395,2202
+heliumlow-en-3,1,26,92902,22669,872068,115571,1,0,115571,3264

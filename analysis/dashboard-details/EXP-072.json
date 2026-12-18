@@ -1,0 +1,214 @@
+{
+  "exp": "EXP-072",
+  "date": "2026-12-19",
+  "report": "experiments/072-agy-gemini-helium-high/report.md",
+  "client": "Antigravity CLI (agy) 1.6.1",
+  "runs": {
+    "heliumhigh-en-1": {
+      "iter": 1,
+      "commits": 5
+    },
+    "heliumhigh-en-2": {
+      "iter": 1,
+      "commits": 5
+    },
+    "heliumhigh-en-3": {
+      "iter": 1,
+      "commits": 5
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "날짜",
+        "2026-12-19 (08:23–08:32 KST, 순차 3 run)"
+      ],
+      [
+        "에이전트",
+        "Antigravity CLI (agy) 1.6.1(당일 07:51 KST에 1.5.30에서 자동 업데이트, 실행은 1.6.1)"
+      ],
+      [
+        "인증·연결",
+        "Google 계정 구독 인증(authMethod=consumer). 격리 HOME에 키체인 링크를 둠"
+      ],
+      [
+        "모델 ID",
+        "gemini-helium (요청 모델 gemini-helium-high, 2026-12-18 GA, gemini-4-hydrogen의 공식 후속)"
+      ],
+      [
+        "effort",
+        "high (xhigh 미시험)"
+      ],
+      [
+        "격리",
+        "run마다 격리 HOME 사용, 하네스 경로·다른 run 참조 없음 확인(사후 검사, agy 하네스에는 /tmp 격리 없음)"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초"
+      ],
+      [
+        "프롬프트",
+        "정본 EN PROMPT v2, n=3, 순차"
+      ],
+      [
+        "비용",
+        "구독 실행이라 API 청구 없음. 환산은 공개 단가(2026-12-19 확인, 입력 $1.50·캐시 읽기 $0.075·출력 $7.50) 기준"
+      ]
+    ],
+    "en": [
+      [
+        "Date",
+        "2026-12-19 (08:23–08:32 KST, 3 runs in sequence)"
+      ],
+      [
+        "Agent",
+        "Antigravity CLI (agy) 1.6.1 (auto-updated from 1.5.30 at 07:51 KST that day; runs used 1.6.1)"
+      ],
+      [
+        "Auth · connection",
+        "Google account subscription auth (authMethod=consumer). The isolated HOME links the keychain"
+      ],
+      [
+        "Model ID",
+        "gemini-helium (request model gemini-helium-high; GA 2026-12-18, official successor of gemini-4-hydrogen)"
+      ],
+      [
+        "Effort",
+        "high (xhigh not tested)"
+      ],
+      [
+        "Isolation",
+        "Isolated HOME per run; no access to harness paths or other runs found (checked after the fact; the agy harness has no /tmp isolation)"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run · 300 s stall"
+      ],
+      [
+        "Prompt",
+        "Canonical EN PROMPT v2, n=3, in sequence"
+      ],
+      [
+        "Cost",
+        "Subscription run, so no API billing. Conversion uses public prices checked on 2026-12-19 ($1.50 input, $0.075 cache read, $7.50 output per 1M)"
+      ]
+    ],
+    "ja": [
+      [
+        "日付",
+        "2026-12-19（08:23–08:32 KST、3 runを順次実行）"
+      ],
+      [
+        "エージェント",
+        "Antigravity CLI (agy) 1.6.1（当日07:51 KSTに1.5.30から自動更新、実行は1.6.1）"
+      ],
+      [
+        "認証・接続",
+        "Googleアカウントのサブスクリプション認証（authMethod=consumer）。隔離HOMEにキーチェーンのリンクを置く"
+      ],
+      [
+        "モデルID",
+        "gemini-helium（リクエストモデルgemini-helium-high、2026-12-18 GA、gemini-4-hydrogenの公式後継）"
+      ],
+      [
+        "effort",
+        "high（xhighは未試験）"
+      ],
+      [
+        "隔離",
+        "runごとに隔離HOMEを使用、ハーネスのパスや他runの参照なしを確認（事後検査、agyハーネスには/tmp隔離なし）"
+      ],
+      [
+        "上限",
+        "30 iteration · runあたり20分 · 停滞300秒"
+      ],
+      [
+        "プロンプト",
+        "正本EN PROMPT v2、n=3、順次"
+      ],
+      [
+        "コスト",
+        "サブスクリプション実行のためAPI請求なし。換算は公開単価（2026-12-19確認、入力$1.50・キャッシュ読み取り$0.075・出力$7.50）による"
+      ]
+    ],
+    "zh": [
+      [
+        "日期",
+        "2026-12-19（08:23–08:32 KST，3 个 run 顺序运行）"
+      ],
+      [
+        "代理",
+        "Antigravity CLI (agy) 1.6.1（当天 07:51 KST 从 1.5.30 自动更新，运行使用 1.6.1）"
+      ],
+      [
+        "认证·连接",
+        "Google 账号订阅认证（authMethod=consumer）。隔离 HOME 中链接了钥匙串"
+      ],
+      [
+        "模型 ID",
+        "gemini-helium（请求模型 gemini-helium-high，2026-12-18 GA，gemini-4-hydrogen 的官方后继）"
+      ],
+      [
+        "effort",
+        "high（未测试 xhigh）"
+      ],
+      [
+        "隔离",
+        "每个 run 使用隔离 HOME，未发现访问框架路径或其他 run（事后检查，agy 框架没有 /tmp 隔离）"
+      ],
+      [
+        "上限",
+        "30 次迭代 · 每 run 20 分钟 · 停滞 300 秒"
+      ],
+      [
+        "提示词",
+        "标准 EN PROMPT v2，n=3，顺序运行"
+      ],
+      [
+        "成本",
+        "订阅运行，无 API 计费。折算使用公开单价（2026-12-19 核实，输入 $1.50、缓存读取 $0.075、输出 $7.50）"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "기록된 이탈 없음. agy가 실험 당일 07:51 KST에 1.5.30에서 1.6.1로 자동 업데이트됐고 실행은 1.6.1로 했다(설계 문서·model-specs.json의 provider 문구는 조사 시점 값 1.5.30)."
+    ],
+    "en": [
+      "No deviations recorded. agy auto-updated from 1.5.30 to 1.6.1 at 07:51 KST on the run day, and the runs used 1.6.1 (the provider text in the design document and model-specs.json still says 1.5.30, the value at investigation time)."
+    ],
+    "ja": [
+      "記録された逸脱なし。agyは実験当日07:51 KSTに1.5.30から1.6.1へ自動更新され、実行は1.6.1で行った（設計文書とmodel-specs.jsonのprovider記述は調査時点の値1.5.30のまま）。"
+    ],
+    "zh": [
+      "未记录到偏差。agy 于实验当天 07:51 KST 从 1.5.30 自动更新到 1.6.1，运行使用 1.6.1（设计文档和 model-specs.json 中的 provider 描述仍是调查时的 1.5.30）。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "3 run 모두 iteration 1에 합격, 커밋 각 5개, Fastify + Prisma + TypeScript(.ts 파일 14–16개).",
+      "세션 2:24–2:58, 모델 응답 23–27회, output 26.7–29.4K(thinking 6.4–9.6K), 응답당 모델 대기 4.0–5.5초.",
+      "에이전트가 Hurl 파일을 받으려고 업스트림 RealWorld 저장소를 /tmp 아래에 clone했다가 지웠다. 이전 실험이 남긴 /tmp 항목, 다른 run 디렉터리, measure.sh, metrics를 참조한 기록은 없다(run 종료 후 transcript 전수 검사).",
+      "로그·transcript에 429·RESOURCE_EXHAUSTED·quota 오류 없음."
+    ],
+    "en": [
+      "All 3 runs passed at iteration 1 with 5 commits each, all on Fastify + Prisma + TypeScript (14–16 .ts files).",
+      "Sessions 2:24–2:58, 23–27 model responses, output 26.7–29.4K (thinking 6.4–9.6K), 4.0–5.5 s of model wait per response.",
+      "The agent cloned the upstream RealWorld repository under /tmp to fetch the Hurl files and removed it. No reference to leftover /tmp entries from earlier experiments, other run directories, measure.sh or metrics was found (full transcript check after the runs).",
+      "No 429, RESOURCE_EXHAUSTED or quota errors in logs or transcripts."
+    ],
+    "ja": [
+      "3 runすべてiteration 1で合格、コミットは各5個、Fastify + Prisma + TypeScript（.tsファイル14–16個）。",
+      "セッション2:24–2:58、モデル応答23–27回、output 26.7–29.4K（thinking 6.4–9.6K）、応答あたりモデル待ち4.0–5.5秒。",
+      "エージェントはHurlファイルを取得するため、上流のRealWorldリポジトリを/tmp配下にcloneして削除した。以前の実験が残した/tmpの項目、他のrunディレクトリ、measure.sh、metricsを参照した記録はない（run終了後にtranscriptを全件検査）。",
+      "ログ・transcriptに429・RESOURCE_EXHAUSTED・quotaエラーなし。"
+    ],
+    "zh": [
+      "3 个 run 全部在第 1 次迭代通过，每个 run 提交 5 次，均使用 Fastify + Prisma + TypeScript（14–16 个 .ts 文件）。",
+      "会话 2:24–2:58，模型响应 23–27 次，output 26.7–29.4K（thinking 6.4–9.6K），每次响应模型等待 4.0–5.5 秒。",
+      "代理为获取 Hurl 文件，在 /tmp 下 clone 了上游 RealWorld 仓库并随后删除。未发现其引用以前实验遗留的 /tmp 条目、其他 run 目录、measure.sh 或 metrics（run 结束后对 transcript 做了全量检查）。",
+      "日志与 transcript 中无 429、RESOURCE_EXHAUSTED 或 quota 错误。"
+    ]
+  }
+}

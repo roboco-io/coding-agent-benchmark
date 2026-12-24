@@ -96,6 +96,8 @@
 - [x] EXP-071: pi 0.87.1 × `gpt-6.3-astra` (thinking low, M-63, EN n=3, openai-codex 구독 OAuth, 지속 지침·격리, PROMPT v2) — 검증 3/3 iter 1(2:21·2:03·2:21, output 4.0–4.8K, API 환산 $0.38–0.50). Codex(EXP-069)보다 시간·총 입력 작음(하네스 조합 차이). smoke 지속 지침 탐침을 암호 단어 방식으로 변경(D-1), [보고서](experiments/071-pi-gpt63-astra-low/report.md)
 - [x] EXP-072: agy 1.6.1 × `gemini-helium` (effort high, M-64, EN n=3, Google 구독 인증, PROMPT v2) — 검증 3/3 iter 1(2:58·2:24·2:31, output 26.7–29.4K·thinking 6.4–9.6K, API 환산 $0.41–0.46). Hydrogen(EXP-063)보다 세션 짧음(agy 버전 차이 포함), [보고서](experiments/072-agy-gemini-helium-high/report.md)
 - [x] EXP-073: agy 1.6.1 × `gemini-helium` (effort low — EXP-072 high와 비교, M-65, EN n=3) — 검증 3/3 iter 1(3:19·2:51·2:49, thinking 2.2–3.3K, API 환산 $0.37–0.49). thinking·output은 줄었으나 응답 횟수가 늘어 시간·비용은 high와 겹침, [보고서](experiments/073-agy-gemini-helium-low/report.md)
+- [x] EXP-074: Claude Code 2.1.358 × Opus 5.6 네이티브 (effort medium 명시, M-66, EN n=3, 20분 상한, PROMPT v2) — 검증 3/3 iter 1(3:56·3:38·3:42, output 22.4–25.1K, 환산 $1.30–1.39·구독 실행으로 청구 없음). 첫 실행 3 run은 superlite 리뷰 서브에이전트 혼입으로 참고 자료(D-1), [보고서](experiments/074-opus56-ralph/report.md)
+- [x] EXP-075: Claude Code 2.1.358 × Sonnet 5.6 네이티브 (effort medium 명시, M-67, EN n=3, 20분 상한, PROMPT v2) — 검증 3/3 iter 1(3:11·4:33·3:46, output 24.8–30.0K, 환산 $0.70–0.85·구독 실행으로 청구 없음). 첫 실행 3 run은 superlite 리뷰 서브에이전트 혼입으로 참고 자료(D-1), [보고서](experiments/075-sonnet56-ralph/report.md)
 - [ ] Codex 하네스에 `approval_policy="never"` 명시 여부 결정 — Codex 0.177.4에서 `codex exec` 기본값이 on-request로 바뀜(EXP-069 D-1)
 - [x] 지속 실행 지침을 pi 정본에 포함 (2026-10-28 사용자 결정, 스킬 `assets/pi-persistence.md`·`PI_PERSISTENCE=on` 기본·smoke 주입 탐침)
 - [ ] 지침 추가 전 pi 결과(EXP-029–053)를 새 pi 정본으로 재측정할지 검토 — 지침 유무가 기존 pi 비교의 교란 변수

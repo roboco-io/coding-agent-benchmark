@@ -20,7 +20,7 @@
 
 > 以下の表と実験別要約は [`scripts/update_readme_results.py`](scripts/update_readme_results.py) が各実験の `report.md` から自動生成する（英・日・中の README は [`scripts/readme_i18n.json`](scripts/readme_i18n.json) の翻訳を使用）。実験が終わり `report.md` がコミットされる際に pre-commit フックが自動実行する（手動実行: `python3 scripts/update_readme_results.py`）。
 
-**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-073（2026-12-19）
+**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-075（2026-12-25）
 
 **🔤 姉妹リポジトリ — 言語比較**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([ダッシュボード](https://roboco.io/language-benchmark/))は、モデル・ハーネスを固定し、同じ RealWorld バックエンドを実装言語(TypeScript、Python、Go、Rust、C++)別に比較する。
 
@@ -99,6 +99,8 @@
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra(thinking low)完走検証(EN n=3) | M-63: pi 0.87.1(openai-codexプロバイダー、ChatGPTサブスクリプションOAuth、持続指示・ファイルシステム隔離)でgpt-6.3-astra(thinking low)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:同じモデル・effortのCodex実行(EXP-069)とセッション時間・トークンがどう違うか | **検証** | pi 0.87.1 |
 | [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium(effort high、サブスクリプション)完走検証(EN n=3) | M-64: Antigravity CLI(agy)1.6.1でgemini-helium(effort high、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3) | **検証** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low、サブスクリプション)完走検証(EN n=3) | M-65: Antigravity CLI(agy)1.6.1でgemini-helium(effort low、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:effort high(EXP-072)とセッション時間・出力・thinkingトークンがどう違うか | **検証** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 ネイティブ完走検証（EN n=3） | M-66: Claude CodeネイティブでOpus 5.6(claude-opus-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3) | **検証** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 ネイティブ完走検証（EN n=3） | M-67: Claude CodeネイティブでSonnet 5.6(claude-sonnet-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3) | **検証** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 
 **EXP-001 — Ralphループ vs Plan-then-execute** (観測範囲で棄却)  
 重複除去後のトークン代理指標はPTE 1,128,420、Ralph 136,506（8.27倍）。採点セットが異なるため同品質の費用比較ではない。 → [レポート](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -297,6 +299,12 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 
 **EXP-073 — Antigravity CLI × Gemini Helium(effort low、サブスクリプション)完走検証(EN n=3)** (検証)  
 3/3 runがイテレーション1で完走(3:19・2:51・2:49)。ゲートと独立した再採点2回はすべて13/13・154/154で、すべての要求がgemini-helium-lowに送られた。同じ朝に実行したeffort high(EXP-072)と比べ、thinkingは約1/3(2.2–3.3K対6.4–9.6K)、出力は約20%少なく(21.6–22.7K対26.7–29.4K)範囲は重ならなかった。しかしモデル応答回数が増えた(planner step 26–42対23–27)ため、セッション時間は短くならなかった(2:49–3:19対2:24–2:58、重なる)。API換算コストはrunあたり$0.37–0.49でhigh($0.41–0.46)と重なる。サブスクリプションのため実際の支出はない。各n=3。 → [レポート](experiments/073-agy-gemini-helium-low/report.md)
+
+**EXP-074 — Claude Code × Opus 5.6 ネイティブ完走検証（EN n=3）** (検証)  
+3/3 runすべてイテレーション1で完走。ゲートと独立再検証2回がすべて13/13・154/154、応答26件すべてclaude-opus-5-6。セッション3.6–3.9分、output 22.4–25.1K、公開API単価換算でrunあたり約$1.30–1.39(サブスクリプションのため請求なし)。最初の3 runは参考資料: ユーザーが導入したsuperliteプラグインが全runにOpus 5.6のレビュー用サブエージェントを追加したため、プロセス単位でプラグインを無効化して再実行した(D-1)。Opus 5.5(EXP-026)とは時点・Claude Codeバージョン・PROMPT v1→v2が交絡。 → [レポート](experiments/074-opus56-ralph/report.md)
+
+**EXP-075 — Claude Code × Sonnet 5.6 ネイティブ完走検証（EN n=3）** (検証)  
+3/3 runすべてイテレーション1で完走。ゲートと独立再検証2回がすべて13/13・154/154、応答44件すべてclaude-sonnet-5-6。セッション3.2–4.6分、output 24.8–30.0K、公開API単価換算でrunあたり約$0.70–0.85(サブスクリプションのため請求なし)。最初の3 runは参考資料: ユーザーが導入したsuperliteプラグインが全runにOpus 5.6のレビュー用サブエージェントを追加したため、プロセス単位でプラグインを無効化して再実行した(D-1)。Sonnet 5.5(EXP-031)とは時点・Claude Codeバージョン・PROMPT v1→v2が交絡。 → [レポート](experiments/075-sonnet56-ralph/report.md)
 
 <!-- RESULTS:END -->
 

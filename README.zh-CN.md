@@ -20,7 +20,7 @@
 
 > 下表与各实验摘要由 [`scripts/update_readme_results.py`](scripts/update_readme_results.py) 根据各实验的 `report.md` 自动生成（英·日·中 README 使用 [`scripts/readme_i18n.json`](scripts/readme_i18n.json) 中的翻译）。实验结束提交 `report.md` 时，pre-commit 钩子会自动执行（手动执行：`python3 scripts/update_readme_results.py`）。
 
-**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-073（2026-12-19）
+**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-075（2026-12-25）
 
 **🔤 姊妹仓库 — 语言比较**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([仪表板](https://roboco.io/language-benchmark/))固定模型与工具组合,按实现语言(TypeScript、Python、Go、Rust、C++)比较同一个 RealWorld 后端。
 
@@ -99,6 +99,8 @@
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra(thinking low)完成验证(EN n=3) | M-63: pi 0.87.1(openai-codex provider,ChatGPT 订阅 OAuth,持续执行指令与文件系统隔离)搭配 gpt-6.3-astra(thinking low)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与同一模型和 effort 的 Codex 运行(EXP-069)相比,会话时间和 token 有何不同 | **已验证** | pi 0.87.1 |
 | [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium(effort high,订阅)完成验证(EN n=3) | M-64: Antigravity CLI(agy)1.6.1 搭配 gemini-helium(effort high,Google 账号订阅认证)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3) | **已验证** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low,订阅)完成验证(EN n=3) | M-65: Antigravity CLI(agy)1.6.1 搭配 gemini-helium(effort low,Google 账号订阅认证)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与 effort high(EXP-072)相比,会话时间、输出和 thinking token 有何不同 | **已验证** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 原生完成验证（EN n=3） | M-66: 在 Claude Code 原生中运行 Opus 5.6(claude-opus-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3) | **已验证** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 原生完成验证（EN n=3） | M-67: 在 Claude Code 原生中运行 Sonnet 5.6(claude-sonnet-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3) | **已验证** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 
 **EXP-001 — Ralph 循环 vs Plan-then-execute** (在观测范围内否定)  
 去重后的 token 代理指标：PTE 1,128,420，Ralph 136,506（8.27倍）。评分集不同，不能作为同等质量的成本比较。 → [报告](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -297,6 +299,12 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 
 **EXP-073 — Antigravity CLI × Gemini Helium(effort low,订阅)完成验证(EN n=3)** (已验证)  
 3/3 个 run 均在第 1 次迭代完成(3:19、2:51、2:49)。门禁与两次独立复评均为 13/13·154/154,所有请求都发往 gemini-helium-low。与同一早上运行的 effort high(EXP-072)相比,thinking 降至约三分之一(2.2–3.3K 对 6.4–9.6K),输出减少约 20%(21.6–22.7K 对 26.7–29.4K),范围不重叠。但由于模型响应次数增加(planner 步数 26–42 对 23–27),会话时间没有缩短(2:49–3:19 对 2:24–2:58,范围重叠)。API 折算成本为每 run $0.37–0.49,与 high($0.41–0.46)重叠;订阅运行,无实际支出。各 n=3。 → [报告](experiments/073-agy-gemini-helium-low/report.md)
+
+**EXP-074 — Claude Code × Opus 5.6 原生完成验证（EN n=3）** (已验证)  
+3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，26 条响应全部来自 claude-opus-5-6。会话 3.6–3.9 分钟，output 22.4–25.1K，按公开 API 单价折算每 run 约 $1.30–1.39(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Opus 5.5(EXP-026)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。 → [报告](experiments/074-opus56-ralph/report.md)
+
+**EXP-075 — Claude Code × Sonnet 5.6 原生完成验证（EN n=3）** (已验证)  
+3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，44 条响应全部来自 claude-sonnet-5-6。会话 3.2–4.6 分钟，output 24.8–30.0K，按公开 API 单价折算每 run 约 $0.70–0.85(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Sonnet 5.5(EXP-031)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。 → [报告](experiments/075-sonnet56-ralph/report.md)
 
 <!-- RESULTS:END -->
 

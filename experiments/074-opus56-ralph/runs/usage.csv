@@ -1,0 +1,4 @@
+run,part,sessions,messages,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cache_write_1h,cache_write_5m,max_prompt,models,tools,session_start_utc,session_end_utc,commits
+opus56r-en-1,main,1,9,18,25050,95224,642795,95224,0,109283,claude-opus-5-6=9,Bash=11;mcp__context7__resolve-library-id=2;mcp__context7__query-docs=2,2026-12-24T21:33:10Z,2026-12-24T21:37:06Z,8
+opus56r-en-2,main,1,8,16,24119,91918,568643,91918,0,105977,claude-opus-5-6=8,Bash=9;mcp__context7__query-docs=3;mcp__context7__resolve-library-id=2,2026-12-24T21:37:24Z,2026-12-24T21:41:02Z,5
+opus56r-en-3,main,1,9,18,22397,90423,624426,90423,0,104482,claude-opus-5-6=9,Bash=11;mcp__context7__query-docs=2;mcp__context7__resolve-library-id=1,2026-12-24T21:41:23Z,2026-12-24T21:45:05Z,5

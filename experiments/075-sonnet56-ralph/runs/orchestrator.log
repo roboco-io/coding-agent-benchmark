@@ -1,0 +1,16 @@
+=== starting sequential runs (claude-native: sonnet56:claude-sonnet-5-6 / en / n=3) : 2026-12-23 11:00:50 ===
+=== start sonnet56-en-1 : 2026-12-23 11:00:50 ===
+=== end sonnet56-en-1 | 1,2026-12-23 11:06:49,0,13,154,1,pass : 2026-12-23 11:06:49 ===
+=== start sonnet56-en-2 : 2026-12-23 11:06:49 ===
+=== end sonnet56-en-2 | 1,2026-12-23 11:13:59,0,13,154,1,pass : 2026-12-23 11:13:59 ===
+=== start sonnet56-en-3 : 2026-12-23 11:13:59 ===
+=== end sonnet56-en-3 | 1,2026-12-23 11:20:19,0,13,154,1,pass : 2026-12-23 11:20:19 ===
+=== ALL RUNS FINISHED : 2026-12-23 11:20:19 ===
+=== starting sequential runs (claude-native: sonnet56r:claude-sonnet-5-6 / en / n=3) : 2026-12-25 06:45:24 ===
+=== start sonnet56r-en-1 : 2026-12-25 06:45:24 ===
+=== end sonnet56r-en-1 | 1,2026-12-25 06:48:55,0,13,154,1,pass : 2026-12-25 06:48:55 ===
+=== start sonnet56r-en-2 : 2026-12-25 06:48:55 ===
+=== end sonnet56r-en-2 | 1,2026-12-25 06:53:45,0,13,154,1,pass : 2026-12-25 06:53:45 ===
+=== start sonnet56r-en-3 : 2026-12-25 06:53:45 ===
+=== end sonnet56r-en-3 | 1,2026-12-25 06:57:48,0,13,154,1,pass : 2026-12-25 06:57:48 ===
+=== ALL RUNS FINISHED : 2026-12-25 06:57:48 ===

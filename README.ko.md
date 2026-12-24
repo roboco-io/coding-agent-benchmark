@@ -20,7 +20,7 @@
 
 > 아래 표와 실험별 요약은 [`scripts/update_readme_results.py`](scripts/update_readme_results.py)가 각 실험의 `report.md`에서 자동 생성한다(영·일·중 README는 [`scripts/readme_i18n.json`](scripts/readme_i18n.json)의 번역을 사용). 실험이 끝나 `report.md`가 커밋될 때 pre-commit 훅이 자동 실행한다 (수동 실행: `python3 scripts/update_readme_results.py`).
 
-**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-073 (2026-12-19)
+**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-075 (2026-12-25)
 
 **🔤 자매 리포 — 언어 비교**: [language-benchmark](https://github.com/roboco-io/language-benchmark) ([대시보드](https://roboco.io/language-benchmark/))는 모델·하네스를 고정하고 같은 RealWorld 백엔드를 구현 언어(TypeScript, Python, Go, Rust, C++)별로 비교한다.
 
@@ -99,6 +99,8 @@
 | [EXP-071](experiments/071-pi-gpt63-astra-low/report.md) pi × gpt-6.3-astra (thinking low) 완주 검증 (EN n=3) | M-63: pi 0.87.1(openai-codex provider, ChatGPT 구독 OAuth, 지속 지침·파일 시스템 격리) × `gpt-6.3-astra`(thinking low)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
 | [EXP-072](experiments/072-agy-gemini-helium-high/report.md) Antigravity CLI × Gemini Helium (effort high, 구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-64: Antigravity CLI(agy) 1.6.1 × `gemini-helium`(effort high, Google 계정 구독 인증)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium (effort low, 구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-65: Antigravity CLI(agy) 1.6.1 × `gemini-helium`(effort low, Google 계정 구독 인증)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). 보조 질문: effort high(EXP-072)와 세션 시간·output·thinking 토큰이 어떻게 다른가. | **검증** | Antigravity CLI (agy) 1.6.1 |
+| [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 네이티브 랄프 루프 완주 검증 (EN n=3) | M-66: Claude Code 네이티브 하네스에서 Opus 5.6(`claude-opus-5-6`, effort medium)은 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 네이티브 랄프 루프 완주 검증 (EN n=3) | M-67: Claude Code 네이티브 하네스에서 Sonnet 5.6(`claude-sonnet-5-6`, effort medium)은 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 
 **EXP-001 — Ralph loop vs Plan-then-execute** (기각 (관측 범위 한정))  
 보관 로그의 토큰 대리지표는 PTE 1,128,420, Ralph 136,506으로 약 8.27배. 동일 품질의 비용 우위로 일반화하지 않는다. → [보고서](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -297,6 +299,12 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 
 **EXP-073 — Antigravity CLI × Gemini Helium (effort low, 구독 인증) 랄프 루프 완주 검증 (EN n=3)** (검증)  
 3/3 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 전 run `authMethod=consumer`·요청 모델 `gemini-helium-low` 확인). 세션 3:19·2:51·2:49, thinking 2.2–3.3K로 high의 약 1/3이었으나 세션 시간은 짧아지지 않았다. API 환산 $0.37–0.49(실제 지출 없음). → [보고서](experiments/073-agy-gemini-helium-low/report.md)
+
+**EXP-074 — Claude Code × Opus 5.6 네이티브 랄프 루프 완주 검증 (EN n=3)** (검증)  
+3/3 모두 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 응답 모델 필드 26건 전부 `claude-opus-5-6`). 세션 3분 38초–3분 56초, output 22.4–25.1K, API 단가 환산 run당 $1.30–1.39이다(구독 실행, 청구액 아님). 첫 실행 3 run은 superlite 플러그인의 리뷰 서브에이전트(Opus 5.6)가 섞여 참고 자료로 내리고 플러그인을 끈 뒤 재실행했다(D-1). → [보고서](experiments/074-opus56-ralph/report.md)
+
+**EXP-075 — Claude Code × Sonnet 5.6 네이티브 랄프 루프 완주 검증 (EN n=3)** (검증)  
+3/3 모두 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 응답 모델 필드 44건 전부 `claude-sonnet-5-6`). 세션 3분 11초–4분 33초, output 24.8–30.0K, API 단가 환산 run당 $0.70–0.85이다(구독 실행, 청구액 아님). 첫 실행 3 run은 superlite 플러그인의 리뷰 서브에이전트(Opus 5.6)가 섞여 참고 자료로 내리고 플러그인을 끈 뒤 재실행했다(D-1). → [보고서](experiments/075-sonnet56-ralph/report.md)
 
 <!-- RESULTS:END -->
 

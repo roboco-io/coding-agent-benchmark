@@ -1,0 +1,4 @@
+run,part,sessions,messages,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cache_write_1h,cache_write_5m,max_prompt,models,tools,session_start_utc,session_end_utc,commits
+sonnet56r-en-1,main,1,11,22,24783,94085,806004,94085,0,108260,claude-sonnet-5-6=11,Bash=13;mcp__context7__query-docs=3,2026-12-24T21:45:25Z,2026-12-24T21:48:36Z,5
+sonnet56r-en-2,main,1,18,36,30049,100690,1439057,100690,0,114865,claude-sonnet-5-6=18,Bash=19;mcp__context7__query-docs=3,2026-12-24T21:48:56Z,2026-12-24T21:53:29Z,7
+sonnet56r-en-3,main,1,15,30,26464,94288,1106959,94288,0,108463,claude-sonnet-5-6=15,Bash=17;mcp__context7__query-docs=2,2026-12-24T21:53:46Z,2026-12-24T21:57:32Z,6

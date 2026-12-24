@@ -1364,6 +1364,46 @@
         "verdict": "已验证",
         "summary": "3/3 个 run 均在第 1 次迭代完成(3:19、2:51、2:49)。门禁与两次独立复评均为 13/13·154/154,所有请求都发往 gemini-helium-low。与同一早上运行的 effort high(EXP-072)相比,thinking 降至约三分之一(2.2–3.3K 对 6.4–9.6K),输出减少约 20%(21.6–22.7K 对 26.7–29.4K),范围不重叠。但由于模型响应次数增加(planner 步数 26–42 对 23–27),会话时间没有缩短(2:49–3:19 对 2:24–2:58,范围重叠)。API 折算成本为每 run $0.37–0.49,与 high($0.41–0.46)重叠;订阅运行,无实际支出。各 n=3。"
       }
+    },
+    "EXP-074": {
+      "en": {
+        "name": "Claude Code × Opus 5.6 native completion check (EN n=3)",
+        "hypothesis": "Claude Code native running Opus 5.6 (claude-opus-5-6, effort medium) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3)",
+        "verdict": "Verified",
+        "summary": "3/3 runs finished at iteration 1; gate and two independent re-gradings all 13/13 · 154/154, all 26 responses from claude-opus-5-6. Sessions 3.6–3.9 min, output 22.4–25.1K, about $1.30–1.39 per run at public API prices (not billed — subscription). The first 3 runs are reference only: a user-installed superlite plugin added an Opus 5.6 reviewer sub-agent to every run, so the plugin was disabled per process and the runs repeated (D-1). Versus Opus 5.5 (EXP-026) the date, Claude Code version and PROMPT v1→v2 are confounded."
+      },
+      "ja": {
+        "name": "Claude Code × Opus 5.6 ネイティブ完走検証（EN n=3）",
+        "hypothesis": "Claude CodeネイティブでOpus 5.6(claude-opus-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3)",
+        "verdict": "検証",
+        "summary": "3/3 runすべてイテレーション1で完走。ゲートと独立再検証2回がすべて13/13・154/154、応答26件すべてclaude-opus-5-6。セッション3.6–3.9分、output 22.4–25.1K、公開API単価換算でrunあたり約$1.30–1.39(サブスクリプションのため請求なし)。最初の3 runは参考資料: ユーザーが導入したsuperliteプラグインが全runにOpus 5.6のレビュー用サブエージェントを追加したため、プロセス単位でプラグインを無効化して再実行した(D-1)。Opus 5.5(EXP-026)とは時点・Claude Codeバージョン・PROMPT v1→v2が交絡。"
+      },
+      "zh-CN": {
+        "name": "Claude Code × Opus 5.6 原生完成验证（EN n=3）",
+        "hypothesis": "在 Claude Code 原生中运行 Opus 5.6(claude-opus-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3)",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，26 条响应全部来自 claude-opus-5-6。会话 3.6–3.9 分钟，output 22.4–25.1K，按公开 API 单价折算每 run 约 $1.30–1.39(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Opus 5.5(EXP-026)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。"
+      }
+    },
+    "EXP-075": {
+      "en": {
+        "name": "Claude Code × Sonnet 5.6 native completion check (EN n=3)",
+        "hypothesis": "Claude Code native running Sonnet 5.6 (claude-sonnet-5-6, effort medium) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3)",
+        "verdict": "Verified",
+        "summary": "3/3 runs finished at iteration 1; gate and two independent re-gradings all 13/13 · 154/154, all 44 responses from claude-sonnet-5-6. Sessions 3.2–4.6 min, output 24.8–30.0K, about $0.70–0.85 per run at public API prices (not billed — subscription). The first 3 runs are reference only: a user-installed superlite plugin added an Opus 5.6 reviewer sub-agent to every run, so the plugin was disabled per process and the runs repeated (D-1). Versus Sonnet 5.5 (EXP-031) the date, Claude Code version and PROMPT v1→v2 are confounded."
+      },
+      "ja": {
+        "name": "Claude Code × Sonnet 5.6 ネイティブ完走検証（EN n=3）",
+        "hypothesis": "Claude CodeネイティブでSonnet 5.6(claude-sonnet-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3)",
+        "verdict": "検証",
+        "summary": "3/3 runすべてイテレーション1で完走。ゲートと独立再検証2回がすべて13/13・154/154、応答44件すべてclaude-sonnet-5-6。セッション3.2–4.6分、output 24.8–30.0K、公開API単価換算でrunあたり約$0.70–0.85(サブスクリプションのため請求なし)。最初の3 runは参考資料: ユーザーが導入したsuperliteプラグインが全runにOpus 5.6のレビュー用サブエージェントを追加したため、プロセス単位でプラグインを無効化して再実行した(D-1)。Sonnet 5.5(EXP-031)とは時点・Claude Codeバージョン・PROMPT v1→v2が交絡。"
+      },
+      "zh-CN": {
+        "name": "Claude Code × Sonnet 5.6 原生完成验证（EN n=3）",
+        "hypothesis": "在 Claude Code 原生中运行 Sonnet 5.6(claude-sonnet-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3)",
+        "verdict": "已验证",
+        "summary": "3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，44 条响应全部来自 claude-sonnet-5-6。会话 3.2–4.6 分钟，output 24.8–30.0K，按公开 API 单价折算每 run 约 $0.70–0.85(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Sonnet 5.5(EXP-031)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。"
+      }
     }
   }
 }

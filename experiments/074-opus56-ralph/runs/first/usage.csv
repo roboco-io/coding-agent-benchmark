@@ -1,0 +1,7 @@
+run,part,sessions,messages,input_tokens,output_tokens,cache_creation_input_tokens,cache_read_input_tokens,cache_write_1h,cache_write_5m,max_prompt,models,tools,session_start_utc,session_end_utc,commits
+opus56-en-1,main,1,11,22,29744,105918,901380,105918,0,119977,claude-opus-5-6=11,Bash=14;mcp__context7__resolve-library-id=2;mcp__context7__query-docs=2;Agent=1,2026-12-23T01:37:50Z,2026-12-23T01:44:52Z,7
+opus56-en-1,subagents,1,2,4,7544,39820,12390,0,39820,39822,claude-opus-5-6=2,Read=1,2026-12-23T01:42:53Z,2026-12-23T01:44:04Z,
+opus56-en-2,main,1,14,28,29289,109032,1303625,109032,0,123091,claude-opus-5-6=14,Bash=18;mcp__context7__query-docs=3;mcp__context7__resolve-library-id=2;Skill=1;Agent=1,2026-12-23T01:45:08Z,2026-12-23T01:52:43Z,5
+opus56-en-2,subagents,1,2,4,6268,33198,12321,0,33198,33200,claude-opus-5-6=2,Read=1,2026-12-23T01:50:15Z,2026-12-23T01:51:13Z,
+opus56-en-3,main,1,14,30,31765,111043,1240891,111043,0,125102,claude-opus-5-6=14,Bash=18;mcp__context7__query-docs=3;mcp__context7__resolve-library-id=2;Agent=1,2026-12-23T01:53:02Z,2026-12-23T02:00:32Z,7
+opus56-en-3,subagents,1,2,4,4086,33417,12373,0,33417,33419,claude-opus-5-6=2,Read=1,2026-12-23T01:59:25Z,2026-12-23T02:00:04Z,

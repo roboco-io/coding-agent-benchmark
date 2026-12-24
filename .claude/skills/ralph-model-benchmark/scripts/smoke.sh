@@ -66,7 +66,7 @@ for c in $CONDITIONS; do
       echo "agy auth: $am (기대 authMethod=$want)" | tee -a "$OUT"
       [ "$am" = "authMethod=$want " ] || { echo "FAIL $m — agy 인증 경로 불일치: $am"; fail=1; } ;;
     claude-native) r=$(cd "$BASE/smoke-tmp" && env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
-          claude -p "$Q" --model "$m" --output-format json < /dev/null 2>&1)
+          claude -p "$Q" --model "$m" ${EFFORT:+--effort "$EFFORT"} ${CLAUDE_SETTINGS:+--settings "$CLAUDE_SETTINGS"} --output-format json < /dev/null 2>&1)
       # 구독 인증 확인 (EXP-037: API 키 혼입으로 apiKeySource=ANTHROPIC_API_KEY)
       echo "$r" | grep -q '"apiKeySource":"none"' || { echo "FAIL $m — 구독 인증 아님: $(echo "$r" | grep -o '"apiKeySource":"[^"]*"')"; fail=1; } ;;
     claude-direct) source "$HOME/.zsh_secrets"

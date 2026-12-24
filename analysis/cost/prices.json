@@ -461,5 +461,25 @@
     "src": "https://aistudio.google.com/docs/pricing",
     "accessed": "2026-12-19",
     "caveat": "Gemini API 유료 티어 Standard, 출력 단가는 thinking 토큰 포함. 프롬프트 길이 구간 없음, 암묵 캐시만. gemini-4-hydrogen과 같은 단가(Gemini Helium은 2026-12-18 GA, Hydrogen의 공식 후속, 단가 동일; effort low 행 구분용 이름). EXP-073는 agy 구독 인증(authMethod=consumer) 실행이라 실제 지출 없음 — 환산값만"
+  },
+  "Opus 5.6": {
+    "input": 4,
+    "cache_read": 0.2,
+    "cache_write_5m": 5,
+    "cache_write_1h": 8,
+    "output": 20,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-12-22",
+    "caveat": "장문맥 구간 단가 없음(1M 전 구간 표준 단가). EXP-074는 구독 OAuth 실행이라 실제 지출 없음 — 환산값만. 단가는 하위 에이전트가 pricing 페이지에서 읽은 값"
+  },
+  "Sonnet 5.6": {
+    "input": 2,
+    "cache_read": 0.1,
+    "cache_write_5m": 2.5,
+    "cache_write_1h": 4,
+    "output": 10,
+    "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "checked": "2026-12-22",
+    "caveat": "장문맥 구간 단가 없음(1M 전 구간 표준 단가). EXP-075는 구독 OAuth 실행이라 실제 지출 없음 — 환산값만. 단가는 하위 에이전트가 pricing 페이지에서 읽은 값"
   }
 }

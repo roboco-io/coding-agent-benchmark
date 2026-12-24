@@ -1,0 +1,202 @@
+{
+  "exp": "EXP-075",
+  "date": "2026-12-25",
+  "report": "experiments/075-sonnet56-ralph/report.md",
+  "client": "Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356)",
+  "runs": {
+    "sonnet56r-en-1": {
+      "iter": 1,
+      "commits": 5
+    },
+    "sonnet56r-en-2": {
+      "iter": 1,
+      "commits": 7
+    },
+    "sonnet56r-en-3": {
+      "iter": 1,
+      "commits": 6
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "Claude Code 2.1.358 (`claude -p`, iteration마다 새 세션)"
+      ],
+      [
+        "연결",
+        "구독 OAuth(apiKeySource=none), 유료 추가 사용 비활성, 청구 없음"
+      ],
+      [
+        "모델 ID",
+        "claude-sonnet-5-6"
+      ],
+      [
+        "추론",
+        "thinking adaptive · effort medium 명시(`claude --effort medium`, 문서상 기본값)"
+      ],
+      [
+        "격리",
+        "비격리 `~/.claude` (글로벌 CLAUDE.md·플러그인·MCP 노출). superlite 플러그인만 `--settings`로 실험 프로세스에서 비활성"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분, 무개입"
+      ],
+      [
+        "프롬프트",
+        "EN 정본 v2, n=3, 순차"
+      ],
+      [
+        "포트",
+        "하네스가 run마다 빈 포트를 PORT로 주입"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "Claude Code 2.1.358 (`claude -p`, new session per iteration)"
+      ],
+      [
+        "Connection",
+        "subscription OAuth (apiKeySource=none), paid overage disabled, nothing billed"
+      ],
+      [
+        "Model ID",
+        "claude-sonnet-5-6"
+      ],
+      [
+        "Reasoning",
+        "adaptive thinking · effort set to medium (`claude --effort medium`, documented default)"
+      ],
+      [
+        "Isolation",
+        "not isolated, `~/.claude` (global CLAUDE.md, plugins and MCP exposed); only the superlite plugin was disabled for the benchmark process with `--settings`"
+      ],
+      [
+        "Cap",
+        "30 iterations · 20 min per run, no human intervention"
+      ],
+      [
+        "Prompt",
+        "canonical EN v2, n=3, sequential"
+      ],
+      [
+        "Port",
+        "harness injects a free port per run as PORT"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "Claude Code 2.1.358 (`claude -p`、イテレーションごとに新規セッション)"
+      ],
+      [
+        "接続",
+        "サブスクリプションOAuth(apiKeySource=none)、有料追加利用は無効、請求なし"
+      ],
+      [
+        "モデルID",
+        "claude-sonnet-5-6"
+      ],
+      [
+        "推論",
+        "thinking adaptive・effortはmediumを明示(`claude --effort medium`、文書上の既定値)"
+      ],
+      [
+        "隔離",
+        "非隔離 `~/.claude`(グローバルCLAUDE.md・プラグイン・MCPが露出)。superliteプラグインのみ`--settings`でベンチマークのプロセスで無効化"
+      ],
+      [
+        "上限",
+        "30イテレーション・runあたり20分、無介入"
+      ],
+      [
+        "プロンプト",
+        "EN正本v2、n=3、順次"
+      ],
+      [
+        "ポート",
+        "ハーネスがrunごとに空きポートをPORTとして注入"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "Claude Code 2.1.358 (`claude -p`，每次迭代新会话)"
+      ],
+      [
+        "连接",
+        "订阅 OAuth(apiKeySource=none)，付费超额使用已禁用，无实际计费"
+      ],
+      [
+        "模型 ID",
+        "claude-sonnet-5-6"
+      ],
+      [
+        "推理",
+        "thinking adaptive · effort 明确设为 medium(`claude --effort medium`，文档默认值)"
+      ],
+      [
+        "隔离",
+        "未隔离 `~/.claude`(暴露全局 CLAUDE.md、插件与 MCP)；仅 superlite 插件通过 `--settings` 在基准进程中禁用"
+      ],
+      [
+        "上限",
+        "30 次迭代 · 每 run 20 分钟，无人干预"
+      ],
+      [
+        "提示词",
+        "EN 正本 v2，n=3，顺序执行"
+      ],
+      [
+        "端口",
+        "框架每个 run 注入空闲端口作为 PORT"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "2026-12-23의 첫 실행(Claude Code 2.1.356, 모델당 3 run, 모두 iteration 1 완주)은 참고 자료로만 보존하고 대시보드에서 제외했다. 사용자 설치 superlite 플러그인이 세션 시작 지침을 주입해 모든 run이 `superlite:final-reviewer` 서브에이전트(claude-opus-5-6, effort high)를 하나씩 띄웠다(Sonnet 5.6 run도 동일). 첫 실행의 세션은 Opus 5.6 7:02–7:35, Sonnet 5.6 5:42–6:52였다. 표시한 3 run은 2026-12-25에 플러그인을 프로세스 단위로 끄고 재실행한 것이다.",
+      "Sonnet 5.5(EXP-031)·Fable 5.2(EXP-059)와는 날짜, Claude Code 버전, PROMPT 버전(EXP-026·031은 v1→v2), effort 고정, 노출된 글로벌 설정이 달라 차이를 모델 차이로만 보지 않는다.",
+      "공개 API 단가는 하위 에이전트가 pricing 페이지에서 읽은 값이다(2026-12-22 확인)."
+    ],
+    "en": [
+      "First execution on 2026-12-23 (Claude Code 2.1.356, 3 runs per model, all completed at iteration 1) is kept as reference only and excluded from the dashboard: the user-installed superlite plugin injected a session-start instruction and every run spawned one `superlite:final-reviewer` sub-agent running on claude-opus-5-6 at effort high (also in the Sonnet 5.6 runs). Sessions were 7:02–7:35 (Opus 5.6) and 5:42–6:52 (Sonnet 5.6). The 3 runs shown were re-run on 2026-12-25 with the plugin disabled per process.",
+      "Compared with Sonnet 5.5 (EXP-031) and Fable 5.2 (EXP-059), date, Claude Code version, PROMPT version (v1 to v2 for EXP-026/031), effort pinning and exposed global settings differ, so differences are not attributed to the model alone.",
+      "The public API price was read from the pricing page by a sub-agent (checked 2026-12-22)."
+    ],
+    "ja": [
+      "2026-12-23の1回目の実行(Claude Code 2.1.356、モデルごとに3 run、すべてiteration 1で完走)は参考資料としてのみ保存し、ダッシュボードから除外した。ユーザーがインストールしたsuperliteプラグインがセッション開始指示を注入し、すべてのrunがclaude-opus-5-6・effort highの`superlite:final-reviewer`サブエージェントを1つずつ起動した(Sonnet 5.6のrunでも同じ)。セッションはOpus 5.6が7:02–7:35、Sonnet 5.6が5:42–6:52だった。表示している3 runは2026-12-25にプラグインをプロセス単位で無効にして再実行したものである。",
+      "Sonnet 5.5(EXP-031)·Fable 5.2(EXP-059)との比較では日付、Claude Codeバージョン、PROMPTバージョン(EXP-026・031はv1→v2)、effortの固定、露出したグローバル設定が異なるため、差をモデル差と断定しない。",
+      "公開API単価はサブエージェントがpricingページから読んだ値である(2026-12-22確認)。"
+    ],
+    "zh": [
+      "2026-12-23 的首次执行(Claude Code 2.1.356，每个模型 3 个 run，均在第 1 次迭代完成)仅作参考保留，不计入仪表盘：用户安装的 superlite 插件注入了会话开始指令，每个 run 都启动了一个以 claude-opus-5-6、effort high 运行的 `superlite:final-reviewer` 子代理(Sonnet 5.6 的 run 也一样)。会话时长为 Opus 5.6 7:02–7:35、Sonnet 5.6 5:42–6:52。所示 3 个 run 于 2026-12-25 在按进程禁用该插件后重跑。",
+      "与 Sonnet 5.5(EXP-031)·Fable 5.2(EXP-059) 相比，日期、Claude Code 版本、PROMPT 版本(EXP-026/031 为 v1→v2)、effort 是否固定、暴露的全局设置均不同，因此不把差异仅归因于模型。",
+      "公开 API 单价由子代理从 pricing 页面读取(2026-12-22 确认)。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "3 run 모두 iteration 1에 합격, 커밋 5·7·6개. 독립 재검증 2회 모두 13/13·154/154.",
+      "세션 3.2–4.6분, API 호출 11–18회, output 24.8–30.0K, 요청별 최대 프롬프트 108–115K.",
+      "도구는 Bash(13–19회)와 context7 MCP 문서 조회(2–3회)를 썼다. 스킬·서브에이전트는 호출하지 않았다."
+    ],
+    "en": [
+      "All 3 runs passed at iteration 1 with 5, 7 and 6 commits. Both independent re-gradings passed 13/13 · 154/154.",
+      "Sessions 3.2–4.6 min, 11–18 API calls, output 24.8–30.0K, max per-request prompt 108–115K.",
+      "Tools: Bash (13–19 calls) and context7 MCP documentation lookups (2–3 calls). No skill or sub-agent calls."
+    ],
+    "ja": [
+      "3 runすべてイテレーション1で合格、コミット5・7・6件。独立した再検証2回ともに13/13・154/154。",
+      "セッション3.2–4.6分、API呼び出し11–18回、output 24.8–30.0K、リクエスト別最大プロンプト108–115K。",
+      "ツールはBash(13–19回)とcontext7 MCPのドキュメント参照(2–3回)。スキル・サブエージェントは呼び出さなかった。"
+    ],
+    "zh": [
+      "3 个 run 全部在第 1 次迭代通过，提交 5、7、6 次。两次独立复评均为 13/13·154/154。",
+      "会话 3.2–4.6 分钟，API 调用 11–18 次，output 24.8–30.0K，单请求最大提示 108–115K。",
+      "工具为 Bash(13–19 次)与 context7 MCP 文档查询(2–3 次)。未调用技能或子代理。"
+    ]
+  }
+}

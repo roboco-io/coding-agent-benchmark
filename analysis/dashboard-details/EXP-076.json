@@ -1,0 +1,226 @@
+{
+  "exp": "EXP-076",
+  "date": "2026-12-26",
+  "report": "experiments/076-pi-qwen4-local-basalt/report.md",
+  "client": "pi 0.87.1",
+  "runs": {
+    "q4local-en-2": {
+      "iter": 1,
+      "commits": 6
+    },
+    "q4local-en-3": {
+      "iter": 1,
+      "commits": 5
+    },
+    "q4local-en-4": {
+      "iter": 1,
+      "commits": 2
+    }
+  },
+  "conditions": {
+    "ko": [
+      [
+        "에이전트",
+        "pi 0.87.1 (`pi -p`, 정본 지속 실행 지침 포함)"
+      ],
+      [
+        "연결",
+        "로컬 Basalt 0.11.0, OpenAI 호환 chat/completions. 에이전트는 맥북, 추론은 같은 LAN의 PC에서 실행"
+      ],
+      [
+        "모델",
+        "Qwen4-35B-A3B STQ 3.0bpw(커뮤니티 제작 양자화), 컨텍스트 131,072, 최대 출력 32,000, KV 캐시 int8"
+      ],
+      [
+        "하드웨어",
+        "RTX 5060 Ti 16GB, RAM 32GB, Windows 11"
+      ],
+      [
+        "추론",
+        "reasoning_effort high, temperature 1.0, top_p 0.95, top_k 20"
+      ],
+      [
+        "격리",
+        "파일 시스템 격리(PI_SANDBOX=on), run 시작 전에 있던 공용 /tmp 항목 차단"
+      ],
+      [
+        "상한",
+        "30 iteration · run당 20분 · 정체 300초, 사람 개입 없음. API 과금 없음"
+      ],
+      [
+        "프롬프트",
+        "정본 EN v2, n=3 순차 + 시간 측정용 추가 1 run"
+      ],
+      [
+        "실행일",
+        "2026-12-26 12:56-13:18 KST"
+      ]
+    ],
+    "en": [
+      [
+        "Agent",
+        "pi 0.87.1 (`pi -p`, with the canonical persistence instruction)"
+      ],
+      [
+        "Connection",
+        "Local Basalt 0.11.0, OpenAI-compatible chat/completions. The agent ran on a MacBook, inference on a PC in the same LAN"
+      ],
+      [
+        "Model",
+        "Qwen4-35B-A3B STQ 3.0 bpw (community quantization), 131,072-token context, 32,000 max output, int8 KV cache"
+      ],
+      [
+        "Hardware",
+        "RTX 5060 Ti 16GB, 32GB RAM, Windows 11"
+      ],
+      [
+        "Reasoning",
+        "reasoning_effort high, temperature 1.0, top_p 0.95, top_k 20"
+      ],
+      [
+        "Isolation",
+        "Filesystem sandbox (PI_SANDBOX=on), shared /tmp entries present before the run blocked"
+      ],
+      [
+        "Caps",
+        "30 iterations · 20 min per run · 300 s stall, no human intervention. No API charge"
+      ],
+      [
+        "Prompt",
+        "Canonical EN v2, n=3 sequential + 1 extra run for timing"
+      ],
+      [
+        "Run date",
+        "2026-12-26 12:56-13:18 KST"
+      ]
+    ],
+    "ja": [
+      [
+        "エージェント",
+        "pi 0.87.1（`pi -p`、正本の持続実行指示を含む）"
+      ],
+      [
+        "接続",
+        "ローカルのBasalt 0.11.0、OpenAI互換chat/completions。エージェントはMacBook、推論は同じLANのPCで実行"
+      ],
+      [
+        "モデル",
+        "Qwen4-35B-A3B STQ 3.0bpw（コミュニティ製の量子化）、コンテキスト131,072、最大出力32,000、KVキャッシュint8"
+      ],
+      [
+        "ハードウェア",
+        "RTX 5060 Ti 16GB、RAM 32GB、Windows 11"
+      ],
+      [
+        "推論",
+        "reasoning_effort high、temperature 1.0、top_p 0.95、top_k 20"
+      ],
+      [
+        "隔離",
+        "ファイルシステム隔離（PI_SANDBOX=on）、run開始前から存在した共有/tmp項目を遮断"
+      ],
+      [
+        "上限",
+        "30 iteration · runあたり20分 · 停滞300秒、人の介入なし。API課金なし"
+      ],
+      [
+        "プロンプト",
+        "正本EN v2、n=3を順次実行 + 時間測定用の追加1 run"
+      ],
+      [
+        "実行日",
+        "2026-12-26 12:56-13:18 KST"
+      ]
+    ],
+    "zh": [
+      [
+        "代理",
+        "pi 0.87.1（`pi -p`，含标准持续执行指示）"
+      ],
+      [
+        "连接",
+        "本地 Basalt 0.11.0，OpenAI 兼容 chat/completions。代理在 MacBook 上运行，推理在同一局域网的 PC 上运行"
+      ],
+      [
+        "模型",
+        "Qwen4-35B-A3B STQ 3.0bpw（社区制作的量化版），上下文 131,072，最大输出 32,000，KV 缓存 int8"
+      ],
+      [
+        "硬件",
+        "RTX 5060 Ti 16GB，内存 32GB，Windows 11"
+      ],
+      [
+        "推理",
+        "reasoning_effort high，temperature 1.0，top_p 0.95，top_k 20"
+      ],
+      [
+        "隔离",
+        "文件系统隔离（PI_SANDBOX=on），阻断 run 开始前已存在的共享 /tmp 项"
+      ],
+      [
+        "上限",
+        "30 iteration · 每 run 20 分钟 · 停滞 300 秒，无人工干预。无 API 费用"
+      ],
+      [
+        "提示词",
+        "标准 EN v2，n=3 依次执行 + 1 个用于计时的追加 run"
+      ],
+      [
+        "执行日期",
+        "2026-12-26 12:56-13:18 KST"
+      ]
+    ]
+  },
+  "deviations": {
+    "ko": [
+      "D-1: 첫 run(q4local-en-1, 4분 14초) 중에 다른 클라이언트가 같은 엔진에 채팅 요청 13건을 보냈다. 이 run의 완주는 판정에 넣고, 시간과 토큰은 참고 자료로 내려 이 표에서 뺐다. 요청의 출처는 확인하지 못했다.",
+      "D-2: 사용자 승인을 받아 같은 날 같은 설정으로 q4local-en-4를 추가했다. 표의 3 run은 엔진을 단독으로 썼다."
+    ],
+    "en": [
+      "D-1: during the first run (q4local-en-1, 4 min 14 s) another client sent 13 chat requests to the same engine. Its completion counts toward the verdict; its time and tokens are reference only and are left out of this table. The source of the requests was not identified.",
+      "D-2: with user approval, q4local-en-4 was added the same day with the same settings. The 3 runs in the table had the engine to themselves."
+    ],
+    "ja": [
+      "D-1: 最初のrun（q4local-en-1、4分14秒）の間に、別のクライアントが同じエンジンへチャットリクエストを13件送った。このrunの完走は判定に含め、時間とトークンは参考資料としてこの表から外した。リクエストの送信元は確認できなかった。",
+      "D-2: ユーザーの承認を得て、同じ日に同じ設定でq4local-en-4を追加した。表の3 runはエンジンを単独で使った。"
+    ],
+    "zh": [
+      "D-1：第一个 run（q4local-en-1，4 分 14 秒）期间，另一个客户端向同一引擎发送了 13 个聊天请求。该 run 的完成计入判定，其时间和 token 仅作参考，未列入此表。未能确认请求来源。",
+      "D-2：经用户批准，当天以相同设置追加了 q4local-en-4。表中 3 个 run 均独占引擎。"
+    ]
+  },
+  "behavior": {
+    "ko": [
+      "추가 run을 포함한 4 run 모두 iteration 1에 통과했다.",
+      "단독 사용 3 run: 세션 3분 06초-3분 50초, API 호출 32-48회, output 24.1-31.8K(reasoning 7.5-12.2K), 요청당 최대 프롬프트 47.4-56.9K로 컨텍스트 한도의 절반 미만이었다.",
+      "4 run 모두 Fastify와 Prisma(SQLite)를 골랐고, 스펙은 git clone으로 받았다.",
+      "생성 속도는 200 토큰을 넘는 응답에서 run별 중앙값 197-226 tok/s였다.",
+      "API 과금은 없다. 전력과 하드웨어 비용은 측정하지 않았다.",
+      "EXP-068(DashScope의 같은 모델)과는 양자화·엔진·샘플링·컨텍스트가 달라 우열을 판정하지 않는다."
+    ],
+    "en": [
+      "All 4 runs, including the extra one, passed at iteration 1.",
+      "The 3 exclusive runs: sessions 3 min 6 s-3 min 50 s, 32-48 API calls, 24.1-31.8K output (7.5-12.2K reasoning), largest prompt per request 47.4-56.9K, under half of the context limit.",
+      "All 4 runs chose Fastify and Prisma (SQLite) and got the spec with git clone.",
+      "Generation speed on responses over 200 tokens had per-run medians of 197-226 tok/s.",
+      "No API charge. Electricity and hardware costs were not measured.",
+      "No ranking against EXP-068 (the same model on DashScope): quantization, engine, sampling and context differ."
+    ],
+    "ja": [
+      "追加runを含む4 runすべてがiteration 1で通過した。",
+      "単独使用の3 run: セッション3分06秒-3分50秒、API呼び出し32-48回、output 24.1-31.8K（reasoning 7.5-12.2K）、リクエストあたり最大プロンプト47.4-56.9Kでコンテキスト上限の半分未満だった。",
+      "4 runすべてがFastifyとPrisma（SQLite）を選び、仕様はgit cloneで取得した。",
+      "生成速度は200トークンを超える応答でrunごとの中央値197-226 tok/sだった。",
+      "API課金はない。電力とハードウェアのコストは測定していない。",
+      "EXP-068（DashScopeの同じモデル）とは量子化・エンジン・サンプリング・コンテキストが異なるため優劣は判定しない。"
+    ],
+    "zh": [
+      "包括追加的 run 在内，4 个 run 都在 iteration 1 通过。",
+      "独占引擎的 3 个 run：会话 3 分 06 秒-3 分 50 秒，API 调用 32-48 次，output 24.1-31.8K（reasoning 7.5-12.2K），单次请求最大提示 47.4-56.9K，不到上下文上限的一半。",
+      "4 个 run 都选择了 Fastify 和 Prisma（SQLite），并用 git clone 获取规范。",
+      "在超过 200 token 的响应中，各 run 的生成速度中位数为 197-226 tok/s。",
+      "没有 API 费用。未测量电力和硬件成本。",
+      "与 EXP-068（DashScope 上的同一模型）相比，量化、引擎、采样和上下文不同，不作排名。"
+    ]
+  }
+}

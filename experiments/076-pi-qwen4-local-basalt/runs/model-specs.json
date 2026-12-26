@@ -1,0 +1,10 @@
+{
+  "basalt/qwen4": {
+    "provider": "로컬 Basalt 0.11.0 (RTX 5060 Ti 16GB, Qwen4-35B-A3B STQ 3.0bpw, KV int8, OpenAI 호환, Tailscale 경유)",
+    "context_window": 131072, "max_output": 32000,
+    "context_source": "엔진 GET /v1/models의 context_length 131072 (2026-12-26 직접 조회). 최대 출력은 pi 설정값",
+    "billing": "local",
+    "pricing": {"input": 0, "output": 0, "cache_read": 0, "tiers": [],
+                "source": "로컬 추론이라 API 과금 없음 (전력 비용은 측정하지 않음)", "checked_at": "2026-12-26"}
+  }
+}

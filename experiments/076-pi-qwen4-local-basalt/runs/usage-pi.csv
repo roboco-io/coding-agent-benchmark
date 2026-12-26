@@ -1,0 +1,5 @@
+run,files,assistant_msgs,usage_entries,dup_skipped,missing_usage,input,output,cacheRead,cacheWrite,reasoning,proxy
+q4local-en-1,1,38,0,0,0,50461,24923,1092429,0,8406,75384
+q4local-en-2,1,48,0,0,0,25771,31849,1829443,0,12183,57620
+q4local-en-3,1,36,0,0,0,23968,26909,1099279,0,10098,50877
+q4local-en-4,1,32,0,0,0,23881,24097,881761,0,7499,47978

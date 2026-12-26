@@ -20,7 +20,7 @@
 
 > 以下の表と実験別要約は [`scripts/update_readme_results.py`](scripts/update_readme_results.py) が各実験の `report.md` から自動生成する（英・日・中の README は [`scripts/readme_i18n.json`](scripts/readme_i18n.json) の翻訳を使用）。実験が終わり `report.md` がコミットされる際に pre-commit フックが自動実行する（手動実行: `python3 scripts/update_readme_results.py`）。
 
-**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-075（2026-12-25）
+**📊 ライブダッシュボード**: [Ralphループ モデル別完走比較](https://roboco.io/coding-agent-benchmark/) —— 最新実験反映: EXP-076（2026-12-26）
 
 **🔤 姉妹リポジトリ — 言語比較**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([ダッシュボード](https://roboco.io/language-benchmark/))は、モデル・ハーネスを固定し、同じ RealWorld バックエンドを実装言語(TypeScript、Python、Go、Rust、C++)別に比較する。
 
@@ -101,6 +101,7 @@
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low、サブスクリプション)完走検証(EN n=3) | M-65: Antigravity CLI(agy)1.6.1でgemini-helium(effort low、Googleアカウントのサブスクリプション認証)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる(EN n=3)。副次的な問い:effort high(EXP-072)とセッション時間・出力・thinkingトークンがどう違うか | **検証** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 ネイティブ完走検証（EN n=3） | M-66: Claude CodeネイティブでOpus 5.6(claude-opus-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3) | **検証** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 | [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 ネイティブ完走検証（EN n=3） | M-67: Claude CodeネイティブでSonnet 5.6(claude-sonnet-5-6、effort medium)を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド(Hurl 13/13・154/154)を無介入でrunあたり上限30イテレーション・20分以内に完走できる (EN n=3) | **検証** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-076](experiments/076-pi-qwen4-local-basalt/report.md) pi × ローカルQwen 4（Basalt、RTX 5060 Ti 16GB）完走検証（EN n=3） | M-68: pi 0.87.1でローカルのQwen4-35B-A3B 3.0bpw量子化（Basalt 0.11.0、RTX 5060 Ti 16GB、コンテキスト131,072、reasoning effort high、pi正本の継続実行指示、ファイルシステム隔離）を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド（Hurl 13/13・154/154）を無介入でrunあたり上限30イテレーション・20分以内に完走できる（EN n=3） | **検証** | pi 0.87.1 |
 
 **EXP-001 — Ralphループ vs Plan-then-execute** (観測範囲で棄却)  
 重複除去後のトークン代理指標はPTE 1,128,420、Ralph 136,506（8.27倍）。採点セットが異なるため同品質の費用比較ではない。 → [レポート](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -306,6 +307,9 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 **EXP-075 — Claude Code × Sonnet 5.6 ネイティブ完走検証（EN n=3）** (検証)  
 3/3 runすべてイテレーション1で完走。ゲートと独立再検証2回がすべて13/13・154/154、応答44件すべてclaude-sonnet-5-6。セッション3.2–4.6分、output 24.8–30.0K、公開API単価換算でrunあたり約$0.70–0.85(サブスクリプションのため請求なし)。最初の3 runは参考資料: ユーザーが導入したsuperliteプラグインが全runにOpus 5.6のレビュー用サブエージェントを追加したため、プロセス単位でプラグインを無効化して再実行した(D-1)。Sonnet 5.5(EXP-031)とは時点・Claude Codeバージョン・PROMPT v1→v2が交絡。 → [レポート](experiments/075-sonnet56-ralph/report.md)
 
+**EXP-076 — pi × ローカルQwen 4（Basalt、RTX 5060 Ti 16GB）完走検証（EN n=3）** (検証)  
+16GBのコンシューマー向けGPU 1枚で動かした量子化モデルが3/3 runすべてイテレーション1で完走し、ゲートと独立した再採点2回はすべて13/13・154/154。run 1の実行中に別のクライアントがエンジンを同時に使ったため、その時間は参考資料とし、1 runを追加した（D-1、追加runも完走）。エンジンを単独で使った3 runのセッションは3:06–3:50、outputは24.1–31.8K。API課金はなく、電力コストは測定していない。 → [レポート](experiments/076-pi-qwen4-local-basalt/report.md)
+
 <!-- RESULTS:END -->
 
 ### 総合インサイト（2026-09-21訂正反映）
@@ -332,6 +336,7 @@ AC電源の3/3 runすべてイテレーション1で完走。ゲートと独立�
 23. **提供者のサービング速度がモデル能力より先に完走を阻んだ初の事例が出た (EXP-061)。** pi × K-EXAONE 2.5（EXAONE API、無料・OpenAI互換直結）の出力速度は約20 tok/s（reasoning_effort max・high同等）だった。piは応答完了後にセッションを記録するため長い応答1つが停滞監視に掛かり、正本上限（20分・300秒）では最初のrunの2イテレーションとも停滞終了して中断した。上限を60分・900秒に緩めても0/3で、最良runも4/13ファイルに留まった。429は0件。停滞応答の内容が残らず長い生成とストリーム停止を区別できなかったため、当日のサービング条件での観測であり、モデル能力の限界とは断定しない。
 24. **Gemini 4の3モデル(Carbon・Neon・Hydrogen)はAntigravity CLIのサブスクリプション認証経路ですべて最初のイテレーションで完走し、同じ世代でも所要時間に約3倍の差があった (EXP-063)。** agy 1.5.14(effort high、Googleアカウントのサブスクリプション認証)で各モデルEN 3/3、計9/9がイテレーション1で完走した。セッションはHydrogen 4:04–4:39、Neon 6:22–6:58、Carbon 12:51–14:36。Carbonはoutput・thinkingトークンが他の2モデルの約1.5–2倍で、応答あたりのモデル待ちも28–41秒とHydrogen(7–9秒)より長かった。モデル待ち1秒あたりのoutputはCarbon約70–76、Hydrogen約188–207トークン。サブスクリプション実行のため請求はなく、公開単価換算はrunあたりHydrogen約$0.5、Neon・Carbon約$0.9。EXP-035(agy × gemini-3.8-flash、15.5–22.4分)より短いが、agyのバージョン・認証経路・PROMPTバージョンも同時に変わったため、モデル差とは断定しない。
 25. **推論強度(effort)を変えても完走結果は同じで、時間・コストへの効果はモデルによって異なった(EXP-069・070・072・073)。** 同じハーネスでeffortだけを変えた2組はすべて3/3でイテレーション1に完走した。Codex × gpt-6.3-astraはlowからmediumに上げるとセッションが約1.4倍(2:39–2:55 → 3:43–3:55)、API換算コストが約1.5倍になり、範囲は重ならなかった。推論トークンはmediumでもrunあたり200未満で、増えた分は通常の出力と入力から来た。agy × Gemini Heliumはhighからlowに下げるとthinkingが約1/3、出力が約20%減ったが、モデル応答回数が増え、セッション時間(2:24–2:58対2:49–3:19)と換算コストは範囲が重なった。この課題ではeffortを下げても完走は失われなかったが、時間・コストの削減はモデルによってあったりなかったりした。各条件は3 runである。
+26. **16GBのコンシューマー向けGPU 1枚で動かした量子化モデルも、この課題を最初のiterationで完走した（EXP-076）。** piでローカルのQwen4-35B-A3B（3.0bpw、Basalt 0.11.0、RTX 5060 Ti 16GB、コンテキスト131,072）を動かし、EN 3/3で完走した（再検証は各2回一致）。最初のrunは別のクライアントがエンジンを同時に使ったため時間を参考資料とし、1 runを追加した。追加runも完走した。エンジンを単独で使った3 runはセッション3分06秒–3分50秒・output 24.1–31.8Kだった。コンテキストは事前点検の基準（200K）より小さいが、最大プロンプトは57K以下だった。開始プロンプトが小さいpiでの結果なので、他のハーネスにそのまま当てはめない。同じモデルのDashScope実行（EXP-068、5.3–9.9分）より短かったが、量子化・エンジン・サンプリング・時点がともに異なるため原因を帰属しない。API課金はなく、電力コストは測定していない。
 
 ## 実験ライフサイクル
 

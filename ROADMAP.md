@@ -98,6 +98,7 @@
 - [x] EXP-073: agy 1.6.1 × `gemini-helium` (effort low — EXP-072 high와 비교, M-65, EN n=3) — 검증 3/3 iter 1(3:19·2:51·2:49, thinking 2.2–3.3K, API 환산 $0.37–0.49). thinking·output은 줄었으나 응답 횟수가 늘어 시간·비용은 high와 겹침, [보고서](experiments/073-agy-gemini-helium-low/report.md)
 - [x] EXP-074: Claude Code 2.1.358 × Opus 5.6 네이티브 (effort medium 명시, M-66, EN n=3, 20분 상한, PROMPT v2) — 검증 3/3 iter 1(3:56·3:38·3:42, output 22.4–25.1K, 환산 $1.30–1.39·구독 실행으로 청구 없음). 첫 실행 3 run은 superlite 리뷰 서브에이전트 혼입으로 참고 자료(D-1), [보고서](experiments/074-opus56-ralph/report.md)
 - [x] EXP-075: Claude Code 2.1.358 × Sonnet 5.6 네이티브 (effort medium 명시, M-67, EN n=3, 20분 상한, PROMPT v2) — 검증 3/3 iter 1(3:11·4:33·3:46, output 24.8–30.0K, 환산 $0.70–0.85·구독 실행으로 청구 없음). 첫 실행 3 run은 superlite 리뷰 서브에이전트 혼입으로 참고 자료(D-1), [보고서](experiments/075-sonnet56-ralph/report.md)
+- [x] EXP-076: pi × 로컬 Qwen4-35B-A3B 3.0bpw (Basalt 0.11.0, RTX 5060 Ti 16GB, 컨텍스트 131K, M-68, EN n=3, 20분 상한, PROMPT v2) — 검증 3/3 iter 1. en-1은 엔진 동시 사용으로 시간을 참고 자료로 내리고 1 run 추가(D-1), 단독 사용 3 run 세션 3:50·3:06·3:11, output 24.1–31.8K, API 과금 없음, [보고서](experiments/076-pi-qwen4-local-basalt/report.md)
 - [ ] Codex 하네스에 `approval_policy="never"` 명시 여부 결정 — Codex 0.177.4에서 `codex exec` 기본값이 on-request로 바뀜(EXP-069 D-1)
 - [x] 지속 실행 지침을 pi 정본에 포함 (2026-10-28 사용자 결정, 스킬 `assets/pi-persistence.md`·`PI_PERSISTENCE=on` 기본·smoke 주입 탐침)
 - [ ] 지침 추가 전 pi 결과(EXP-029–053)를 새 pi 정본으로 재측정할지 검토 — 지침 유무가 기존 pi 비교의 교란 변수

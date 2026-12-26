@@ -20,7 +20,7 @@
 
 > 아래 표와 실험별 요약은 [`scripts/update_readme_results.py`](scripts/update_readme_results.py)가 각 실험의 `report.md`에서 자동 생성한다(영·일·중 README는 [`scripts/readme_i18n.json`](scripts/readme_i18n.json)의 번역을 사용). 실험이 끝나 `report.md`가 커밋될 때 pre-commit 훅이 자동 실행한다 (수동 실행: `python3 scripts/update_readme_results.py`).
 
-**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-075 (2026-12-25)
+**📊 라이브 대시보드**: [랄프 루프 모델별 완주 비교](https://roboco.io/coding-agent-benchmark/) — 최신 실험 반영: EXP-076 (2026-12-26)
 
 **🔤 자매 리포 — 언어 비교**: [language-benchmark](https://github.com/roboco-io/language-benchmark) ([대시보드](https://roboco.io/language-benchmark/))는 모델·하네스를 고정하고 같은 RealWorld 백엔드를 구현 언어(TypeScript, Python, Go, Rust, C++)별로 비교한다.
 
@@ -101,6 +101,7 @@
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium (effort low, 구독 인증) 랄프 루프 완주 검증 (EN n=3) | M-65: Antigravity CLI(agy) 1.6.1 × `gemini-helium`(effort low, Google 계정 구독 인증)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). 보조 질문: effort high(EXP-072)와 세션 시간·output·thinking 토큰이 어떻게 다른가. | **검증** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 네이티브 랄프 루프 완주 검증 (EN n=3) | M-66: Claude Code 네이티브 하네스에서 Opus 5.6(`claude-opus-5-6`, effort medium)은 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 | [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 네이티브 랄프 루프 완주 검증 (EN n=3) | M-67: Claude Code 네이티브 하네스에서 Sonnet 5.6(`claude-sonnet-5-6`, effort medium)은 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-076](experiments/076-pi-qwen4-local-basalt/report.md) pi × 로컬 Qwen 4 (Basalt, RTX 5060 Ti 16GB) 완주 검증 (EN n=3) | M-68: pi 0.87.1 × 로컬 Qwen4-35B-A3B 3.0bpw 양자화(Basalt 0.11.0, RTX 5060 Ti 16GB, 컨텍스트 131,072, reasoning effort high, pi 정본 지속 지침, 파일 시스템 격리)는 EN 정본(PROMPT v2) 랄프 루프로 RealWorld 백엔드(Hurl 13/13·154/154)를 run 상한 20분·30 iteration 안에 무개입 완주할 수 있다 (EN n=3). | **검증** | pi 0.87.1 |
 
 **EXP-001 — Ralph loop vs Plan-then-execute** (기각 (관측 범위 한정))  
 보관 로그의 토큰 대리지표는 PTE 1,128,420, Ralph 136,506으로 약 8.27배. 동일 품질의 비용 우위로 일반화하지 않는다. → [보고서](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -306,6 +307,9 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 **EXP-075 — Claude Code × Sonnet 5.6 네이티브 랄프 루프 완주 검증 (EN n=3)** (검증)  
 3/3 모두 iteration 1 완주 (게이트 pass + 독립 재검증 2회 13/13·154/154 일치, 응답 모델 필드 44건 전부 `claude-sonnet-5-6`). 세션 3분 11초–4분 33초, output 24.8–30.0K, API 단가 환산 run당 $0.70–0.85이다(구독 실행, 청구액 아님). 첫 실행 3 run은 superlite 플러그인의 리뷰 서브에이전트(Opus 5.6)가 섞여 참고 자료로 내리고 플러그인을 끈 뒤 재실행했다(D-1). → [보고서](experiments/075-sonnet56-ralph/report.md)
 
+**EXP-076 — pi × 로컬 Qwen 4 (Basalt, RTX 5060 Ti 16GB) 완주 검증 (EN n=3)** (검증)  
+16GB 소비자용 GPU 한 대에서 실행한 양자화 모델이 3/3 모두 iteration 1에 완주했다(게이트와 독립 재검증 2회 모두 13/13·154/154). en-1은 다른 클라이언트가 엔진을 함께 써서 시간을 참고 자료로 내리고 1 run을 추가했다(D-1, 추가 run도 완주). 엔진을 단독으로 쓴 3 run의 세션은 3분 06초–3분 50초, output은 24.1–31.8K이다. API 과금은 없고 전력 비용은 측정하지 않았다. → [보고서](experiments/076-pi-qwen4-local-basalt/report.md)
+
 <!-- RESULTS:END -->
 
 ### 종합 인사이트 (2026-09-21 정정 반영)
@@ -332,6 +336,7 @@ Mini 4.5 Preview(파일 시스템 격리, 추가 실행 2 run) 2/2 iteration 1(4
 23. **제공자 서빙 속도가 모델 능력보다 먼저 완주를 막은 첫 사례가 나왔다 (EXP-061).** pi × K-EXAONE 2.5(EXAONE API, 무료·OpenAI 호환 직결)는 출력 속도가 약 20 tok/s(reasoning_effort max·high 동일)였다. pi는 응답이 끝나야 세션을 기록하므로 긴 응답 하나가 정체 감시에 걸렸고, 정본 상한(20분·300초)에서는 첫 run의 두 iteration이 모두 정체 종료되어 중단했다. 상한을 60분·900초로 완화해도 0/3이었고 최고 run도 4/13 파일에 머물렀다. 429는 0건이었다. 정체 응답의 내용이 남지 않아 긴 생성과 스트림 멈춤을 구분하지 못했으므로, 이 결과는 해당 시점 서빙 조건에서의 관측이며 모델 능력의 한계로 단정하지 않는다.
 24. **Gemini 4 세 모델(Carbon·Neon·Hydrogen)은 Antigravity CLI의 구독 인증 경로로 모두 첫 iteration에 완주했고, 같은 세대 안에서도 소요 시간이 약 3배 차이 났다 (EXP-063).** agy 1.5.14(effort high, Google 계정 구독 인증)에서 세 모델이 각 EN 3/3, 총 9/9를 iteration 1에 완주했다. 세션은 Hydrogen 4:04–4:39, Neon 6:22–6:58, Carbon 12:51–14:36이었다. Carbon은 output·thinking 토큰이 다른 두 모델의 약 1.5–2배였고, 응답당 모델 대기도 28–41초로 Hydrogen(7–9초)보다 길었다. 모델 대기 1초당 output은 Carbon 약 70–76, Hydrogen 약 188–207토큰이었다. 구독 실행이라 청구는 없고, 공개 단가 환산은 run당 Hydrogen 약 $0.5, Neon·Carbon 약 $0.9다. EXP-035(agy × gemini-3.8-flash, 15.5–22.4분)보다 짧았지만 agy 버전·인증 경로·PROMPT 버전이 함께 달라 모델 차이로 단정하지 않는다.
 25. **추론 강도(effort)를 바꿔도 완주 결과는 같았고, 시간·비용에 미치는 효과는 모델마다 달랐다 (EXP-069·070·072·073).** 같은 하네스에서 effort만 바꾼 두 쌍이 모두 3/3 첫 iteration에 완주했다. Codex × gpt-6.3-astra는 low에서 medium으로 올리자 세션이 약 1.4배(2:39–2:55 → 3:43–3:55), API 환산 비용이 약 1.5배가 됐고 범위가 겹치지 않았다. 추론 토큰은 medium에서도 run당 200개 미만이어서, 늘어난 몫은 일반 출력과 입력에서 왔다. agy × Gemini Helium은 high에서 low로 낮추자 thinking이 약 1/3, output이 약 20% 줄었지만, 모델 응답 횟수가 늘어 세션 시간(2:24–2:58 대 2:49–3:19)과 환산 비용은 범위가 겹쳤다. 따라서 이 과제에서 effort를 낮추면 완주를 잃지 않았지만, 시간·비용 절감은 모델에 따라 있거나 없었다. 각 조건은 3 run이다.
+26. **16GB 소비자용 GPU 한 대에서 실행한 양자화 모델도 이 과제를 첫 iteration에 완주했다 (EXP-076).** pi로 로컬 Qwen4-35B-A3B(3.0bpw, Basalt 0.11.0, RTX 5060 Ti 16GB, 컨텍스트 131,072)를 돌려 EN 3/3 완주했다(재검증 각 2회 일치). 첫 run은 다른 클라이언트가 엔진을 함께 써서 시간을 참고 자료로 내리고 1 run을 추가했으며, 추가 run도 완주했다. 엔진을 단독으로 쓴 3 run은 세션 3분 06초–3분 50초·output 24.1–31.8K였다. 컨텍스트가 사전 점검 기준(200K)보다 작았지만 최대 프롬프트는 57K 이하였다. 시작 프롬프트가 작은 pi에서 나온 결과이므로 다른 하네스에 그대로 적용하지 않는다. 같은 모델의 DashScope 실행(EXP-068, 5.3–9.9분)보다 짧았지만 양자화·엔진·샘플링·시점이 함께 달라 원인을 귀속하지 않는다. API 과금은 없었고 전력 비용은 측정하지 않았다.
 
 ## 실험 라이프사이클
 

@@ -1,0 +1,15 @@
+{
+ "providers": {
+  "basalt": {
+   "baseUrl": "http://win11:18081/v1",
+   "api": "openai-completions",
+   "apiKey": "none",
+   "compat": { "supportsDeveloperRole": false, "supportsStore": false, "supportsReasoningEffort": true, "maxTokensField": "max_tokens" },
+   "models": [
+    { "id": "qwen4", "name": "Qwen4 35B-A3B STQ 3.0bpw (Basalt, local)", "reasoning": true, "input": ["text"],
+      "contextWindow": 131072, "maxTokens": 32000,
+      "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 } }
+   ]
+  }
+ }
+}

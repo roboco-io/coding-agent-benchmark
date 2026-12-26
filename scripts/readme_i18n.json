@@ -1404,6 +1404,26 @@
         "verdict": "已验证",
         "summary": "3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，44 条响应全部来自 claude-sonnet-5-6。会话 3.2–4.6 分钟，output 24.8–30.0K，按公开 API 单价折算每 run 约 $0.70–0.85(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Sonnet 5.5(EXP-031)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。"
       }
+    },
+    "EXP-076": {
+      "en": {
+        "name": "pi × local Qwen 4 (Basalt, RTX 5060 Ti 16GB) completion check (EN n=3)",
+        "hypothesis": "pi 0.87.1 with a local 3.0 bpw quantization of Qwen4-35B-A3B (Basalt 0.11.0, RTX 5060 Ti 16GB, 131,072-token context, reasoning effort high, pi canonical persistence instruction, filesystem sandbox) completes the RealWorld backend (Hurl 13/13 · 154/154) with the EN canonical PROMPT v2 Ralph loop, unattended, within 30 iterations and 20 min per run (EN n=3)",
+        "verdict": "Verified",
+        "summary": "A quantized model on a single 16GB consumer GPU finished 3/3 runs at iteration 1; gate and two independent re-gradings all 13/13 · 154/154. Another client shared the engine during run 1, so its time is reference only and one extra run was added (D-1; the extra run also finished). The 3 runs with exclusive use of the engine took 3:06–3:50 with 24.1–31.8K output. No API charge; electricity was not measured."
+      },
+      "ja": {
+        "name": "pi × ローカルQwen 4（Basalt、RTX 5060 Ti 16GB）完走検証（EN n=3）",
+        "hypothesis": "pi 0.87.1でローカルのQwen4-35B-A3B 3.0bpw量子化（Basalt 0.11.0、RTX 5060 Ti 16GB、コンテキスト131,072、reasoning effort high、pi正本の継続実行指示、ファイルシステム隔離）を動かせば、EN正本PROMPT v2のラルフループでRealWorldバックエンド（Hurl 13/13・154/154）を無介入でrunあたり上限30イテレーション・20分以内に完走できる（EN n=3）",
+        "verdict": "検証",
+        "summary": "16GBのコンシューマー向けGPU 1枚で動かした量子化モデルが3/3 runすべてイテレーション1で完走し、ゲートと独立した再採点2回はすべて13/13・154/154。run 1の実行中に別のクライアントがエンジンを同時に使ったため、その時間は参考資料とし、1 runを追加した（D-1、追加runも完走）。エンジンを単独で使った3 runのセッションは3:06–3:50、outputは24.1–31.8K。API課金はなく、電力コストは測定していない。"
+      },
+      "zh-CN": {
+        "name": "pi × 本地 Qwen 4（Basalt，RTX 5060 Ti 16GB）完成验证（EN n=3）",
+        "hypothesis": "用 pi 0.87.1 运行本地 Qwen4-35B-A3B 3.0bpw 量化版（Basalt 0.11.0，RTX 5060 Ti 16GB，上下文 131,072，reasoning effort high，pi 标准持续执行指示，文件系统隔离），可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3）",
+        "verdict": "验证",
+        "summary": "在一块 16GB 消费级 GPU 上运行的量化模型 3/3 个 run 全部在迭代 1 完成，门控与两次独立复评均为 13/13 · 154/154。run 1 期间有其他客户端同时使用引擎，因此其时间仅作参考，并追加了 1 个 run（D-1，追加的 run 也完成）。独占引擎的 3 个 run 会话时间为 3:06–3:50，output 为 24.1–31.8K。没有 API 费用，未测量电力成本。"
+      }
     }
   }
 }

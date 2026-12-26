@@ -20,7 +20,7 @@
 
 > 下表与各实验摘要由 [`scripts/update_readme_results.py`](scripts/update_readme_results.py) 根据各实验的 `report.md` 自动生成（英·日·中 README 使用 [`scripts/readme_i18n.json`](scripts/readme_i18n.json) 中的翻译）。实验结束提交 `report.md` 时，pre-commit 钩子会自动执行（手动执行：`python3 scripts/update_readme_results.py`）。
 
-**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-075（2026-12-25）
+**📊 实时仪表板**：[Ralph 循环各模型完成率对比](https://roboco.io/coding-agent-benchmark/) —— 最新实验：EXP-076（2026-12-26）
 
 **🔤 姊妹仓库 — 语言比较**: [language-benchmark](https://github.com/roboco-io/language-benchmark)([仪表板](https://roboco.io/language-benchmark/))固定模型与工具组合,按实现语言(TypeScript、Python、Go、Rust、C++)比较同一个 RealWorld 后端。
 
@@ -101,6 +101,7 @@
 | [EXP-073](experiments/073-agy-gemini-helium-low/report.md) Antigravity CLI × Gemini Helium(effort low,订阅)完成验证(EN n=3) | M-65: Antigravity CLI(agy)1.6.1 搭配 gemini-helium(effort low,Google 账号订阅认证)可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地完成 RealWorld 后端(Hurl 13/13·154/154),每个 run 上限 30 次迭代、20 分钟(EN n=3)。次要问题:与 effort high(EXP-072)相比,会话时间、输出和 thinking token 有何不同 | **已验证** | Antigravity CLI (agy) 1.6.1 |
 | [EXP-074](experiments/074-opus56-ralph/report.md) Claude Code × Opus 5.6 原生完成验证（EN n=3） | M-66: 在 Claude Code 原生中运行 Opus 5.6(claude-opus-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3) | **已验证** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
 | [EXP-075](experiments/075-sonnet56-ralph/report.md) Claude Code × Sonnet 5.6 原生完成验证（EN n=3） | M-67: 在 Claude Code 原生中运行 Sonnet 5.6(claude-sonnet-5-6，effort medium)，可用 EN 正本 PROMPT v2 的 Ralph 循环在无人干预下于每 run 30 次迭代、20 分钟上限内完成 RealWorld 后端(Hurl 13/13・154/154) (EN n=3) | **已验证** | Claude Code 2.1.358 (참고 자료인 첫 실행 3 run은 2.1.356) |
+| [EXP-076](experiments/076-pi-qwen4-local-basalt/report.md) pi × 本地 Qwen 4（Basalt，RTX 5060 Ti 16GB）完成验证（EN n=3） | M-68: 用 pi 0.87.1 运行本地 Qwen4-35B-A3B 3.0bpw 量化版（Basalt 0.11.0，RTX 5060 Ti 16GB，上下文 131,072，reasoning effort high，pi 标准持续执行指示，文件系统隔离），可在 EN 标准 PROMPT v2 的 Ralph 循环中无人干预地在每个 run 上限 30 次迭代·20 分钟内完成 RealWorld 后端（Hurl 13/13 · 154/154）（EN n=3） | **验证** | pi 0.87.1 |
 
 **EXP-001 — Ralph 循环 vs Plan-then-execute** (在观测范围内否定)  
 去重后的 token 代理指标：PTE 1,128,420，Ralph 136,506（8.27倍）。评分集不同，不能作为同等质量的成本比较。 → [报告](experiments/001-ralph-vs-plan-then-execute/report.md)
@@ -306,6 +307,9 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 **EXP-075 — Claude Code × Sonnet 5.6 原生完成验证（EN n=3）** (已验证)  
 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立复核均为 13/13・154/154，44 条响应全部来自 claude-sonnet-5-6。会话 3.2–4.6 分钟，output 24.8–30.0K，按公开 API 单价折算每 run 约 $0.70–0.85(订阅运行，无实际计费)。最初 3 个 run 仅作参考：用户安装的 superlite 插件给每个 run 加入了 Opus 5.6 审查子代理，因此按进程禁用该插件后重新运行(D-1)。与 Sonnet 5.5(EXP-031)相比混有时间点、Claude Code 版本与 PROMPT v1→v2 的干扰。 → [报告](experiments/075-sonnet56-ralph/report.md)
 
+**EXP-076 — pi × 本地 Qwen 4（Basalt，RTX 5060 Ti 16GB）完成验证（EN n=3）** (验证)  
+在一块 16GB 消费级 GPU 上运行的量化模型 3/3 个 run 全部在迭代 1 完成，门控与两次独立复评均为 13/13 · 154/154。run 1 期间有其他客户端同时使用引擎，因此其时间仅作参考，并追加了 1 个 run（D-1，追加的 run 也完成）。独占引擎的 3 个 run 会话时间为 3:06–3:50，output 为 24.1–31.8K。没有 API 费用，未测量电力成本。 → [报告](experiments/076-pi-qwen4-local-basalt/report.md)
+
 <!-- RESULTS:END -->
 
 ### 综合洞察（2026-09-21更正）
@@ -332,6 +336,7 @@ AC 电源下 3/3 个 run 全部在第 1 次迭代完成；门控与两次独立�
 23. **首次出现提供方服务速度先于模型能力阻碍完成的案例 (EXP-061)。** pi × K-EXAONE 2.5（EXAONE API，免费，OpenAI 兼容直连）输出速度约 20 tok/s（reasoning_effort max 与 high 相同）。pi 在响应结束后才写入会话，因此单个长响应会触发停滞监视；在正本上限（20 分钟、300 秒）下第一个 run 的两次迭代均停滞终止并被中止。放宽到 60 分钟、900 秒后仍为 0/3，最佳 run 仅通过 4/13 个文件。429 为 0 次。停滞响应未留下内容，无法区分长生成与流停滞，因此这是当日服务条件下的观测，不能断定为模型能力上限。
 24. **Gemini 4 的三个模型(Carbon、Neon、Hydrogen)通过 Antigravity CLI 订阅认证路径全部在第 1 次迭代完成，但同一代内耗时相差约 3 倍 (EXP-063)。** 在 agy 1.5.14(effort high，Google 账号订阅认证)下，每个模型 EN 3/3，共 9/9 在第 1 次迭代完成。会话时长：Hydrogen 4:04–4:39、Neon 6:22–6:58、Carbon 12:51–14:36。Carbon 的 output 与 thinking token 约为另外两个模型的 1.5–2 倍，每次响应的模型等待也为 28–41 秒，长于 Hydrogen(7–9 秒)。每秒模型等待的 output 约为 Carbon 70–76、Hydrogen 188–207 token。订阅运行无计费，按公开单价折算每 run Hydrogen 约 $0.5、Neon 与 Carbon 约 $0.9。比 EXP-035(agy × gemini-3.8-flash，15.5–22.4 分钟)更短，但 agy 版本、认证路径与 PROMPT 版本同时变化，因此不将差异单独归因于模型。
 25. **改变推理强度(effort)不影响完成结果,但对时间和成本的影响因模型而异(EXP-069、070、072、073)。** 在同一执行框架中只改变 effort 的两组均以 3/3 在第 1 次迭代完成。Codex × gpt-6.3-astra 从 low 提高到 medium 后,会话约变为 1.4 倍(2:39–2:55 → 3:43–3:55),API 折算成本约变为 1.5 倍,范围不重叠。即使在 medium 下推理 token 也每 run 不到 200 个,增加部分来自普通输出和输入。agy × Gemini Helium 从 high 降到 low 后,thinking 降至约三分之一、输出减少约 20%,但模型响应次数增加,会话时间(2:24–2:58 对 2:49–3:19)和折算成本范围重叠。在本任务中降低 effort 没有失去完成,但能否节省时间和成本取决于模型。每个条件 3 个 run。
+26. **在一块 16GB 消费级 GPU 上运行的量化模型也在第一次迭代完成了该任务（EXP-076）。** 用 pi 运行本地 Qwen4-35B-A3B（3.0bpw，Basalt 0.11.0，RTX 5060 Ti 16GB，上下文 131,072），EN 3/3 完成（各两次复评一致）。第一个 run 期间有其他客户端同时使用引擎，因此其时间仅作参考，并追加了 1 个 run，追加的 run 也完成。独占引擎的 3 个 run 会话为 3 分 06 秒–3 分 50 秒，output 为 24.1–31.8K。上下文小于预检标准（200K），但最大提示不超过 57K。该结果来自起始提示较小的 pi，不能直接套用到其他框架。会话比同一模型在 DashScope 上的执行（EXP-068，5.3–9.9 分钟）短，但量化、引擎、采样和时间都不同，因此不归因。没有 API 费用，未测量电力成本。
 
 ## 实验生命周期
 
